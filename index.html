@@ -11,7 +11,7 @@
 <style>
   :root{
     --ink:#f4f7fb; --muted:#a9b8c9; --panel:rgba(10,18,30,.82); --panel2:rgba(16,28,44,.92);
-    --line:rgba(148,184,220,.28); --accent:#ff7d9c; --accent2:#37d5e8; --good:#52e6a8; --warn:#ffc857; --bad:#ff6b6b;
+    --line:rgba(148,184,220,.28); --accent:#ff9f43; --accent2:#37d5e8; --good:#52e6a8; --warn:#ffc857; --bad:#ff6b6b;
     --bottom-pad:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -32,7 +32,7 @@
     position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden;
     background:
       radial-gradient(900px 520px at 78% 12%,rgba(55,213,232,.16),transparent 60%),
-      radial-gradient(760px 560px at 12% 88%,rgba(255,125,156,.14),transparent 60%),
+      radial-gradient(760px 560px at 12% 88%,rgba(255,159,67,.14),transparent 60%),
       linear-gradient(160deg,#0d1b2c 0%,#0a1420 55%,#0c1a26 100%);
     transition:opacity .6s ease;
   }
@@ -90,7 +90,7 @@
     background:var(--panel);color:var(--ink);font-weight:700;font-size:13.5px;
     backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   }
-  .hudBtn[aria-pressed="true"]{background:rgba(255,125,156,.22);border-color:rgba(255,125,156,.65);color:#ffd7e0}
+  .hudBtn[aria-pressed="true"]{background:rgba(255,159,67,.22);border-color:rgba(255,159,67,.65);color:#ffe3c2}
   .hudBtn:active{transform:translateY(1px)}
 
   /* ---------- settings panel ---------- */
@@ -119,8 +119,8 @@
   }
   #startBtn{
     width:100%;min-height:52px;margin-top:16px;border:0;border-radius:13px;
-    background:linear-gradient(135deg,#ff7d9c,#ff5f7e);color:#fff;font-size:16px;font-weight:800;
-    box-shadow:0 10px 24px rgba(255,95,126,.35);
+    background:linear-gradient(135deg,#ff9f43,#f2762e);color:#fff;font-size:16px;font-weight:800;
+    box-shadow:0 10px 24px rgba(242,118,46,.35);
   }
   #startBtn:disabled{opacity:.55;cursor:wait}
   .rowBtns{display:flex;gap:8px;margin-top:10px}
@@ -152,7 +152,7 @@
   .segRow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
   .segRow .smallBtn{min-height:44px}
   .segRow .smallBtn[aria-pressed="true"],#suppBtn[aria-pressed="true"]{
-    background:rgba(255,125,156,.26);border-color:rgba(255,125,156,.7);color:#ffd7e0;
+    background:rgba(255,159,67,.26);border-color:rgba(255,159,67,.7);color:#ffe3c2;
   }
   #suppBtn{width:100%;min-height:46px;margin-top:8px}
 
@@ -172,7 +172,7 @@
   #joyKnob{
     position:absolute;left:50%;top:50%;width:54px;height:54px;border-radius:50%;
     transform:translate(-50%,-50%);
-    background:radial-gradient(circle at 38% 32%,#ffb3c4,#ff7d9c 62%,#f45f83);
+    background:radial-gradient(circle at 38% 32%,#ffc98a,#ff9f43 62%,#e07b24);
     box-shadow:0 8px 20px rgba(0,0,0,.4);display:grid;place-items:center;font-size:22px;
   }
   #joyLabel{position:absolute;left:0;right:0;bottom:-20px;text-align:center;font-size:11px;color:var(--muted)}
@@ -185,7 +185,7 @@
     background:var(--panel);color:var(--ink);font-weight:800;font-size:13px;line-height:1.25;
     backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);touch-action:none;
   }
-  .actBtn[aria-pressed="true"]{background:rgba(255,125,156,.28);border-color:rgba(255,125,156,.7)}
+  .actBtn[aria-pressed="true"]{background:rgba(255,159,67,.28);border-color:rgba(255,159,67,.7)}
   .actBtn:active{transform:scale(.96)}
   .actBtn .ico{display:block;font-size:17px;line-height:1}
 
@@ -211,23 +211,17 @@
   #toast.show{opacity:1;transform:translate(-50%,0)}
   #toast b{color:var(--accent)}
 
-  /* ---------- shell pig (before the map loads) ---------- */
-  #shellPig{
-    position:fixed;z-index:8;left:50%;bottom:calc(72px + var(--bottom-pad));
-    width:clamp(104px,20vw,156px);pointer-events:none;text-align:center;
+  /* ---------- shell person (before the map loads) ---------- */
+  #shellHuman{
+    position:fixed;z-index:8;left:50%;bottom:calc(66px + var(--bottom-pad));
+    width:clamp(72px,14vw,104px);pointer-events:none;text-align:center;
     filter:drop-shadow(0 14px 22px rgba(0,0,0,.45));
     transition:opacity .45s ease;
     will-change:transform;
   }
-  #shellPig .shellFlip{transition:transform .22s ease}
-  #shellPig svg{display:block;width:100%;height:auto}
-  #shellPig .nameTag{
-    display:inline-block;margin-top:-8px;padding:3px 13px;border-radius:999px;
-    background:linear-gradient(135deg,#ff7d9c,#ff5f7e);color:#fff;
-    font-size:12.5px;font-weight:800;letter-spacing:.02em;
-    box-shadow:0 6px 16px rgba(255,95,126,.4);
-  }
-  body.map-ready #shellPig{opacity:0}
+  #shellHuman .shellFlip{transition:transform .22s ease}
+  #shellHuman svg{display:block;width:100%;height:auto}
+  body.map-ready #shellHuman{opacity:0}
   body.settings-open #minimapWrap{opacity:0;pointer-events:none}
   body.settings-open #placeholder .waiting{opacity:0}
   #placeholder .waiting{transition:opacity .3s ease}
@@ -242,7 +236,7 @@
     #statusPill{margin-top:7px;font-size:11px;padding:3px 9px}
     #topBtns{right:10px;top:10px;flex-direction:column;width:140px;gap:7px}
     .hudBtn{min-height:42px;padding:0 8px;font-size:13px}
-    #settings{left:10px;right:10px;width:auto;top:196px;bottom:calc(176px + var(--bottom-pad));max-height:none}
+    #settings{left:10px;right:10px;width:auto;top:164px;bottom:calc(176px + var(--bottom-pad));max-height:none}
     #minimapWrap{display:none}
     #hint{display:none}
     #attrib{bottom:calc(162px + var(--bottom-pad));font-size:10.5px}
@@ -250,7 +244,7 @@
     #placeholder .coord{display:none}
     #placeholder .waiting{top:40%}
     #toast{top:152px}
-    #shellPig{width:104px;bottom:calc(58px + var(--bottom-pad))}
+    #shellHuman{width:76px;bottom:calc(54px + var(--bottom-pad))}
     #joyBase{width:116px;height:116px;left:14px;bottom:calc(46px + var(--bottom-pad))}
     #actions{grid-template-columns:repeat(2,60px);right:12px;bottom:calc(34px + var(--bottom-pad))}
     .actBtn{width:60px;height:60px}
@@ -284,42 +278,33 @@
   <div class="coord">천안시 서북구 두정동<br>36.8335, 127.1420<br>두정역 36.8340, 127.1492</div>
   <div class="waiting">
     <div class="big">우리 동네 <em>두정동</em>,<br>실사로 걸어보기</div>
-    <p id="waitingText">브이월드 인증키를 넣고 시작하면 실제 건물과 위성영상이 깔린 3D 지도가 열려요.<br>키를 넣기 전에도 아래 조이스틱으로 캐릭터 이동과 미션을 미리 시험할 수 있어요.</p>
+    <p id="waitingText">브이월드 인증키를 넣고 시작하면 실제 건물과 위성영상이 깔린 3D 지도가 열려요.<br>키를 넣기 전에도 아래 조이스틱으로 캐릭터 이동과 미션을 미리 시험할 수 있어요. 지도가 열리면 키 1.75m 사람 캐릭터 뒤에서, 사람 눈높이로 거리를 봐요.</p>
   </div>
 </div>
 
-<div id="shellPig" aria-hidden="true">
+<div id="shellHuman" aria-hidden="true">
   <div class="shellFlip" id="shellFlip">
-    <svg viewBox="0 0 220 170">
-      <ellipse cx="110" cy="157" rx="64" ry="9" fill="rgba(0,0,0,.38)"/>
-      <path d="M40 80 q-24-4-17-21 q6-14 17-8 q10 5 4 13" fill="none" stroke="#ff9db4" stroke-width="7" stroke-linecap="round"/>
-      <g fill="#ffa4b8">
-        <rect x="66" y="116" width="17" height="36" rx="8"/><rect x="92" y="120" width="17" height="32" rx="8"/>
-        <rect x="138" y="120" width="17" height="32" rx="8"/><rect x="160" y="116" width="17" height="36" rx="8"/>
-      </g>
-      <g fill="#e56b8c">
-        <rect x="66" y="141" width="17" height="11" rx="5"/><rect x="92" y="141" width="17" height="11" rx="5"/>
-        <rect x="138" y="141" width="17" height="11" rx="5"/><rect x="160" y="141" width="17" height="11" rx="5"/>
-      </g>
-      <ellipse cx="104" cy="88" rx="69" ry="49" fill="#ffb3c4"/>
-      <ellipse cx="102" cy="105" rx="47" ry="30" fill="#ffd6df" opacity=".85"/>
-      <circle cx="167" cy="72" r="41" fill="#ffb9c9"/>
-      <ellipse cx="149" cy="37" rx="14" ry="23" fill="#ff9db4" transform="rotate(-20 149 37)"/>
-      <ellipse cx="150" cy="40" rx="7" ry="14" fill="#ff7d9c" transform="rotate(-20 150 40)"/>
-      <ellipse cx="201" cy="83" rx="18" ry="15" fill="#ff8fab"/>
-      <ellipse cx="197" cy="83" rx="3" ry="5.5" fill="#b83a5e"/>
-      <ellipse cx="207" cy="83" rx="3" ry="5.5" fill="#b83a5e"/>
-      <circle cx="175" cy="63" r="5.5" fill="#33202a"/>
-      <circle cx="177" cy="61" r="1.8" fill="#fff"/>
-      <ellipse cx="157" cy="89" rx="10" ry="6" fill="rgba(255,105,140,.55)"/>
+    <svg viewBox="0 0 120 220">
+      <ellipse cx="60" cy="211" rx="34" ry="6" fill="rgba(0,0,0,.38)"/>
+      <rect x="44" y="128" width="13" height="66" rx="6" fill="#2e4a67"/>
+      <rect x="63" y="128" width="13" height="66" rx="6" fill="#2e4a67"/>
+      <ellipse cx="49" cy="199" rx="11" ry="6" fill="#f2f2f2"/>
+      <ellipse cx="71" cy="199" rx="11" ry="6" fill="#f2f2f2"/>
+      <rect x="26" y="66" width="11" height="52" rx="5.5" fill="#e8b08a" transform="rotate(7 31 66)"/>
+      <rect x="83" y="66" width="11" height="52" rx="5.5" fill="#e8b08a" transform="rotate(-7 88 66)"/>
+      <rect x="38" y="58" width="44" height="76" rx="14" fill="#ff8c42"/>
+      <rect x="53" y="44" width="14" height="16" rx="5" fill="#e8b08a"/>
+      <circle cx="60" cy="30" r="19" fill="#e8b08a"/>
+      <path d="M41 30 a19 19 0 0 1 38 0 l0 -4 a19 15 0 0 0 -38 0 Z" fill="#2b211c"/>
+      <circle cx="53" cy="32" r="2.2" fill="#2b211c"/>
+      <circle cx="67" cy="32" r="2.2" fill="#2b211c"/>
     </svg>
   </div>
-  <span class="nameTag">뚠빵이</span>
 </div>
 
 <section id="mission" class="plate" aria-live="polite">
-  <div class="place">천안시 서북구 두정동 · 실사모드 프로토타입</div>
-  <h1>뚠빵이의 두정동 탐험</h1>
+  <div class="place">천안시 서북구 두정동 · 사람 시점</div>
+  <h1>두정동 사람 시점 탐험</h1>
   <div class="goal">
     <span id="arrow" aria-hidden="true">
       <svg id="arrowSvg" width="16" height="16" viewBox="0 0 16 16"><path d="M8 1 L13 14 L8 10.6 L3 14 Z" fill="#37d5e8"/></svg>
@@ -335,6 +320,7 @@
 
 <div id="topBtns">
   <button class="hudBtn" id="followBtn" aria-pressed="true" title="카메라가 캐릭터를 따라갑니다">카메라 따라가기</button>
+  <button class="hudBtn" id="viewBtn" aria-pressed="false" title="3인칭(어깨 너머)과 1인칭(눈높이 1.65m) 시점을 바꿉니다">시점: 3인칭</button>
   <button class="hudBtn" id="settingsBtn" aria-expanded="true" aria-controls="settings">설정 · 키</button>
 </div>
 
@@ -384,14 +370,15 @@
   <div class="landmarks">
     <button class="smallBtn" id="viewStationBtn" type="button">두정역 보기</button>
     <button class="smallBtn" id="viewCenterBtn" type="button">두정동 중심 보기</button>
-    <button class="smallBtn wide" id="findPigBtn" type="button">뚠빵이에게 카메라 이동</button>
+    <button class="smallBtn wide" id="findHumanBtn" type="button">캐릭터에게 카메라 이동</button>
     <button class="smallBtn wide" id="resetBtn" type="button">캐릭터를 두정역으로 리셋</button>
     <button class="smallBtn wide" id="restartBtn" type="button">미션 처음부터 (두정동 중심에서 시작)</button>
   </div>
 
   <p class="note">
-    조작: <b>WASD·방향키</b> 이동, <b>Shift</b> 달리기, <b>Space</b> 점프, <b>Q/E</b> 카메라 회전. 휴대폰에서는 조이스틱과 오른쪽 버튼을 쓰세요.
-    뚠빵이는 외부 모델 파일 없이 만든 몸길이 약 20m의 분홍 아기돼지 3D 캐릭터와 캔버스 스프라이트로 지도 위에 떠 있고, 머리 위 이름표와 발밑 분홍 링으로 위치를 표시해요. 건물 뒤에 있어도 보이게 만들었어요. 캐릭터가 안 보이면 위 <b>뚠빵이에게 카메라 이동</b>을 눌러 보세요.
+    조작: <b>WASD·방향키</b> 이동, <b>Shift</b> 달리기, <b>Space</b> 점프, <b>Q/E</b> 카메라 회전, <b>V</b> 시점 전환. 휴대폰에서는 조이스틱과 오른쪽 버튼을 쓰세요.
+    캐릭터는 외부 모델 파일 없이 Cesium 프리미티브로 만든 키 약 1.75m 사람이에요. 발이 지면에 닿게 서서 걷기 1.6m/s, 달리기 5m/s로 움직이고 팔·다리가 함께 흔들려요.
+    기본 시점은 캐릭터 뒤 약 6m, 높이 약 2.2m에서 어깨 너머로 보는 3인칭이고, 위 <b>시점</b> 버튼이나 V 키로 눈높이 1.65m 1인칭으로 바꿀 수 있어요. 캐릭터가 안 보이면 위 <b>캐릭터에게 카메라 이동</b>을 눌러 보세요.
     카메라 따라가기를 끄면 지도를 드래그·확대해서 자유롭게 둘러볼 수 있어요.
   </p>
   <p class="note">
@@ -413,14 +400,8 @@
   <div class="ring"></div>
   <div id="joyKnob" aria-hidden="true">
     <svg width="34" height="34" viewBox="0 0 48 48">
-      <ellipse cx="13" cy="11" rx="6" ry="8" fill="#ff9db4" transform="rotate(-24 13 11)"/>
-      <ellipse cx="35" cy="11" rx="6" ry="8" fill="#ff9db4" transform="rotate(24 35 11)"/>
-      <circle cx="24" cy="27" r="17" fill="#ffc2d1"/>
-      <ellipse cx="24" cy="31" rx="8" ry="6" fill="#ff8fab"/>
-      <ellipse cx="21" cy="31" rx="1.6" ry="2.4" fill="#c94f6d"/>
-      <ellipse cx="27" cy="31" rx="1.6" ry="2.4" fill="#c94f6d"/>
-      <circle cx="16" cy="22" r="2.2" fill="#33202a"/>
-      <circle cx="32" cy="22" r="2.2" fill="#33202a"/>
+      <circle cx="24" cy="15" r="8" fill="#fff4e6"/>
+      <path d="M8 42 a16 13 0 0 1 32 0 Z" fill="#fff4e6"/>
     </svg>
   </div>
   <div id="joyLabel">이동</div>
@@ -434,7 +415,7 @@
 </div>
 
 <div id="attrib">지도 데이터 · 국토교통부 브이월드(VWorld)</div>
-<div id="hint"><b>WASD</b> 이동 · <b>Shift</b> 달리기 · <b>Space</b> 점프 · <b>Q/E</b> 카메라 회전</div>
+<div id="hint"><b>WASD</b> 이동 · <b>Shift</b> 달리기 · <b>Space</b> 점프 · <b>Q/E</b> 회전 · <b>V</b> 시점 전환</div>
 <div id="toast" role="status"></div>
 
 <script>
@@ -458,18 +439,20 @@
   var vwMap = null, viewer = null;
   var playerEntity = null, ringEntity = null, beaconEntity = null, centerEntity = null;
   var camState = null;     // smoothed follow-camera position
-  var pigParts = [];       // 3D pig body parts (Cesium entities)
-  var pigReady = false, pigRetryTimer = null, pigRetryCount = 0;
+  var humanParts = [];       // 3D human body parts (Cesium entities)
+  var humanReady = false, humanRetryTimer = null, humanRetryCount = 0;
+  var cameraMode = "third";  // "third" = over-shoulder, "first" = eye level 1.65m
+  var isRunningNow = false;
+  var camGroundH = null, lastCamGroundSample = 0;
   var viewerSource = "";
   var displayHeading = 90; // smoothed heading the model actually faces
   var movePhase = 0, moveBlend = 0, isMovingNow = false;
-  var groundH = 55;        // terrain height under the player (sampled; 55 = safe float until known)
+  var groundH = 55;        // terrain height under the player (sampled; 55 = placeholder until known)
   var groundSampled = false, lastGroundSample = 0;
-  // The pig must read at map scale and never hide inside a building:
-  // body length ~20m, feet floating PIG_LIFT metres above sampled ground.
-  var PIG_SCALE = 2.85;    // 6.8m body -> ~19.4m
-  var PIG_LIFT = 14;       // metres above sampled ground (spec: at least 12)
-  var billboardReady = false, billboardEntity = null, centerRingEntity = null;
+  // Human scale: 1.75m tall, feet planted on the sampled terrain height.
+  var HUMAN_HEIGHT = 1.75, EYE_HEIGHT = 1.65;
+  var WALK_SPEED = 1.6, RUN_SPEED = 5.0;   // m/s, human pace
+  var centerRingEntity = null;
 
   // Play area: Cheonan-si only. Rough admin-area polygon inside the
   // lat 36.65~36.95 / lon 127.05~127.35 box ([lon, lat] pairs).
@@ -508,10 +491,10 @@
     apiKey: $("apiKey"), serviceUrl: $("serviceUrl"),
     startBtn: $("startBtn"), errorBox: $("errorBox"),
     diagBox: $("diagBox"), diagLog: $("diagLog"), copyDiagBtn: $("copyDiagBtn"),
-    followBtn: $("followBtn"), runBtn: $("runBtn"),
+    followBtn: $("followBtn"), viewBtn: $("viewBtn"), runBtn: $("runBtn"),
     joyBase: $("joyBase"), joyKnob: $("joyKnob"),
     toast: $("toast"), minimap: $("minimap"),
-    shellPig: $("shellPig"), shellFlip: $("shellFlip")
+    shellHuman: $("shellHuman"), shellFlip: $("shellFlip")
   };
 
   /* ---------------- helpers ---------------- */
@@ -614,6 +597,7 @@
     }
   });
   diag("페이지 열림 · 도메인: " + (location.hostname || "없음(파일로 열림)") + " · 프로토콜: " + location.protocol);
+  diag("카메라 모드: 3인칭 (캐릭터 뒤 약 6m · 높이 약 2.2m · 어깨 너머) · 시점 버튼/V 키로 1인칭(눈높이 1.65m) 전환 가능 · 캐릭터 키 약 1.75m · 걷기 1.6m/s 달리기 5m/s");
   function distM(aLat, aLon, bLat, bLon){
     var dLat = (bLat - aLat) * 111320;
     var dLon = (bLon - aLon) * 111320 * Math.cos(aLat * Math.PI / 180);
@@ -990,13 +974,13 @@
           setStatus("ok", "브이월드 실사 지도 연결됨");
           setupEntities();
           setSettings(false);
-          toast("<b>두정동 실사 지도</b>가 열렸어요. 화면 가운데 분홍색 <b>뚠빵이</b>를 조이스틱이나 WASD로 움직여 두정역까지 가보세요!", 4600);
+          toast("<b>두정동 실사 지도</b>가 사람 눈높이 시점으로 열렸어요. 조이스틱이나 WASD로 걸어 <b>두정역</b>까지 가보세요. 시점 버튼으로 1인칭도 돼요!", 4600);
         };
         diag("ws3dInitCallBack 등록 완료");
         var options = {
           mapId: "vmap",
           initPosition: new window.vw.CameraPosition(
-            new window.vw.CoordZ(CENTER.lon, CENTER.lat, 1500),
+            new window.vw.CoordZ(CENTER.lon, CENTER.lat, 260),
             new window.vw.Direction(0, -55, 0)
           ),
           logo: true,
@@ -1007,7 +991,7 @@
         vwMap.setOption(options);
         vwMap.setMapId("vmap");
         vwMap.setInitPosition(new window.vw.CameraPosition(
-          new window.vw.CoordZ(CENTER.lon, CENTER.lat, 1500),
+          new window.vw.CoordZ(CENTER.lon, CENTER.lat, 260),
           new window.vw.Direction(0, -55, 0)
         ));
         if (vwMap.setLogoVisible) vwMap.setLogoVisible(true);
@@ -1247,17 +1231,16 @@
     if (e.key === "Enter"){ e.preventDefault(); startMap(); }
   });
 
-  /* ---------------- Cesium 3D pig character ----------------
-     뚠빵이는 외부 모델 파일(GLB 등) 없이 자체적으로 만듭니다.
-     1) Cesium 엔티티 프리미티브(타원체·원기둥·구) 조합의 3D 아기돼지.
-        몸길이 약 20m(PIG_SCALE배)로 키우고 지면 샘플 고도보다 14m 띄워
-        건물·지형에 묻히지 않게 하며, 핵심 부품에 depthTest 비활성화
-        (disableDepthTestDistance=∞)를 적용합니다.
-     2) 보험으로 캔버스에 직접 그린 아기돼지 스프라이트를 Cesium
-        billboard로 겹쳐 띄웁니다. 화면 픽셀 고정 크기 + depthTest
-        비활성화라 프리미티브가 가려져도 뚠빵이는 반드시 보입니다.
+  /* ---------------- Cesium 3D human character ----------------
+     외부 모델 파일(GLB 등) 없이 Cesium 엔티티 프리미티브(타원체·
+     원기둥)만으로 키 약 1.75m 사람을 만듭니다.
+     머리(피부색 구 + 머리카락 캡)·목·몸통(티셔츠)·팔 2개(상완·
+     전완·손)·다리 2개(바지·신발) 비율로 구성하고, 걷기/달리기 때
+     팔·다리가 반대 위상으로 스윙하며 몸통이 미세하게 바운스합니다.
+     발은 지면 샘플 고도에 정확히 닿게 배치합니다(띄우지 않음).
      각 부품은 플레이어 좌표 기준 로컬 오프셋(앞 f · 오른쪽 r · 위 u,
-     단위 m)을 매 프레임 회전시켜 배치합니다. */
+     단위 m)을 매 프레임 회전시켜 배치하고, 팔다리는 어깨/엉덩이
+     피벗을 중심으로 회전합니다. */
 
   function isViewerLike(v){
     return !!(v && typeof v === "object" && v.entities &&
@@ -1293,410 +1276,256 @@
     return null;
   }
 
-  function sampleGround(nowMs, force){
-    if (!viewer || !window.Cesium || !viewer.scene || !viewer.scene.globe) return;
-    if (!force && nowMs - lastGroundSample < 600) return;
-    lastGroundSample = nowMs;
+  function groundHeightAt(lat, lon){
+    if (!viewer || !window.Cesium || !viewer.scene || !viewer.scene.globe) return null;
     try{
-      var C = window.Cesium;
-      var carto = C.Cartographic.fromDegrees(player.lon, player.lat);
+      var carto = window.Cesium.Cartographic.fromDegrees(lon, lat);
       var h = viewer.scene.globe.getHeight(carto);
-      if (typeof h === "number" && isFinite(h) && h > -60 && h < 600){
-        if (!groundSampled){
-          groundH = h;
-          groundSampled = true;
-          diag("지면 고도 샘플링 성공: 약 " + h.toFixed(1) +
-            "m · 캐릭터 발 고도 약 " + (h + PIG_LIFT).toFixed(1) +
-            "m (지면보다 " + PIG_LIFT + "m 위) · 건물·지형에 묻히지 않게 띄웁니다.");
-        } else {
-          groundH += (h - groundH) * 0.65;
-        }
-      }
-    }catch(e){ /* terrain not loaded yet; keep last height */ }
+      if (typeof h === "number" && isFinite(h) && h > -60 && h < 600) return h;
+    }catch(e){ /* terrain not loaded yet */ }
+    return null;
   }
-
-  // Cute baby-pig sprite drawn on a canvas at runtime (no image file).
-  // Used as a Cesium billboard so the character is visible no matter what
-  // happens to the 3D primitives: pink body, snout, ear, eye, cheek,
-  // curly tail, hooves, and a pink ring under the feet.
-  function makePigSpriteCanvas(){
-    var cv = document.createElement("canvas");
-    cv.width = 640; cv.height = 520;
-    var ctx = cv.getContext("2d");
-    if (!ctx) throw new Error("canvas 2d context를 만들 수 없음");
-    function rr(x, y, w, h, r){
-      ctx.beginPath();
-      ctx.moveTo(x + r, y);
-      ctx.arcTo(x + w, y, x + w, y + h, r);
-      ctx.arcTo(x + w, y + h, x, y + h, r);
-      ctx.arcTo(x, y + h, x, y, r);
-      ctx.arcTo(x, y, x + w, y, r);
-      ctx.closePath();
+  function sampleGround(nowMs, force){
+    if (!force && nowMs - lastGroundSample < 250) return;
+    lastGroundSample = nowMs;
+    var h = groundHeightAt(player.lat, player.lon);
+    if (h === null) return;
+    if (!groundSampled){
+      groundH = h;
+      groundSampled = true;
+      diag("지면 고도 샘플링 성공: 약 " + h.toFixed(1) +
+        "m · 사람 캐릭터 발 고도 약 " + h.toFixed(1) +
+        "m (지면에 닿음, 띄우지 않음) · 눈높이 약 " + (h + EYE_HEIGHT).toFixed(1) + "m");
+    } else {
+      groundH += (h - groundH) * 0.7;
     }
-    function ell(cx, cy, rx, ry, rot){
-      ctx.beginPath();
-      ctx.ellipse(cx, cy, rx, ry, rot || 0, 0, Math.PI * 2);
-    }
-    // pink ring under the feet
-    ell(320, 472, 248, 40);
-    ctx.fillStyle = "rgba(255,125,156,0.20)"; ctx.fill();
-    ctx.lineWidth = 18; ctx.strokeStyle = "#ff7d9c"; ctx.stroke();
-    ell(320, 472, 222, 29);
-    ctx.lineWidth = 5; ctx.strokeStyle = "rgba(255,255,255,0.9)"; ctx.stroke();
-    // curly tail
-    ctx.lineCap = "round";
-    ctx.beginPath(); ctx.arc(80, 252, 36, Math.PI * 0.15, Math.PI * 1.8);
-    ctx.lineWidth = 17; ctx.strokeStyle = "#ff9db4"; ctx.stroke();
-    ctx.beginPath(); ctx.arc(84, 248, 17, Math.PI * 1.1, Math.PI * 2.9);
-    ctx.lineWidth = 13; ctx.stroke();
-    // legs + hooves
-    [165, 245, 365, 440].forEach(function(x){
-      rr(x, 352, 44, 112, 20); ctx.fillStyle = "#ffa4b8"; ctx.fill();
-      rr(x, 432, 44, 32, 14); ctx.fillStyle = "#e56b8c"; ctx.fill();
-    });
-    // body + belly
-    ell(290, 285, 205, 142);
-    ctx.fillStyle = "#ffb3c4"; ctx.fill();
-    ctx.lineWidth = 7; ctx.strokeStyle = "rgba(184,58,94,0.45)"; ctx.stroke();
-    ell(280, 338, 135, 80);
-    ctx.fillStyle = "rgba(255,214,223,0.92)"; ctx.fill();
-    // ear (behind the head) + inner ear
-    ell(412, 138, 44, 74, -0.42);
-    ctx.fillStyle = "#ff9db4"; ctx.fill();
-    ctx.lineWidth = 6; ctx.strokeStyle = "rgba(184,58,94,0.4)"; ctx.stroke();
-    ell(418, 146, 23, 46, -0.42);
-    ctx.fillStyle = "#ff7d9c"; ctx.fill();
-    // head
-    ctx.beginPath(); ctx.arc(465, 245, 122, 0, Math.PI * 2);
-    ctx.fillStyle = "#ffb9c9"; ctx.fill();
-    ctx.lineWidth = 7; ctx.strokeStyle = "rgba(184,58,94,0.45)"; ctx.stroke();
-    // cheek
-    ell(425, 310, 36, 21);
-    ctx.fillStyle = "rgba(255,105,140,0.55)"; ctx.fill();
-    // snout + nostrils
-    ell(575, 282, 54, 46);
-    ctx.fillStyle = "#ff8fab"; ctx.fill();
-    ctx.lineWidth = 6; ctx.strokeStyle = "rgba(184,58,94,0.5)"; ctx.stroke();
-    ell(560, 282, 8, 15); ctx.fillStyle = "#b83a5e"; ctx.fill();
-    ell(590, 282, 8, 15); ctx.fill();
-    // eye + sparkle
-    ctx.beginPath(); ctx.arc(495, 218, 17, 0, Math.PI * 2);
-    ctx.fillStyle = "#2b1a22"; ctx.fill();
-    ctx.beginPath(); ctx.arc(501, 211, 6, 0, Math.PI * 2);
-    ctx.fillStyle = "#ffffff"; ctx.fill();
-    return cv;
-  }
-  // Flat pink ring sprite for the 두정동 중심 marker (replaces the old
-  // yellow dot; billboard + depthTest off so it is always visible).
-  function makeRingSpriteCanvas(){
-    var cv = document.createElement("canvas");
-    cv.width = 320; cv.height = 128;
-    var ctx = cv.getContext("2d");
-    if (!ctx) throw new Error("canvas 2d context를 만들 수 없음");
-    ctx.beginPath(); ctx.ellipse(160, 64, 142, 46, 0, 0, Math.PI * 2);
-    ctx.fillStyle = "rgba(255,125,156,0.16)"; ctx.fill();
-    ctx.lineWidth = 16; ctx.strokeStyle = "#ff7d9c"; ctx.stroke();
-    ctx.beginPath(); ctx.ellipse(160, 64, 122, 33, 0, 0, Math.PI * 2);
-    ctx.lineWidth = 4; ctx.strokeStyle = "rgba(255,255,255,0.9)"; ctx.stroke();
-    return cv;
   }
 
   function setupEntities(){
-    if (pigReady) return true;
+    if (humanReady) return true;
     viewer = findViewer();
     var hasCesium = !!(window.Cesium && window.Cesium.Cartesian3 && window.Cesium.Color &&
       window.Cesium.Quaternion && window.Cesium.Matrix3 && window.Cesium.Transforms);
-    if (pigRetryCount === 0){
-      diag("뚠빵이 3D 캐릭터 준비 · viewer: " + (viewer ? viewerSource : "찾지 못함") +
+    if (humanRetryCount === 0){
+      diag("사람 캐릭터 준비 · viewer: " + (viewer ? viewerSource : "찾지 못함") +
         " · Cesium: " + (hasCesium ? "예" : "아니오"));
     }
     if (!viewer || !hasCesium){
-      pigRetryCount++;
-      if (pigRetryCount <= 20){
-        if (pigRetryTimer) clearTimeout(pigRetryTimer);
-        pigRetryTimer = setTimeout(setupEntities, 700);
-        if (pigRetryCount === 1){
+      humanRetryCount++;
+      if (humanRetryCount <= 20){
+        if (humanRetryTimer) clearTimeout(humanRetryTimer);
+        humanRetryTimer = setTimeout(setupEntities, 700);
+        if (humanRetryCount === 1){
           diag("뷰어/세슘 객체가 아직 준비되지 않아 0.7초 간격으로 캐릭터 생성을 재시도합니다 (최대 20회).");
         }
       } else {
-        diag("뚠빵이 3D 캐릭터 생성 실패: viewer=" + (viewer ? viewerSource : "없음") +
+        diag("사람 캐릭터 생성 실패: viewer=" + (viewer ? viewerSource : "없음") +
           " · Cesium=" + (hasCesium ? "있음" : "없음") + " · 20회 재시도 후 포기");
-        toast("지도는 열렸지만 <b>뚠빵이 캐릭터</b>를 붙일 뷰어를 찾지 못했어요. 설정에서 진단 기록을 복사해 보내 주세요.", 5600);
+        toast("지도는 열렸지만 <b>사람 캐릭터</b>를 붙일 뷰어를 찾지 못했어요. 설정에서 진단 기록을 복사해 보내 주세요.", 5600);
       }
       return false;
     }
     try{
       var C = window.Cesium;
-      // Keep the pig visible even where terrain would swallow it.
-      try { viewer.scene.globe.depthTestAgainstTerrain = false; } catch (e) { /* optional */ }
+      // Real occlusion: the person stands on the terrain and can pass
+      // behind buildings, like a person on the street.
+      try { viewer.scene.globe.depthTestAgainstTerrain = true; } catch (e) { /* optional */ }
 
       var col = function(hex, alpha){
         var c = C.Color.fromCssColorString(hex);
         return alpha === undefined ? c : c.withAlpha(alpha);
       };
-      var startPos = C.Cartesian3.fromDegrees(player.lon, player.lat, groundH + PIG_LIFT + 10);
-      pigParts = [];
+      var startPos = C.Cartesian3.fromDegrees(player.lon, player.lat, groundH + 0.9);
+      humanParts = [];
 
       function addPart(name, graphic, local){
         var def = { name: name, position: startPos };
         def[graphic.kind] = graphic.props;
         var entity = viewer.entities.add(def);
-        // Depth test off so core parts show through buildings/terrain.
-        // (Billboard/label/point honour disableDepthTestDistance in every
-        // Cesium version; ellipsoid/cylinder honour it where supported,
-        // and the billboard sprite below is the guarantee either way.)
-        try {
-          if (entity[graphic.kind]) {
-            entity[graphic.kind].disableDepthTestDistance = Number.POSITIVE_INFINITY;
-          }
-        } catch (e) { /* older Cesium: property simply unused */ }
-        var s = local.noScale ? 1 : PIG_SCALE;
         var part = {
           entity: entity,
-          f: (local.f || 0) * s, r: (local.r || 0) * s, u: (local.u || 0) * s,
+          f: local.f || 0, r: local.r || 0, u: local.u || 0,
           orient: local.orient || "body",
           bounceK: local.bounceK === undefined ? 1 : local.bounceK,
-          legPhase: local.legPhase, tailIndex: local.tailIndex,
-          earSide: local.earSide, headPart: !!local.headPart,
-          fixed: !!local.fixed
+          swingPhase: local.swingPhase, swingAmp: local.swingAmp || 1,
+          swingBend: local.swingBend || 0, knee: !!local.knee,
+          pivotF: local.pivotF || 0, pivotU: local.pivotU || 0,
+          headPart: !!local.headPart, fixed: !!local.fixed,
+          keepInFirst: !!local.keepInFirst
         };
-        pigParts.push(part);
+        humanParts.push(part);
         return part;
       }
+      // radii: x = right, y = forward, z = up (body orientation below)
       function ellipsoid(rx, ry, rz, color){
         return { kind: "ellipsoid", props: {
-          radii: new C.Cartesian3(rx * PIG_SCALE, ry * PIG_SCALE, rz * PIG_SCALE),
-          material: color, outline: false, subdivisions: 24, show: true
+          radii: new C.Cartesian3(rx, ry, rz),
+          material: color, outline: false, subdivisions: 20, show: true
         } };
       }
-      function cylinder(length, radius, color, raw){
-        var s = raw ? 1 : PIG_SCALE;
+      function cylinder(length, topRadius, bottomRadius, color){
         return { kind: "cylinder", props: {
-          length: length * s, topRadius: radius * s, bottomRadius: radius * s,
-          material: color, outline: false, slices: 20, show: true
+          length: length, topRadius: topRadius, bottomRadius: bottomRadius,
+          material: color, outline: false, slices: 16, show: true
         } };
       }
 
-      var bodyCol = col("#ffb3c4"), headCol = col("#ffb9c9"),
-          bellyCol = col("#ffd6df"), snoutCol = col("#ff8fab"),
-          earCol = col("#ff9db4"), innerEarCol = col("#ff7d9c"),
-          legCol = col("#ffa4b8"), hoofCol = col("#e56b8c"),
-          eyeCol = col("#2b1a22"), nostrilCol = col("#b83a5e"),
-          cheekCol = col("#ff698c", 0.6), whiteCol = col("#ffffff");
+      var skinCol = col("#e8b08a"), hairCol = col("#2b211c"),
+          shirtCol = col("#ff8c42"), pantsCol = col("#2e4a67"),
+          shoeCol = col("#f2f2f2"), darkCol = col("#241a16");
 
-      // body (length ~6.8m along forward) + belly
-      addPart("뚠빵이 몸통", ellipsoid(2.2, 3.4, 2.3, bodyCol), { f: 0, u: 3.5 });
-      addPart("뚠빵이 배", ellipsoid(1.85, 2.8, 1.9, bellyCol), { f: 0.25, u: 2.75 });
-      // head + snout + nostrils
-      addPart("뚠빵이 머리", ellipsoid(1.95, 1.85, 1.85, headCol),
-        { f: 3.7, u: 4.35, headPart: true });
-      addPart("뚠빵이 코", cylinder(1.15, 1.02, snoutCol),
-        { f: 5.35, u: 4.05, orient: "snout", headPart: true });
-      addPart("뚠빵이 콧구멍 왼쪽", ellipsoid(0.17, 0.14, 0.3, nostrilCol),
-        { f: 5.95, r: -0.38, u: 4.05, headPart: true });
-      addPart("뚠빵이 콧구멍 오른쪽", ellipsoid(0.17, 0.14, 0.3, nostrilCol),
-        { f: 5.95, r: 0.38, u: 4.05, headPart: true });
-      // eyes + sparkles + cheeks
+      // legs: thigh + shin (pants) + shoe, hip pivot at u=0.95
       [-1, 1].forEach(function(side){
-        addPart("뚠빵이 눈", ellipsoid(0.31, 0.31, 0.31, eyeCol),
-          { f: 5.12, r: side * 0.98, u: 4.95, headPart: true });
-        addPart("뚠빵이 눈빛", ellipsoid(0.11, 0.11, 0.11, whiteCol),
-          { f: 5.34, r: side * 0.9, u: 5.1, headPart: true });
-        addPart("뚠빵이 볼터치", ellipsoid(0.16, 0.55, 0.38, cheekCol),
-          { f: 4.85, r: side * 1.72, u: 3.95, headPart: true });
-        // ears (outer + inner), tilted outward
-        addPart("뚠빵이 귀", ellipsoid(0.62, 0.3, 1.02, earCol),
-          { f: 3.05, r: side * 1.32, u: 6.25, orient: "ear", earSide: side, headPart: true });
-        addPart("뚠빵이 귀 안쪽", ellipsoid(0.36, 0.16, 0.66, innerEarCol),
-          { f: 3.32, r: side * 1.3, u: 6.22, orient: "ear", earSide: side, headPart: true });
+        var phase = side < 0 ? 0 : Math.PI;   // left leg forward first
+        var r = side * 0.11;
+        addPart("사람 허벅지", cylinder(0.44, 0.09, 0.07, pantsCol),
+          { r: r, u: 0.73, orient: "limb", swingPhase: phase, swingAmp: 1, pivotU: 0.95, bounceK: 0.4 });
+        addPart("사람 종아리", cylinder(0.42, 0.065, 0.05, pantsCol),
+          { r: r, u: 0.30, orient: "limb", swingPhase: phase, swingAmp: 0.85,
+            swingBend: -0.05, knee: true, pivotU: 0.95, bounceK: 0.25 });
+        addPart("사람 신발", ellipsoid(0.055, 0.135, 0.045, shoeCol),
+          { f: 0.045, r: r, u: 0.045, orient: "limb", swingPhase: phase, swingAmp: 0.55,
+            knee: true, pivotU: 0.95, bounceK: 0.1 });
       });
-      // legs (diagonal pairs swing together) + hooves
-      [
-        { f: 2.05, r: -1.32, phase: 0 }, { f: 2.05, r: 1.32, phase: Math.PI },
-        { f: -2.05, r: -1.32, phase: Math.PI }, { f: -2.05, r: 1.32, phase: 0 }
-      ].forEach(function(leg){
-        addPart("뚠빵이 다리", cylinder(2.3, 0.48, legCol),
-          { f: leg.f, r: leg.r, u: 1.3, orient: "leg", legPhase: leg.phase, bounceK: 0.35 });
-        addPart("뚠빵이 발굽", ellipsoid(0.52, 0.58, 0.34, hoofCol),
-          { f: leg.f, r: leg.r, u: 0.34, legPhase: leg.phase, bounceK: 0.15 });
+      // pelvis + torso (t-shirt) + shoulders
+      addPart("사람 골반", ellipsoid(0.17, 0.115, 0.13, pantsCol), { u: 0.99 });
+      addPart("사람 몸통", ellipsoid(0.205, 0.125, 0.27, shirtCol), { u: 1.24 });
+      addPart("사람 어깨", ellipsoid(0.215, 0.11, 0.10, shirtCol), { u: 1.43 });
+      // arms: upper arm (sleeve) + forearm (skin) + hand, shoulder pivot
+      // at u=1.42; arms swing opposite to the same-side leg.
+      [-1, 1].forEach(function(side){
+        var phase = side < 0 ? Math.PI : 0;
+        var r = side * 0.265;
+        addPart("사람 상완", cylinder(0.28, 0.06, 0.05, shirtCol),
+          { r: r, u: 1.28, orient: "limb", swingPhase: phase, swingAmp: 0.75, pivotU: 1.42 });
+        addPart("사람 전완", cylinder(0.26, 0.045, 0.038, skinCol),
+          { r: r, u: 1.01, orient: "limb", swingPhase: phase, swingAmp: 0.9,
+            swingBend: 0.22, pivotU: 1.42 });
+        addPart("사람 손", ellipsoid(0.04, 0.045, 0.075, skinCol),
+          { r: r, u: 0.83, orient: "limb", swingPhase: phase, swingAmp: 0.95,
+            swingBend: 0.30, pivotU: 1.42 });
       });
-      // curly tail: small spheres along a curl behind the body
-      for (var ti = 0; ti < 6; ti++){
-        var ta = ti / 5 * Math.PI * 1.7;
-        addPart("뚠빵이 꼬리", ellipsoid(0.3 - ti * 0.025, 0.3 - ti * 0.025, 0.3 - ti * 0.025, earCol),
-          { f: -3.45 - Math.sin(ta) * 0.55, r: Math.cos(ta) * 0.42 - 0.1,
-            u: 4.55 + ti * 0.34, tailIndex: ti });
-      }
-      // soft light beam so the pig is findable behind buildings
-      addPart("뚠빵이 위치 빛줄기", cylinder(38, 0.55, col("#ff7d9c", 0.22), true),
-        { f: 0, u: 12, orient: "none", bounceK: 0, fixed: true, noScale: true });
+      // neck + head + hair cap + face details (head top = 1.75m)
+      addPart("사람 목", cylinder(0.11, 0.05, 0.055, skinCol), { u: 1.53, headPart: true });
+      addPart("사람 머리", ellipsoid(0.105, 0.11, 0.13, skinCol), { u: 1.625, headPart: true });
+      addPart("사람 머리카락", ellipsoid(0.112, 0.117, 0.10, hairCol),
+        { f: -0.025, u: 1.665, headPart: true });
+      addPart("사람 코", ellipsoid(0.02, 0.028, 0.032, skinCol),
+        { f: 0.108, u: 1.61, headPart: true });
+      [-1, 1].forEach(function(side){
+        addPart("사람 눈", ellipsoid(0.014, 0.014, 0.018, darkCol),
+          { f: 0.1, r: side * 0.042, u: 1.655, headPart: true });
+        addPart("사람 귀", ellipsoid(0.018, 0.03, 0.04, skinCol),
+          { r: side * 0.105, u: 1.625, headPart: true });
+      });
 
-      // shadow + pink location ring floating just under the feet (not
-      // clamped to the ground, where buildings/terrain swallowed them)
+      // soft contact shadow on the ground under the feet
       var shadowEntity = viewer.entities.add({
-        name: "뚠빵이 그림자",
+        name: "사람 그림자",
         position: startPos,
         ellipse: {
-          semiMajorAxis: 11.5, semiMinorAxis: 11.5,
-          material: C.Color.BLACK.withAlpha(0.3), outline: false,
+          semiMajorAxis: 0.42, semiMinorAxis: 0.42,
+          material: C.Color.BLACK.withAlpha(0.32), outline: false,
           heightReference: C.HeightReference.NONE, show: true
         }
       });
-      try { shadowEntity.ellipse.disableDepthTestDistance = Number.POSITIVE_INFINITY; } catch (e) { /* optional */ }
-      pigParts.push({ entity: shadowEntity, f: 0, r: 0, u: -1.9, orient: "none", bounceK: 0, fixed: true });
-      ringEntity = viewer.entities.add({
-        name: "뚠빵이 위치 링",
-        position: startPos,
-        ellipse: {
-          semiMajorAxis: 13.5, semiMinorAxis: 13.5,
-          material: col("#ff7d9c", 0.18), outline: true,
-          outlineColor: col("#ff7d9c"), outlineWidth: 4,
-          heightReference: C.HeightReference.NONE, show: true
-        }
-      });
-      try { ringEntity.ellipse.disableDepthTestDistance = Number.POSITIVE_INFINITY; } catch (e) { /* optional */ }
-      pigParts.push({ entity: ringEntity, f: 0, r: 0, u: -1.6, orient: "none", bounceK: 0, fixed: true });
+      humanParts.push({ entity: shadowEntity, f: 0, r: 0, u: 0.03, orient: "none",
+        bounceK: 0, fixed: true, keepInFirst: true });
 
-      // Insurance sprite: canvas-drawn baby pig as a billboard at the
-      // character position. Fixed screen-pixel size (no scaleByDistance)
-      // and depth test off, so 뚠빵이 is visible even if every primitive
-      // ends up hidden behind a building.
-      billboardReady = false;
-      try {
-        billboardEntity = viewer.entities.add({
-          name: "뚠빵이 스프라이트",
-          position: startPos,
-          billboard: {
-            image: makePigSpriteCanvas(),
-            width: 190, height: 154,
-            heightReference: C.HeightReference.NONE,
-            verticalOrigin: C.VerticalOrigin.BOTTOM,
-            horizontalOrigin: C.HorizontalOrigin.CENTER,
-            disableDepthTestDistance: Number.POSITIVE_INFINITY,
-            show: true
-          }
-        });
-        try { billboardEntity.billboard.disableDepthTestDistance = Number.POSITIVE_INFINITY; } catch (e) { /* set above */ }
-        pigParts.push({ entity: billboardEntity, f: 0, r: 0, u: 0, orient: "none", bounceK: 1 });
-        billboardReady = true;
-      } catch (e) {
-        billboardEntity = null;
-        diag("뚠빵이 billboard 스프라이트 생성 실패: " +
-          sanitize(e && e.message ? e.message : String(e)) +
-          " · 3D 프리미티브만으로 표시합니다.");
-      }
-
-      // name label above the head (ear top is ~21m over the feet),
-      // always readable through buildings
+      // small name label just above the head; fades out with distance
+      // so it never breaks immersion from afar.
       playerEntity = viewer.entities.add({
-        name: "뚠빵이",
+        name: "캐릭터",
         position: startPos,
         label: {
-          text: "뚠빵이",
-          font: "bold 24px sans-serif",
+          text: "나",
+          font: "bold 13px sans-serif",
           fillColor: C.Color.WHITE,
-          outlineColor: C.Color.fromCssColorString("#8a2c47"),
-          outlineWidth: 5,
+          outlineColor: C.Color.fromCssColorString("#40260f"),
+          outlineWidth: 3,
           style: C.LabelStyle.FILL_AND_OUTLINE,
           heightReference: C.HeightReference.NONE,
           verticalOrigin: C.VerticalOrigin.BOTTOM,
-          pixelOffset: new C.Cartesian2(0, -6),
-          disableDepthTestDistance: Number.POSITIVE_INFINITY,
-          scaleByDistance: new C.NearFarScalar(120, 1.15, 2500, 0.55),
+          pixelOffset: new C.Cartesian2(0, -2),
+          scaleByDistance: new C.NearFarScalar(6, 1, 45, 0),
           show: true
         }
       });
-      pigParts.push({ entity: playerEntity, f: 0, r: 0, u: 24, orient: "none", bounceK: 0.6 });
+      humanParts.push({ entity: playerEntity, f: 0, r: 0, u: 1.86, orient: "none", bounceK: 0.7 });
 
+      // 두정역 mission beacon: slim light pillar + label, readable
+      // from street level without towering over the neighborhood.
       beaconEntity = viewer.entities.add({
         name: "두정역",
-        position: C.Cartesian3.fromDegrees(STATION.lon, STATION.lat, groundH + 75),
+        position: C.Cartesian3.fromDegrees(STATION.lon, STATION.lat, groundH + 18),
         cylinder: {
-          length: 150, topRadius: 7, bottomRadius: 7,
-          material: col("#37d5e8", 0.32), outline: false
+          length: 36, topRadius: 1.1, bottomRadius: 1.1,
+          material: col("#37d5e8", 0.3), outline: false
         },
         label: {
           text: "두정역",
-          font: "bold 17px sans-serif",
+          font: "bold 15px sans-serif",
           fillColor: C.Color.WHITE,
           outlineColor: C.Color.fromCssColorString("#0b4a56"),
           outlineWidth: 4,
           style: C.LabelStyle.FILL_AND_OUTLINE,
-          pixelOffset: new C.Cartesian2(0, -10),
+          pixelOffset: new C.Cartesian2(0, -16),
           disableDepthTestDistance: Number.POSITIVE_INFINITY
         }
       });
-      // 두정동 중심 marker: pink ring (the old yellow dot is gone).
-      // A 3D ellipse ring on the ground plus a depth-test-off billboard
-      // ring at character height, so the ring itself is always visible.
+      // 두정동 중심 marker: small ground ring + label.
       centerRingEntity = viewer.entities.add({
         name: "두정동 중심 링",
-        position: C.Cartesian3.fromDegrees(CENTER.lon, CENTER.lat, groundH + 2),
+        position: C.Cartesian3.fromDegrees(CENTER.lon, CENTER.lat, groundH + 0.05),
         ellipse: {
-          semiMajorAxis: 17, semiMinorAxis: 17,
-          material: col("#ff7d9c", 0.12), outline: true,
-          outlineColor: col("#ff7d9c"), outlineWidth: 4,
+          semiMajorAxis: 2.6, semiMinorAxis: 2.6,
+          material: col("#ff9f43", 0.14), outline: true,
+          outlineColor: col("#ff9f43"), outlineWidth: 3,
           heightReference: C.HeightReference.NONE, show: true
         }
       });
-      try { centerRingEntity.ellipse.disableDepthTestDistance = Number.POSITIVE_INFINITY; } catch (e) { /* optional */ }
       centerEntity = viewer.entities.add({
         name: "두정동 중심",
-        position: C.Cartesian3.fromDegrees(CENTER.lon, CENTER.lat, groundH + PIG_LIFT + 2),
-        billboard: {
-          image: makeRingSpriteCanvas(),
-          width: 124, height: 50,
-          heightReference: C.HeightReference.NONE,
-          verticalOrigin: C.VerticalOrigin.CENTER,
-          horizontalOrigin: C.HorizontalOrigin.CENTER,
-          disableDepthTestDistance: Number.POSITIVE_INFINITY,
-          show: true
-        },
+        position: C.Cartesian3.fromDegrees(CENTER.lon, CENTER.lat, groundH + 1.7),
         label: {
           text: "두정동 중심",
-          font: "bold 14px sans-serif",
+          font: "bold 13px sans-serif",
           fillColor: C.Color.WHITE,
-          outlineColor: C.Color.fromCssColorString("#8a2c47"),
-          outlineWidth: 4,
+          outlineColor: C.Color.fromCssColorString("#40260f"),
+          outlineWidth: 3,
           style: C.LabelStyle.FILL_AND_OUTLINE,
-          pixelOffset: new C.Cartesian2(0, 34),
+          pixelOffset: new C.Cartesian2(0, -4),
           disableDepthTestDistance: Number.POSITIVE_INFINITY,
           show: true
         }
       });
 
-      pigReady = true;
-      if (pigRetryTimer){ clearTimeout(pigRetryTimer); pigRetryTimer = null; }
+      humanReady = true;
+      if (humanRetryTimer){ clearTimeout(humanRetryTimer); humanRetryTimer = null; }
       camState = null;
       swoopPending = true;
       sampleGround(performance.now(), true);
       syncEntities(performance.now());
-      diag("뚠빵이 캐릭터 생성 성공 · 부품 " + pigParts.length +
-        "개 (몸통·머리·코·귀·눈·다리 4개·말린 꼬리·빛줄기·그림자·분홍 위치 링·이름표" +
-        (billboardReady ? "·billboard 스프라이트" : "") + ")" +
-        " · billboard 생성: " + (billboardReady
-          ? "예 (캔버스 아기돼지 스프라이트, 화면 고정 190×154px, depthTest 비활성화)"
-          : "아니오") +
-        " · 몸길이 약 20m (스케일 " + PIG_SCALE + "배)" +
+      diag("사람 캐릭터 생성 성공 · 키 약 " + HUMAN_HEIGHT + "m · 부품 " + humanParts.length +
+        "개 (머리·머리카락·목·몸통·팔 2개(상완·전완·손)·다리 2개(허벅지·종아리·신발)·그림자·작은 이름표)" +
         " · 지면 고도 약 " + groundH.toFixed(1) + "m" +
         (groundSampled ? " (샘플링됨)" : " (샘플링 전 기본값)") +
-        " · 캐릭터 발 고도 약 " + (groundH + PIG_LIFT).toFixed(1) +
-        "m (지면보다 " + PIG_LIFT + "m 위)" +
-        " · 몸통 중심 고도 약 " + (groundH + PIG_LIFT + 3.5 * PIG_SCALE).toFixed(1) + "m" +
-        " · 이름표 고도 약 " + (groundH + PIG_LIFT + 24).toFixed(1) + "m (머리 위)" +
-        " · 핵심 부품 depthTest 비활성화(disableDepthTestDistance=∞) 적용" +
-        " · 두정동 중심 마커: 노란 점 → 분홍 링으로 교체" +
+        " · 발 고도 약 " + groundH.toFixed(1) + "m (지면에 닿음)" +
+        " · 카메라 모드: " + (cameraMode === "first"
+          ? "1인칭 (눈높이 " + EYE_HEIGHT + "m)"
+          : "3인칭 (뒤 약 6m · 높이 약 2.2m · 어깨 너머)") +
+        " · 이동 속도 걷기 " + WALK_SPEED + "m/s · 달리기 " + RUN_SPEED + "m/s" +
         " · viewer=" + viewerSource);
       applyQuality(isMovingNow, true);
       fetchSupplemental(true);
-      if (pigRetryCount > 0){
-        toast("<b>뚠빵이</b>가 지도 위에 나타났어요. 화면 가운데 분홍 아기돼지를 움직여 보세요!", 4600);
+      if (humanRetryCount > 0){
+        toast("사람 캐릭터가 지도 위에 나타났어요. 조이스틱으로 걸어 보세요!", 4600);
       }
-      pigRetryCount = 0;
+      humanRetryCount = 0;
       return true;
     }catch(e){
-      diag("뚠빵이 3D 캐릭터 생성 예외: " + sanitize(e && e.message ? e.message : String(e)));
-      toast("지도는 열렸지만 <b>뚠빵이 캐릭터</b> 생성에 실패했어요. 설정에서 진단 기록을 복사해 보내 주세요.", 5600);
+      diag("사람 캐릭터 생성 예외: " + sanitize(e && e.message ? e.message : String(e)));
+      toast("지도는 열렸지만 <b>사람 캐릭터</b> 생성에 실패했어요. 설정에서 진단 기록을 복사해 보내 주세요.", 5600);
       return false;
     }
   }
@@ -1711,7 +1540,7 @@
   }
 
   function syncEntities(nowMs){
-    if (!pigReady || !viewer || !window.Cesium) return;
+    if (!humanReady || !viewer || !window.Cesium) return;
     var C = window.Cesium;
     nowMs = nowMs || performance.now();
     sampleGround(nowMs, false);
@@ -1724,10 +1553,10 @@
 
     var bounce = reducedMotion ? 0
       : moveBlend > 0.02
-        ? Math.abs(Math.sin(movePhase)) * 0.55 * PIG_SCALE * moveBlend
-        : Math.sin(nowMs * 0.0021) * 0.07 * PIG_SCALE;     // idle breathing
-    var headNod = reducedMotion ? 0 : Math.sin(movePhase * 2) * 0.14 * PIG_SCALE * moveBlend;
-    var earFlop = reducedMotion ? 0 : Math.sin(movePhase * 2 - 0.7) * 0.2 * PIG_SCALE * moveBlend;
+        ? Math.abs(Math.sin(movePhase)) * (isRunningNow ? 0.06 : 0.03) * moveBlend
+        : Math.sin(nowMs * 0.0021) * 0.005;    // idle breathing
+    var headNod = reducedMotion ? 0 : Math.sin(movePhase * 2) * 0.012 * moveBlend;
+    var swingBase = (isRunningNow ? 0.8 : 0.52) * moveBlend;
 
     // ENU basis in ECEF, computed once per frame at the player position
     var centerPos = C.Cartesian3.fromDegrees(player.lon, player.lat, groundH);
@@ -1752,61 +1581,60 @@
       ]);
       return C.Quaternion.fromRotationMatrix(m);
     }
-    var bodyOrientation = orientationFromXY(R, F);            // x=right, y=forward, z=up
-    var snoutOrientation = orientationFromXY(R, { x: 0, y: 0, z: -1 }); // cylinder z -> forward
+    // slight forward lean while moving (more when running)
+    var lean = reducedMotion ? 0 : moveBlend * (isRunningNow ? 0.16 : 0.06);
+    var leanY = {
+      x: F.x * Math.cos(lean), y: F.y * Math.cos(lean), z: -Math.sin(lean)
+    };
+    var bodyOrientation = orientationFromXY(R, leanY);   // x=right, y=forward, z=up
 
-    for (var i = 0; i < pigParts.length; i++){
-      var part = pigParts[i];
+    for (var i = 0; i < humanParts.length; i++){
+      var part = humanParts[i];
       var f = part.f, r = part.r, u = part.u;
       var swingAngle = 0;
-      if (part.legPhase !== undefined){
-        var ph = movePhase + part.legPhase;
-        swingAngle = Math.sin(ph) * 0.5 * moveBlend;
-        f += Math.sin(ph) * 0.85 * PIG_SCALE * moveBlend;
-        u += Math.max(0, Math.cos(ph)) * 0.42 * PIG_SCALE * moveBlend;
+      if (part.swingPhase !== undefined){
+        var ph = movePhase + part.swingPhase;
+        swingAngle = part.swingBend + Math.sin(ph) * swingBase * part.swingAmp;
+        if (part.knee && !reducedMotion){
+          // knee folds while the leg swings forward through the air
+          swingAngle -= 0.6 * moveBlend * Math.max(0, Math.cos(ph)) * (isRunningNow ? 1.25 : 1);
+        }
+        if (reducedMotion) swingAngle = part.swingBend;
+        // rotate the part around its shoulder/hip pivot (f-u plane)
+        var df = f - part.pivotF, du = u - part.pivotU;
+        var cosA = Math.cos(swingAngle), sinA = Math.sin(swingAngle);
+        f = part.pivotF + df * cosA - du * sinA;
+        u = part.pivotU + df * sinA + du * cosA;
       }
       if (part.headPart){
         f += headNod;
         u += Math.abs(headNod) * 0.5;
       }
-      if (part.earSide !== undefined) u += earFlop;
-      if (part.tailIndex !== undefined && !reducedMotion){
-        r += Math.sin(nowMs * 0.006 + part.tailIndex * 0.9) * 0.16 * PIG_SCALE * (0.35 + moveBlend);
-        u += Math.cos(nowMs * 0.006 + part.tailIndex * 0.9) * 0.07 * PIG_SCALE * (0.35 + moveBlend);
-      }
       var northM = cosT * f - sinT * r;
       var eastM = sinT * f + cosT * r;
       var lat = player.lat + northM / 111320;
       var lon = player.lon + eastM / (111320 * Math.cos(player.lat * Math.PI / 180));
-      // Feet float PIG_LIFT metres above sampled ground so the body can
-      // never sink into terrain or a building volume.
-      var height = groundH + PIG_LIFT + 0.15 + (part.fixed ? 0 : player.alt) + u + bounce * part.bounceK;
+      // Feet rest exactly on the sampled terrain height.
+      var height = groundH + (part.fixed ? 0 : player.alt) + u + bounce * part.bounceK;
       part.entity.position = C.Cartesian3.fromDegrees(lon, lat, height);
+      // In first person the body would block the eyes; keep only the
+      // ground shadow so looking down still reads as standing there.
+      part.entity.show = !(cameraMode === "first" && !part.keepInFirst);
 
       if (part.orient === "body"){
         part.entity.orientation = bodyOrientation;
-      } else if (part.orient === "snout"){
-        part.entity.orientation = snoutOrientation;
-      } else if (part.orient === "ear"){
-        var tilt = (part.earSide || 1) * 0.42;
-        var earX = vNorm({
-          x: R.x * Math.cos(tilt) + U.x * Math.sin(tilt),
-          y: R.y * Math.cos(tilt) + U.y * Math.sin(tilt),
-          z: R.z * Math.cos(tilt) + U.z * Math.sin(tilt)
-        });
-        part.entity.orientation = orientationFromXY(earX, F);
-      } else if (part.orient === "leg"){
+      } else if (part.orient === "limb"){
         // cylinder axis (local z) tilts forward/back with the swing
         var axis = vNorm({
           x: F.x * Math.sin(swingAngle),
           y: F.y * Math.sin(swingAngle),
           z: Math.cos(swingAngle)
         });
-        var legY = vCross(axis, R); // x=R, z=axis -> y = z cross x
-        part.entity.orientation = orientationFromXY(R, legY);
+        var limbY = vCross(axis, R); // x=R, z=axis -> y = z cross x
+        part.entity.orientation = orientationFromXY(R, limbY);
       }
-      // orient "none": keep Cesium's default ENU frame (vertical cylinders,
-      // ground ellipses, label) so they stay upright on the terrain.
+      // orient "none": keep Cesium's default ENU frame (ground ellipse,
+      // label) so they stay upright on the terrain.
     }
   }
 
@@ -1829,26 +1657,49 @@
   function updateFollowCamera(dt){
     if (!mapReady || !viewer || !window.Cesium || !follow) return;
     var C = window.Cesium;
-    var back = 92;                       // far enough that the ~20m pig + sprite fit the center
-    var targetH = groundH + 56 + player.alt * 0.5;
     var rad = camHeading * Math.PI / 180;
-    var camLat = player.lat - Math.cos(rad) * back / 111320;
-    var camLon = player.lon - Math.sin(rad) * back / (111320 * Math.cos(player.lat * Math.PI / 180));
+    var cosLat = Math.cos(player.lat * Math.PI / 180);
+    var first = cameraMode === "first";
+    // third: 6m behind, 0.9m to the right (over the shoulder), 2.2m up
+    // first: at the eyes, 1.65m up, a touch ahead of the head centre
+    var back = first ? -0.12 : 6;
+    var side = first ? 0 : 0.9;
+    var bob = (!reducedMotion && moveBlend > 0.02)
+      ? Math.abs(Math.sin(movePhase)) * (isRunningNow ? 0.05 : 0.025) * moveBlend : 0;
+    var targetH = groundH + (first ? EYE_HEIGHT : 2.2) + player.alt + bob;
+    var camLat = player.lat + (-Math.cos(rad) * back - Math.sin(rad) * side) / 111320;
+    var camLon = player.lon + (-Math.sin(rad) * back + Math.cos(rad) * side) / (111320 * cosLat);
     if (!camState){
-      camState = { lat: camLat, lon: camLon, h: swoopPending ? groundH + 850 : targetH };
+      camState = { lat: camLat, lon: camLon,
+        h: swoopPending && !first ? groundH + 70 : targetH };
     }
-    var k = Math.min(1, dt * 4.5);
-    var kH = Math.min(1, dt * (swoopPending ? 2.3 : 4.5));
+    var k = Math.min(1, dt * (first ? 18 : 7));
+    var kH = Math.min(1, dt * (swoopPending ? 1.7 : first ? 18 : 7));
     camState.lat += (camLat - camState.lat) * k;
     camState.lon += (camLon - camState.lon) * k;
     camState.h += (targetH - camState.h) * kH;
-    if (swoopPending && Math.abs(camState.h - targetH) < 3) swoopPending = false;
+    if (swoopPending && Math.abs(camState.h - targetH) < 0.4) swoopPending = false;
+    // never sink into the terrain under the camera itself
+    var nowMs = performance.now();
+    if (nowMs - lastCamGroundSample > 200){
+      lastCamGroundSample = nowMs;
+      var cg = groundHeightAt(camState.lat, camState.lon);
+      if (cg !== null) camGroundH = cg;
+    }
+    var minH = (camGroundH !== null ? camGroundH : groundH) + (first ? 1.15 : 0.55);
+    var camH = Math.max(camState.h, minH);
+    // pitch: look at head height ahead; during the opening swoop this
+    // naturally tilts down at the character, then settles near level.
+    var lookH = groundH + (first ? EYE_HEIGHT - 0.04 : 1.5) + player.alt;
+    var pitchDeg = first ? -2
+      : Math.max(swoopPending ? -82 : -55, Math.min(-4,
+          Math.atan2(lookH - camH, Math.max(1, back)) * 180 / Math.PI - 3));
     try{
       viewer.camera.setView({
-        destination: C.Cartesian3.fromDegrees(camState.lon, camState.lat, camState.h),
+        destination: C.Cartesian3.fromDegrees(camState.lon, camState.lat, camH),
         orientation: {
           heading: C.Math.toRadians(camHeading),
-          pitch: C.Math.toRadians(-30),  // pig sits just above screen center
+          pitch: C.Math.toRadians(pitchDeg),
           roll: 0
         }
       });
@@ -2166,6 +2017,7 @@
     if (k === " ") jump();
     if (k === "q") rotateCam(-15);
     if (k === "e") rotateCam(15);
+    if (k === "v") setViewMode(cameraMode === "first" ? "third" : "first");
   });
   window.addEventListener("keyup", function(e){ keys[e.key.toLowerCase()] = false; });
   window.addEventListener("blur", function(){ keys = {}; joy.x = joy.y = 0; rotHeld = 0; });
@@ -2175,7 +2027,7 @@
   }
   function jump(){
     if (player.grounded){
-      player.vy = 9.5;
+      player.vy = 3.2;   // ~0.5m human jump
       player.grounded = false;
       if (startedAt === null && stage < 2) startedAt = performance.now();
     }
@@ -2191,10 +2043,29 @@
   function setFollow(on, silent){
     follow = on;
     els.followBtn.setAttribute("aria-pressed", on ? "true" : "false");
-    if (on){ camState = null; if (pigReady) swoopPending = false; }
-    if (!silent) toast(on ? "카메라가 뚠빵이를 따라가요." : "자유 카메라예요. 지도를 드래그·확대해서 둘러보세요.");
+    if (on){ camState = null; if (humanReady) swoopPending = false; }
+    if (!silent) toast(on ? "카메라가 캐릭터를 따라가요." : "자유 카메라예요. 지도를 드래그·확대해서 둘러보세요.");
   }
   els.followBtn.addEventListener("click", function(){ setFollow(!follow); });
+
+  function setViewMode(mode, silent){
+    cameraMode = mode === "first" ? "first" : "third";
+    els.viewBtn.textContent = cameraMode === "first" ? "시점: 1인칭" : "시점: 3인칭";
+    els.viewBtn.setAttribute("aria-pressed", cameraMode === "first" ? "true" : "false");
+    if (!follow) setFollow(true, true);
+    camState = null;
+    swoopPending = false;
+    syncEntities(performance.now());
+    diag("카메라 모드 전환: " + (cameraMode === "first"
+      ? "1인칭 (눈높이 " + EYE_HEIGHT + "m · 몸통 숨김)"
+      : "3인칭 (뒤 약 6m · 높이 약 2.2m · 어깨 너머)"));
+    if (!silent) toast(cameraMode === "first"
+      ? "<b>1인칭 시점</b>이에요. 눈높이 1.65m에서 거리를 봐요."
+      : "<b>3인칭 시점</b>이에요. 캐릭터 어깨 너머로 봐요.");
+  }
+  els.viewBtn.addEventListener("click", function(){
+    setViewMode(cameraMode === "first" ? "third" : "first");
+  });
 
   function bindRotate(id, dir){
     var btn = $(id);
@@ -2231,8 +2102,8 @@
     if (joy.x || joy.y){
       var rad = camHeading * Math.PI / 180;
       var fwd = -joy.y, str = joy.x;
-      var north = (Math.cos(rad) * fwd - Math.sin(rad) * str) * 7;
-      var east  = (Math.sin(rad) * fwd + Math.cos(rad) * str) * 7;
+      var north = (Math.cos(rad) * fwd - Math.sin(rad) * str) * 0.35;
+      var east  = (Math.sin(rad) * fwd + Math.cos(rad) * str) * 0.35;
       movePlayer(north, east);
       player.heading = (Math.atan2(east, north) * 180 / Math.PI + 360) % 360;
     }
@@ -2253,22 +2124,22 @@
   $("viewStationBtn").addEventListener("click", function(){
     if (!mapReady){ toast("실사 지도를 먼저 켜면 두정역으로 카메라가 날아가요."); return; }
     setFollow(false, true);
-    flyCameraTo(STATION.lat, STATION.lon, 650, -48);
+    flyCameraTo(STATION.lat, STATION.lon, 120, -35);
     toast("<b>두정역</b>을 보고 있어요. 따라가기를 다시 켜면 캐릭터로 돌아가요.");
   });
   $("viewCenterBtn").addEventListener("click", function(){
     if (!mapReady){ toast("실사 지도를 먼저 켜면 두정동 중심으로 카메라가 날아가요."); return; }
     setFollow(false, true);
-    flyCameraTo(CENTER.lat, CENTER.lon, 1100, -52);
+    flyCameraTo(CENTER.lat, CENTER.lon, 200, -40);
     toast("<b>두정동 중심</b>을 보고 있어요.");
   });
-  $("findPigBtn").addEventListener("click", function(){
-    if (!mapReady){ toast("실사 지도를 먼저 켜면 카메라가 뚠빵이에게 이동해요."); return; }
+  $("findHumanBtn").addEventListener("click", function(){
+    if (!mapReady){ toast("실사 지도를 먼저 켜면 카메라가 캐릭터에게 이동해요."); return; }
     setFollow(true, true);
     camState = null;
     swoopPending = false;
     setSettings(false);
-    toast("카메라가 <b>뚠빵이</b>에게 돌아왔어요. 화면 가운데 분홍 아기돼지예요.");
+    toast("카메라가 <b>캐릭터</b>에게 돌아왔어요.");
   });
   $("resetBtn").addEventListener("click", function(){
     player.lat = STATION.lat; player.lon = STATION.lon;
@@ -2277,7 +2148,7 @@
     camState = null; swoopPending = false;
     sampleGround(performance.now(), true);
     syncEntities(performance.now());
-    toast("뚠빵이를 <b>두정역</b>으로 옮겼어요.");
+    toast("캐릭터를 <b>두정역</b>으로 옮겼어요.");
     checkStage();
   });
   $("restartBtn").addEventListener("click", function(){
@@ -2297,7 +2168,7 @@
     var t = target();
     if (!t) return;
     var d = distM(player.lat, player.lon, t.lat, t.lon);
-    var radius = stage === 0 ? 38 : 45;
+    var radius = 12;   // arrive on foot, at human scale
     if (d <= radius){
       if (stage === 0){
         stage = 1;
@@ -2356,7 +2227,7 @@
     var hr = player.heading * Math.PI / 180;
     ctx.save();
     ctx.translate(px, py); ctx.rotate(hr);
-    ctx.fillStyle = "#ff7d9c";
+    ctx.fillStyle = "#ff9f43";
     ctx.beginPath(); ctx.moveTo(0, -15); ctx.lineTo(10, 11); ctx.lineTo(0, 5); ctx.lineTo(-10, 11); ctx.closePath(); ctx.fill();
     ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.stroke();
     ctx.restore();
@@ -2379,23 +2250,23 @@
     ctx.strokeStyle = "#37d5e8"; ctx.lineWidth = 2.5; ctx.stroke();
     ctx.fillStyle = "#ffc857";
     ctx.beginPath(); ctx.arc(BX(CENTER.lon), BY(CENTER.lat), 3.5, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "#ff7d9c";
+    ctx.fillStyle = "#ff9f43";
     ctx.beginPath(); ctx.arc(BX(player.lon), BY(player.lat), 5, 0, Math.PI * 2); ctx.fill();
     ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.stroke();
     ctx.fillStyle = "#e8f1fa"; ctx.font = "bold 17px sans-serif"; ctx.textAlign = "left";
     ctx.fillText("천안시 범위", ix + 7, iy + ih - 5);
   }
 
-  /* ---------------- shell pig (pre-map) ---------------- */
-  function updateShellPig(now){
+  /* ---------------- shell person (pre-map) ---------------- */
+  function updateShellHuman(now){
     if (mapReady) return;
     var bouncePx = reducedMotion ? 0
       : moveBlend > 0.02
-        ? Math.abs(Math.sin(movePhase)) * 16 * moveBlend
-        : Math.sin(now * 0.0021) * 3;
+        ? Math.abs(Math.sin(movePhase)) * 7 * moveBlend
+        : Math.sin(now * 0.0021) * 2;
     var tilt = joy.x * 7;
-    els.shellPig.style.transform =
-      "translateX(-50%) translateY(" + (-bouncePx - player.alt * 7).toFixed(1) +
+    els.shellHuman.style.transform =
+      "translateX(-50%) translateY(" + (-bouncePx - player.alt * 26).toFixed(1) +
       "px) rotate(" + tilt.toFixed(1) + "deg)";
     var facingLeft = Math.sin(displayHeading * Math.PI / 180) < -0.15;
     els.shellFlip.style.transform = facingLeft ? "scaleX(-1)" : "scaleX(1)";
@@ -2422,6 +2293,7 @@
       if (rotHeld) rotateCam(rotHeld * 65 * dt);
 
       var running = runMode || keys["shift"];
+      isRunningNow = !!running;
       isMovingNow = len > 0.01;
       moveBlend += ((isMovingNow ? 1 : 0) - moveBlend) * Math.min(1, dt * 6);
       if (isMovingNow && !reducedMotion){
@@ -2429,7 +2301,7 @@
       }
       var headingDiff = ((player.heading - displayHeading + 540) % 360) - 180;
       displayHeading = (displayHeading + headingDiff * Math.min(1, dt * 8) + 360) % 360;
-      var speed = running ? 46 : 17;   // prototype speed so the neighborhood is traversable
+      var speed = running ? RUN_SPEED : WALK_SPEED;   // human pace: 5.0 / 1.6 m/s
       if (len > 0.01){
         var rad = camHeading * Math.PI / 180;
         var north = (Math.cos(rad) * fwd - Math.sin(rad) * str) * speed * dt;
@@ -2440,7 +2312,7 @@
       }
 
       if (!player.grounded){
-        player.vy -= 26 * dt;
+        player.vy -= 9.8 * dt;
         player.alt += player.vy * dt;
         if (player.alt <= 0){ player.alt = 0; player.vy = 0; player.grounded = true; }
       }
@@ -2448,7 +2320,7 @@
       syncEntities(now);
       updateFollowCamera(dt);
       enforceCameraBounds();
-      updateShellPig(now);
+      updateShellHuman(now);
 
       if (mapReady && viewer){
         // Dynamic quality: performance while moving, sharpness once
