@@ -201,6 +201,11 @@
     bottom:calc(48px + var(--bottom-pad));font-size:11px;color:rgba(214,228,242,.75);
     text-shadow:0 1px 6px rgba(0,0,0,.8);pointer-events:none;white-space:nowrap;
   }
+  #charCredit{
+    position:fixed;z-index:9;right:14px;top:64px;
+    font-size:10.5px;color:rgba(214,228,242,.8);text-align:right;
+    text-shadow:0 1px 6px rgba(0,0,0,.85);pointer-events:none;white-space:nowrap;
+  }
   #toast{
     position:fixed;z-index:20;left:50%;top:18px;transform:translate(-50%,-16px);
     max-width:min(92vw,520px);padding:12px 18px;border-radius:13px;text-align:center;
@@ -223,6 +228,7 @@
   #shellHuman svg{display:block;width:100%;height:auto}
   body.map-ready #shellHuman{opacity:0}
   body.settings-open #minimapWrap{opacity:0;pointer-events:none}
+  body.settings-open #charCredit{opacity:0}
   body.settings-open #placeholder .waiting{opacity:0}
   #placeholder .waiting{transition:opacity .3s ease}
   @media (max-width:720px){
@@ -242,6 +248,7 @@
     #minimapWrap .cap{display:none}
     #hint{display:none}
     #attrib{bottom:calc(162px + var(--bottom-pad));font-size:10.5px}
+    #charCredit{right:10px;top:158px;font-size:10px}
     body.settings-open #attrib{opacity:0}
     #placeholder .coord{display:none}
     #placeholder .waiting{top:40%}
@@ -280,7 +287,7 @@
   <div class="coord">천안시 서북구 두정동<br>36.8335, 127.1420<br>두정역 36.8340, 127.1492</div>
   <div class="waiting">
     <div class="big">우리 동네 <em>두정동</em>,<br>실사로 걸어보기</div>
-    <p id="waitingText">브이월드 인증키를 넣고 시작하면 실제 건물과 위성영상이 깔린 3D 지도가 열려요.<br>키를 넣기 전에도 아래 조이스틱으로 캐릭터 이동과 미션을 미리 시험할 수 있어요. 지도가 열리면 키 1.75m 캐릭터 뒤 약 4.5m, 높이 약 2.4m에서 살짝 내려다보는 3인칭 시점으로 거리를 봐요.</p>
+    <p id="waitingText">브이월드 인증키를 넣고 시작하면 실제 건물과 위성영상이 깔린 3D 지도가 열려요.<br>키를 넣기 전에도 아래 조이스틱으로 캐릭터 이동과 미션을 미리 시험할 수 있어요. 지도가 열리면 키 약 1.8m 캐릭터 뒤 약 4.5m, 높이 약 2.4m에서 살짝 내려다보는 3인칭 시점으로 거리를 봐요.</p>
   </div>
 </div>
 
@@ -383,7 +390,7 @@
 
   <p class="note">
     조작: <b>WASD·방향키</b> 이동, <b>Shift</b> 달리기, <b>Space</b> 점프, <b>Q/E</b> 카메라 회전, <b>V</b> 시점 전환. 휴대폰에서는 조이스틱과 오른쪽 버튼을 쓰세요.
-    캐릭터는 외부 모델 파일 없이 Cesium 프리미티브로 만든 키 약 1.75m 사람이에요. 발이 지면에 닿게 서서 걷기 1.6m/s, 달리기 5m/s로 움직이고 팔·다리가 함께 흔들려요.
+    캐릭터는 실제 리깅·애니메이션 GLB 모델인 Cesium Man(© Cesium, CC-BY 4.0)이에요. 키 약 1.8m로 발이 지면에 닿게 서서 걷기 1.6m/s, 달리기 5m/s로 움직이고, 이동하면 걷기 애니메이션이 재생되고 멈추면 일시정지하며 달리면 애니메이션이 빨라져요. 캐릭터가 안 보이면 아래 연결 진단 기록에 GLB 로드 성공·실패가 남으니 진단 복사로 보내 주세요.
     기본 시점은 캐릭터 뒤 약 4.5m, 높이 약 2.4m에서 살짝 내려다보는 3인칭(시야각 약 60도, 캐릭터가 화면 중앙보다 살짝 왼쪽·아래에 와요)이고, 이동 방향으로 카메라가 부드럽게 따라 돌아요. 조이스틱 방향은 카메라 기준이에요. 위 <b>시점</b> 버튼이나 V 키로 눈높이 1.65m 1인칭으로 바꿀 수 있어요. 캐릭터가 안 보이면 위 <b>캐릭터에게 카메라 이동</b>을 눌러 보세요.
     카메라 따라가기를 끄면 지도를 드래그·확대해서 자유롭게 둘러볼 수 있어요.
   </p>
@@ -421,6 +428,7 @@
 </div>
 
 <div id="attrib">지도 데이터 · 국토교통부 브이월드(VWorld)</div>
+<div id="charCredit">Character: Cesium Man © Cesium, CC-BY 4.0</div>
 <div id="hint"><b>WASD</b> 이동 · <b>Shift</b> 달리기 · <b>Space</b> 점프 · <b>Q/E</b> 회전 · <b>V</b> 시점 전환</div>
 <div id="toast" role="status"></div>
 
@@ -443,10 +451,20 @@
   var startedAt = null, finishedSec = null;
   var mapReady = false, mapLoading = false, scriptLoaded = false;
   var vwMap = null, viewer = null;
-  var playerEntity = null, ringEntity = null, beaconEntity = null, centerEntity = null;
+  var beaconEntity = null, centerEntity = null, shadowEntity = null;
   var camState = null;     // smoothed follow-camera position
-  var humanParts = [];       // 3D human body parts (Cesium entities)
-  var humanReady = false, humanRetryTimer = null, humanRetryCount = 0;
+  var sceneReady = false, sceneRetryTimer = null, sceneRetryCount = 0;
+  // Real rigged/animated GLB character (Cesium Man, CC-BY 4.0, (c) Cesium),
+  // loaded as a scene primitive -- no primitive body parts anymore.
+  var MODEL_URL = "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/CesiumMan/glTF-Binary/CesiumMan.glb";
+  var MODEL_NATIVE_HEIGHT = 1.5065;   // measured from the GLB mesh bounds
+  var MODEL_SCALE = 1.8 / MODEL_NATIVE_HEIGHT;   // -> about 1.8m tall
+  var charModel = null, charAnim = null;
+  var charModelReady = false, charLoadState = "idle";   // idle|loading|ready|failed
+  var gltfAnimNames = [];
+  var animPhase = 0, animMultiplier = 0;   // walk-cycle phase (cycles) + speed
+  var ANIM_DURATION = 2.0;                 // CesiumMan walk cycle, seconds
+  var WALK_ANIM_MULT = 1.6, RUN_ANIM_MULT = 2.9;
   var cameraMode = "third";  // "third" = over-shoulder, "first" = eye level 1.65m
   var isRunningNow = false;
   var camGroundH = null, lastCamGroundSample = 0;
@@ -455,10 +473,10 @@
   var movePhase = 0, moveBlend = 0, isMovingNow = false;
   var groundH = 55;        // terrain height under the player (sampled; 55 = placeholder until known)
   var groundSampled = false, lastGroundSample = 0;
-  // Human scale: 1.75m tall, feet planted on the sampled terrain height.
-  var HUMAN_HEIGHT = 1.75, EYE_HEIGHT = 1.65;
+  // Human scale: GLB model scaled to about 1.8m, feet on sampled terrain.
+  var HUMAN_HEIGHT = 1.8, EYE_HEIGHT = 1.65;
   // Reference (GTA-style third person) framing: camera ~4.5m behind the
-  // 1.75m character at ~2.4m height, ~60 degree FOV, character slightly
+  // 1.8m character at ~2.4m height, ~60 degree FOV, character slightly
   // left/below centre so it fills roughly 40% of the screen height.
   var CAM_BACK = 4.5, CAM_HEIGHT = 2.4, CAM_SIDE = 0.55, CAM_FOV_DEG = 60;
   var lastManualCamRotate = 0;
@@ -608,7 +626,7 @@
     }
   });
   diag("페이지 열림 · 도메인: " + (location.hostname || "없음(파일로 열림)") + " · 프로토콜: " + location.protocol);
-  diag("카메라 모드: 3인칭 (캐릭터 뒤 약 " + CAM_BACK + "m · 높이 약 " + CAM_HEIGHT + "m · 시야각 약 " + CAM_FOV_DEG + "도 · 캐릭터 화면 왼쪽·아래 오프셋) · 시점 버튼/V 키로 1인칭(눈높이 1.65m) 전환 가능 · 캐릭터 키 약 1.75m · 걷기 1.6m/s 달리기 5m/s · 조이스틱은 카메라 기준, 카메라는 이동 방향으로 부드럽게 따라 돎");
+  diag("카메라 모드: 3인칭 (캐릭터 뒤 약 " + CAM_BACK + "m · 높이 약 " + CAM_HEIGHT + "m · 시야각 약 " + CAM_FOV_DEG + "도 · 캐릭터 화면 왼쪽·아래 오프셋) · 시점 버튼/V 키로 1인칭(눈높이 1.65m) 전환 가능 · 캐릭터 키 약 1.8m · 걷기 1.6m/s 달리기 5m/s · 조이스틱은 카메라 기준, 카메라는 이동 방향으로 부드럽게 따라 돎");
   function distM(aLat, aLon, bLat, bLon){
     var dLat = (bLat - aLat) * 111320;
     var dLon = (bLon - aLon) * 111320 * Math.cos(aLat * Math.PI / 180);
@@ -1242,16 +1260,15 @@
     if (e.key === "Enter"){ e.preventDefault(); startMap(); }
   });
 
-  /* ---------------- Cesium 3D human character ----------------
-     외부 모델 파일(GLB 등) 없이 Cesium 엔티티 프리미티브(타원체·
-     원기둥)만으로 키 약 1.75m 사람을 만듭니다.
-     머리(피부색 구 + 머리카락 캡)·목·몸통(티셔츠)·팔 2개(상완·
-     전완·손)·다리 2개(바지·신발) 비율로 구성하고, 걷기/달리기 때
-     팔·다리가 반대 위상으로 스윙하며 몸통이 미세하게 바운스합니다.
-     발은 지면 샘플 고도에 정확히 닿게 배치합니다(띄우지 않음).
-     각 부품은 플레이어 좌표 기준 로컬 오프셋(앞 f · 오른쪽 r · 위 u,
-     단위 m)을 매 프레임 회전시켜 배치하고, 팔다리는 어깨/엉덩이
-     피벗을 중심으로 회전합니다. */
+  /* ---------------- Cesium Man GLB character ----------------
+     프리미티브 몸통 부품은 전부 제거하고, 실제 리깅·애니메이션 GLB
+     모델(Cesium Man, CC-BY 4.0, (c) Cesium)을 Cesium.Model.fromGltfAsync로
+     불러와 scene.primitives에 추가합니다(entity model 아님).
+     readyEvent 후 걷기 애니메이션을 REPEAT로 재생하고, 매 프레임
+     플레이어 좌표·지면 샘플 고도·이동 방향 heading으로 modelMatrix를
+     갱신합니다. 애니메이션 위상은 직접 누적해 정지 시 일시정지(0),
+     걷기 multiplier 1.6, 달리기 2.9로 부드럽게 속도가 바뀌고
+     자세가 끊기지 않습니다. 발은 지면 샘플 고도에 닿게 둡니다. */
 
   function isViewerLike(v){
     return !!(v && typeof v === "object" && v.entities &&
@@ -1305,34 +1322,167 @@
       groundH = h;
       groundSampled = true;
       diag("지면 고도 샘플링 성공: 약 " + h.toFixed(1) +
-        "m · 사람 캐릭터 발 고도 약 " + h.toFixed(1) +
+        "m · 캐릭터 발 고도 약 " + h.toFixed(1) +
         "m (지면에 닿음, 띄우지 않음) · 눈높이 약 " + (h + EYE_HEIGHT).toFixed(1) + "m");
     } else {
       groundH += (h - groundH) * 0.7;
     }
   }
 
-  function setupEntities(){
-    if (humanReady) return true;
-    viewer = findViewer();
-    var hasCesium = !!(window.Cesium && window.Cesium.Cartesian3 && window.Cesium.Color &&
-      window.Cesium.Quaternion && window.Cesium.Matrix3 && window.Cesium.Transforms);
-    if (humanRetryCount === 0){
-      diag("사람 캐릭터 준비 · viewer: " + (viewer ? viewerSource : "찾지 못함") +
-        " · Cesium: " + (hasCesium ? "예" : "아니오"));
+  function characterModelMatrix(){
+    var C = window.Cesium;
+    var position = C.Cartesian3.fromDegrees(player.lon, player.lat, groundH + player.alt);
+    var hpr = new C.HeadingPitchRoll(C.Math.toRadians(displayHeading), 0, 0);
+    return C.Transforms.headingPitchRollToFixedFrame(position, hpr);
+  }
+
+  function startWalkAnimation(model){
+    var C = window.Cesium;
+    try {
+      if (model.activeAnimations) model.activeAnimations.animateWhilePaused = true;
+      var anims = model.activeAnimations.addAll({
+        loop: C.ModelAnimationLoop.REPEAT,
+        multiplier: 1.0,
+        // Local animation time is our accumulated walk phase (in cycles):
+        // frozen while idle, advancing at the walk/run multiplier.
+        animationTime: function(duration, seconds){ return animPhase; }
+      });
+      charAnim = (anims && anims.length) ? anims[0] : null;
+      var animName = (charAnim && charAnim.name) ? charAnim.name
+        : (gltfAnimNames.length ? gltfAnimNames[0] : "(이름 없음 · index 0 · 걷기)");
+      diag("걷기 애니메이션 재생 시작 · 애니메이션 이름: " + animName +
+        " · loop=REPEAT · multiplier 정지 0(일시정지) / 걷기 " + WALK_ANIM_MULT +
+        " / 달리기 " + RUN_ANIM_MULT +
+        " · viewer.clock.shouldAnimate=" +
+        (viewer && viewer.clock ? String(!!viewer.clock.shouldAnimate) : "?"));
+    } catch (e) {
+      diag("걷기 애니메이션 시작 실패: " +
+        sanitize(e && e.message ? e.message : String(e)));
+      toast("<b>캐릭터 애니메이션</b>을 시작하지 못했어요. 설정에서 진단 기록을 복사해 보내 주세요.", 5600);
     }
-    if (!viewer || !hasCesium){
-      humanRetryCount++;
-      if (humanRetryCount <= 20){
-        if (humanRetryTimer) clearTimeout(humanRetryTimer);
-        humanRetryTimer = setTimeout(setupEntities, 700);
-        if (humanRetryCount === 1){
-          diag("뷰어/세슘 객체가 아직 준비되지 않아 0.7초 간격으로 캐릭터 생성을 재시도합니다 (최대 20회).");
+  }
+
+  function characterLoadFailed(err){
+    charLoadState = "failed";
+    var message = err && err.message ? err.message : String(err);
+    diag("캐릭터 GLB 로드 실패: " + sanitize(message) + " · URL: " + MODEL_URL);
+    setStatus("err", "캐릭터 모델 로드 실패 · 진단 기록 확인");
+    toast("<b>캐릭터 모델(Cesium Man GLB)을 불러오지 못했어요.</b> 네트워크를 확인한 뒤 설정의 <b>캐릭터에게 카메라 이동</b>을 눌러 다시 시도하거나, 진단 기록을 복사해 보내 주세요. 지도는 그대로 쓸 수 있어요.", 6800);
+  }
+
+  function loadCharacterModel(){
+    if (charLoadState === "loading" || charLoadState === "ready") return;
+    if (!viewer || !window.Cesium || !window.Cesium.Model){
+      characterLoadFailed(new Error("Cesium.Model API를 찾을 수 없음"));
+      return;
+    }
+    var C = window.Cesium;
+    charLoadState = "loading";
+    try { if (viewer.clock) viewer.clock.shouldAnimate = true; } catch (e) { /* optional */ }
+    var useAsync = typeof C.Model.fromGltfAsync === "function";
+    diag("캐릭터 GLB 로드 시작 · Cesium Man (CC-BY 4.0, © Cesium) · " + MODEL_URL +
+      " · 방식: " + (useAsync
+        ? "Cesium.Model.fromGltfAsync → scene.primitives 추가"
+        : "fromGltfAsync가 없는 Cesium 버전이라 Model.fromGltf 폴백 → scene.primitives 추가") +
+      " · 스케일 " + MODEL_SCALE.toFixed(3) + " (원본 높이 약 " +
+      MODEL_NATIVE_HEIGHT.toFixed(2) + "m → 키 약 " + HUMAN_HEIGHT + "m)" +
+      " · viewer.clock.shouldAnimate=true");
+    var options = {
+      url: MODEL_URL,
+      scale: MODEL_SCALE,
+      modelMatrix: characterModelMatrix(),
+      minimumPixelSize: 32,
+      cull: false,
+      credit: "Character: Cesium Man © Cesium, CC-BY 4.0",
+      showCreditsOnScreen: false,
+      gltfCallback: function(gltf){
+        var list = (gltf && gltf.animations) ? gltf.animations : [];
+        gltfAnimNames = list.map(function(a, i){
+          return (a && a.name) ? a.name : "(이름 없음 · index " + i + " · 걷기)";
+        });
+        diag("캐릭터 GLB 애니메이션 목록: " +
+          (gltfAnimNames.length ? gltfAnimNames.join(", ") : "없음"));
+      }
+    };
+    function onReady(model){
+      if (charModelReady) return;
+      charModelReady = true;
+      charLoadState = "ready";
+      try { if (viewer.clock) viewer.clock.shouldAnimate = true; } catch (e) { /* optional */ }
+      diag("캐릭터 GLB 로드 성공 · readyEvent 수신 · scene.primitives의 리깅 모델" +
+        " · 키 약 " + HUMAN_HEIGHT + "m · 발 고도 약 " + groundH.toFixed(1) +
+        "m (지면 샘플 고도) · 애니메이션 이름: " +
+        (gltfAnimNames.length ? gltfAnimNames.join(", ") : "(이름 없음 · index 0 · 걷기)"));
+      startWalkAnimation(model);
+      syncEntities(performance.now());
+      setStatus("ok", "브이월드 실사 지도 연결됨 · 캐릭터 표시 중");
+      toast("<b>3D 사람 캐릭터</b>가 나타났어요. 조이스틱으로 걸으면 걷기 애니메이션이 재생돼요!", 4200);
+    }
+    function attach(model){
+      charModel = model;
+      viewer.scene.primitives.add(model);
+      diag("캐릭터 모델을 scene.primitives에 추가했어요 · model.ready=" +
+        !!model.ready + " · readyEvent 대기");
+      if (model.errorEvent && model.errorEvent.addEventListener){
+        model.errorEvent.addEventListener(function(err){
+          diag("캐릭터 모델 오류 이벤트: " +
+            sanitize(err && err.message ? err.message : String(err)));
+        });
+      }
+      if (model.readyEvent && model.readyEvent.addEventListener){
+        model.readyEvent.addEventListener(function(){ onReady(model); });
+      }
+      if (model.ready) onReady(model);
+      setTimeout(function(){
+        if (!charModelReady && charModel){
+          if (charModel.ready) onReady(charModel);
+          else diag("캐릭터 GLB readyEvent가 8초 안에 오지 않았어요 (model.ready=false). 네트워크가 느리면 조금 더 기다려 주세요.");
+        }
+      }, 8000);
+      syncEntities(performance.now());
+    }
+    try {
+      if (useAsync){
+        C.Model.fromGltfAsync(options).then(attach, characterLoadFailed);
+      } else if (typeof C.Model.fromGltf === "function"){
+        var model = C.Model.fromGltf(options);
+        attach(model);
+        if (model.readyPromise && model.readyPromise.then){
+          model.readyPromise.then(function(){ onReady(model); }, characterLoadFailed);
         }
       } else {
-        diag("사람 캐릭터 생성 실패: viewer=" + (viewer ? viewerSource : "없음") +
+        characterLoadFailed(new Error("Cesium.Model.fromGltfAsync/fromGltf 모두 없음"));
+      }
+    } catch (e) {
+      characterLoadFailed(e);
+    }
+  }
+
+  function setupEntities(){
+    if (sceneReady) return true;
+    viewer = findViewer();
+    var hasCesium = !!(window.Cesium && window.Cesium.Cartesian3 && window.Cesium.Color &&
+      window.Cesium.HeadingPitchRoll && window.Cesium.Transforms && window.Cesium.Model);
+    if (sceneRetryCount === 0){
+      diag("캐릭터·마커 준비 · viewer: " + (viewer ? viewerSource : "찾지 못함") +
+        " · Cesium: " + (hasCesium ? "예" : "아니오") +
+        " · Cesium.Model.fromGltfAsync: " +
+        (window.Cesium && window.Cesium.Model &&
+         typeof window.Cesium.Model.fromGltfAsync === "function"
+          ? "예" : "아니오(Model.fromGltf 폴백 사용)"));
+    }
+    if (!viewer || !hasCesium){
+      sceneRetryCount++;
+      if (sceneRetryCount <= 20){
+        if (sceneRetryTimer) clearTimeout(sceneRetryTimer);
+        sceneRetryTimer = setTimeout(setupEntities, 700);
+        if (sceneRetryCount === 1){
+          diag("뷰어/세슘 객체가 아직 준비되지 않아 0.7초 간격으로 캐릭터 준비를 재시도합니다 (최대 20회).");
+        }
+      } else {
+        diag("캐릭터 준비 실패: viewer=" + (viewer ? viewerSource : "없음") +
           " · Cesium=" + (hasCesium ? "있음" : "없음") + " · 20회 재시도 후 포기");
-        toast("지도는 열렸지만 <b>사람 캐릭터</b>를 붙일 뷰어를 찾지 못했어요. 설정에서 진단 기록을 복사해 보내 주세요.", 5600);
+        toast("지도는 열렸지만 <b>캐릭터</b>를 붙일 뷰어를 찾지 못했어요. 설정에서 진단 기록을 복사해 보내 주세요.", 5600);
       }
       return false;
     }
@@ -1341,104 +1491,18 @@
       // Real occlusion: the person stands on the terrain and can pass
       // behind buildings, like a person on the street.
       try { viewer.scene.globe.depthTestAgainstTerrain = true; } catch (e) { /* optional */ }
+      try { if (viewer.clock) viewer.clock.shouldAnimate = true; } catch (e) { /* optional */ }
 
       var col = function(hex, alpha){
         var c = C.Color.fromCssColorString(hex);
         return alpha === undefined ? c : c.withAlpha(alpha);
       };
-      var startPos = C.Cartesian3.fromDegrees(player.lon, player.lat, groundH + 0.9);
-      humanParts = [];
+      var startPos = C.Cartesian3.fromDegrees(player.lon, player.lat, groundH + 0.03);
 
-      function addPart(name, graphic, local){
-        var def = { name: name, position: startPos };
-        def[graphic.kind] = graphic.props;
-        var entity = viewer.entities.add(def);
-        var part = {
-          entity: entity,
-          f: local.f || 0, r: local.r || 0, u: local.u || 0,
-          orient: local.orient || "body",
-          bounceK: local.bounceK === undefined ? 1 : local.bounceK,
-          swingPhase: local.swingPhase, swingAmp: local.swingAmp || 1,
-          swingBend: local.swingBend || 0, knee: !!local.knee,
-          pivotF: local.pivotF || 0, pivotU: local.pivotU || 0,
-          headPart: !!local.headPart, fixed: !!local.fixed,
-          keepInFirst: !!local.keepInFirst
-        };
-        humanParts.push(part);
-        return part;
-      }
-      // radii: x = right, y = forward, z = up (body orientation below)
-      function ellipsoid(rx, ry, rz, color){
-        return { kind: "ellipsoid", props: {
-          radii: new C.Cartesian3(rx, ry, rz),
-          material: color, outline: false, subdivisions: 20, show: true
-        } };
-      }
-      function cylinder(length, topRadius, bottomRadius, color){
-        return { kind: "cylinder", props: {
-          length: length, topRadius: topRadius, bottomRadius: bottomRadius,
-          material: color, outline: false, slices: 16, show: true
-        } };
-      }
-
-      var skinCol = col("#e8b08a"), hairCol = col("#2b211c"),
-          shirtCol = col("#eef1f4"), pantsCol = col("#3a3f44"),
-          shoeCol = col("#4a4f55"), darkCol = col("#241a16"),
-          capCol = col("#9aa3ab"), capBrimCol = col("#7e878f");
-
-      // legs: thigh + shin (pants) + shoe, hip pivot at u=0.95
-      [-1, 1].forEach(function(side){
-        var phase = side < 0 ? 0 : Math.PI;   // left leg forward first
-        var r = side * 0.11;
-        addPart("사람 허벅지(반바지)", cylinder(0.44, 0.095, 0.075, pantsCol),
-          { r: r, u: 0.73, orient: "limb", swingPhase: phase, swingAmp: 1, pivotU: 0.95, bounceK: 0.4 });
-        addPart("사람 종아리", cylinder(0.42, 0.06, 0.045, skinCol),
-          { r: r, u: 0.30, orient: "limb", swingPhase: phase, swingAmp: 0.85,
-            swingBend: -0.05, knee: true, pivotU: 0.95, bounceK: 0.25 });
-        addPart("사람 신발", ellipsoid(0.055, 0.135, 0.045, shoeCol),
-          { f: 0.045, r: r, u: 0.045, orient: "limb", swingPhase: phase, swingAmp: 0.55,
-            knee: true, pivotU: 0.95, bounceK: 0.1 });
-      });
-      // pelvis + torso (t-shirt) + shoulders
-      addPart("사람 골반", ellipsoid(0.17, 0.115, 0.13, pantsCol), { u: 0.99 });
-      addPart("사람 몸통", ellipsoid(0.205, 0.125, 0.27, shirtCol), { u: 1.24 });
-      addPart("사람 어깨", ellipsoid(0.215, 0.11, 0.10, shirtCol), { u: 1.43 });
-      addPart("사람 셔츠 등 무늬", ellipsoid(0.11, 0.035, 0.13, pantsCol), { f: -0.105, u: 1.28 });
-      // arms: upper arm (sleeve) + forearm (skin) + hand, shoulder pivot
-      // at u=1.42; arms swing opposite to the same-side leg.
-      [-1, 1].forEach(function(side){
-        var phase = side < 0 ? Math.PI : 0;
-        var r = side * 0.265;
-        addPart("사람 상완", cylinder(0.28, 0.06, 0.05, shirtCol),
-          { r: r, u: 1.28, orient: "limb", swingPhase: phase, swingAmp: 0.75, pivotU: 1.42 });
-        addPart("사람 전완(긴팔 소매)", cylinder(0.26, 0.048, 0.04, shirtCol),
-          { r: r, u: 1.01, orient: "limb", swingPhase: phase, swingAmp: 0.9,
-            swingBend: 0.22, pivotU: 1.42 });
-        addPart("사람 손", ellipsoid(0.04, 0.045, 0.075, skinCol),
-          { r: r, u: 0.83, orient: "limb", swingPhase: phase, swingAmp: 0.95,
-            swingBend: 0.30, pivotU: 1.42 });
-      });
-      // neck + head + hair cap + face details (head top = 1.75m)
-      addPart("사람 목", cylinder(0.11, 0.05, 0.055, skinCol), { u: 1.53, headPart: true });
-      addPart("사람 머리", ellipsoid(0.105, 0.11, 0.13, skinCol), { u: 1.625, headPart: true });
-      addPart("사람 머리카락", ellipsoid(0.108, 0.112, 0.085, hairCol),
-        { f: -0.03, u: 1.635, headPart: true });
-      addPart("사람 모자", ellipsoid(0.118, 0.122, 0.072, capCol),
-        { f: -0.005, u: 1.685, headPart: true });
-      addPart("사람 모자 챙", ellipsoid(0.095, 0.095, 0.016, capBrimCol),
-        { f: 0.13, u: 1.665, headPart: true });
-      addPart("사람 코", ellipsoid(0.02, 0.028, 0.032, skinCol),
-        { f: 0.108, u: 1.61, headPart: true });
-      [-1, 1].forEach(function(side){
-        addPart("사람 눈", ellipsoid(0.014, 0.014, 0.018, darkCol),
-          { f: 0.1, r: side * 0.042, u: 1.655, headPart: true });
-        addPart("사람 귀", ellipsoid(0.018, 0.03, 0.04, skinCol),
-          { r: side * 0.105, u: 1.625, headPart: true });
-      });
-
-      // soft contact shadow on the ground under the feet
-      var shadowEntity = viewer.entities.add({
-        name: "사람 그림자",
+      // Soft contact shadow on the ground under the feet (the GLB model
+      // itself is the character; this only grounds it visually).
+      shadowEntity = viewer.entities.add({
+        name: "캐릭터 그림자",
         position: startPos,
         ellipse: {
           semiMajorAxis: 0.42, semiMinorAxis: 0.42,
@@ -1446,29 +1510,6 @@
           heightReference: C.HeightReference.NONE, show: true
         }
       });
-      humanParts.push({ entity: shadowEntity, f: 0, r: 0, u: 0.03, orient: "none",
-        bounceK: 0, fixed: true, keepInFirst: true });
-
-      // small name label just above the head; fades out with distance
-      // so it never breaks immersion from afar.
-      playerEntity = viewer.entities.add({
-        name: "캐릭터",
-        position: startPos,
-        label: {
-          text: "나",
-          font: "bold 13px sans-serif",
-          fillColor: C.Color.WHITE,
-          outlineColor: C.Color.fromCssColorString("#40260f"),
-          outlineWidth: 3,
-          style: C.LabelStyle.FILL_AND_OUTLINE,
-          heightReference: C.HeightReference.NONE,
-          verticalOrigin: C.VerticalOrigin.BOTTOM,
-          pixelOffset: new C.Cartesian2(0, -2),
-          scaleByDistance: new C.NearFarScalar(6, 1, 45, 0),
-          show: true
-        }
-      });
-      humanParts.push({ entity: playerEntity, f: 0, r: 0, u: 1.86, orient: "none", bounceK: 0.7 });
 
       // 두정역 mission beacon: slim light pillar + label, readable
       // from street level without towering over the neighborhood.
@@ -1517,17 +1558,16 @@
         }
       });
 
-      humanReady = true;
-      if (humanRetryTimer){ clearTimeout(humanRetryTimer); humanRetryTimer = null; }
+      sceneReady = true;
+      if (sceneRetryTimer){ clearTimeout(sceneRetryTimer); sceneRetryTimer = null; }
       camState = null;
       swoopPending = true;
       sampleGround(performance.now(), true);
+      loadCharacterModel();
       syncEntities(performance.now());
-      diag("사람 캐릭터 생성 성공 · 키 약 " + HUMAN_HEIGHT + "m · 부품 " + humanParts.length +
-        "개 (모자·머리·목·밝은 긴팔 셔츠·등 무늬·팔 2개(긴팔 소매·손)·어두운 반바지·다리 2개·신발·그림자·작은 이름표)" +
+      diag("지도 마커 준비 완료 · 두정역 비콘·두정동 중심 링·캐릭터 그림자" +
         " · 지면 고도 약 " + groundH.toFixed(1) + "m" +
         (groundSampled ? " (샘플링됨)" : " (샘플링 전 기본값)") +
-        " · 발 고도 약 " + groundH.toFixed(1) + "m (지면에 닿음)" +
         " · 카메라 모드: " + (cameraMode === "first"
           ? "1인칭 (눈높이 " + EYE_HEIGHT + "m)"
           : "3인칭 (뒤 약 " + CAM_BACK + "m · 높이 약 " + CAM_HEIGHT + "m · 시야각 약 " + CAM_FOV_DEG + "도)") +
@@ -1535,123 +1575,33 @@
         " · viewer=" + viewerSource);
       applyQuality(isMovingNow, true);
       fetchSupplemental(true);
-      if (humanRetryCount > 0){
-        toast("사람 캐릭터가 지도 위에 나타났어요. 조이스틱으로 걸어 보세요!", 4600);
-      }
-      humanRetryCount = 0;
+      sceneRetryCount = 0;
       return true;
     }catch(e){
-      diag("사람 캐릭터 생성 예외: " + sanitize(e && e.message ? e.message : String(e)));
-      toast("지도는 열렸지만 <b>사람 캐릭터</b> 생성에 실패했어요. 설정에서 진단 기록을 복사해 보내 주세요.", 5600);
+      diag("지도 마커 준비 예외: " + sanitize(e && e.message ? e.message : String(e)));
+      toast("지도는 열렸지만 <b>캐릭터·마커</b> 준비에 실패했어요. 설정에서 진단 기록을 복사해 보내 주세요.", 5600);
       return false;
     }
   }
 
-  // plain ENU vector helpers (x=east, y=north, z=up)
-  function vCross(a, b){
-    return { x: a.y * b.z - a.z * b.y, y: a.z * b.x - a.x * b.z, z: a.x * b.y - a.y * b.x };
-  }
-  function vNorm(a){
-    var l = Math.sqrt(a.x * a.x + a.y * a.y + a.z * a.z) || 1;
-    return { x: a.x / l, y: a.y / l, z: a.z / l };
-  }
-
+  // Per frame: move the GLB character (and its ground shadow) to the
+  // player position, at the sampled terrain height, facing the
+  // smoothed movement heading. Hidden in first person so the body
+  // does not block the eyes; the shadow stays.
   function syncEntities(nowMs){
-    if (!humanReady || !viewer || !window.Cesium) return;
+    if (!sceneReady || !viewer || !window.Cesium) return;
     var C = window.Cesium;
     nowMs = nowMs || performance.now();
     sampleGround(nowMs, false);
-
-    var theta = displayHeading * Math.PI / 180;
-    var sinT = Math.sin(theta), cosT = Math.cos(theta);
-    var F = { x: sinT, y: cosT, z: 0 };        // forward (heading direction)
-    var R = { x: cosT, y: -sinT, z: 0 };       // right hand side
-    var U = { x: 0, y: 0, z: 1 };              // up
-
-    var bounce = reducedMotion ? 0
-      : moveBlend > 0.02
-        ? Math.abs(Math.sin(movePhase)) * (isRunningNow ? 0.06 : 0.03) * moveBlend
-        : Math.sin(nowMs * 0.0021) * 0.005;    // idle breathing
-    var headNod = reducedMotion ? 0 : Math.sin(movePhase * 2) * 0.012 * moveBlend;
-    var swingBase = (isRunningNow ? 0.8 : 0.52) * moveBlend;
-
-    // ENU basis in ECEF, computed once per frame at the player position
-    var centerPos = C.Cartesian3.fromDegrees(player.lon, player.lat, groundH);
-    var enu = C.Transforms.eastNorthUpToFixedFrame(centerPos);
-    var basisE = C.Matrix4.getColumn(enu, 0, new C.Cartesian3());
-    var basisN = C.Matrix4.getColumn(enu, 1, new C.Cartesian3());
-    var basisU = C.Matrix4.getColumn(enu, 2, new C.Cartesian3());
-    function enuToEcef(v){
-      var out = new C.Cartesian3(0, 0, 0);
-      out = C.Cartesian3.add(out, C.Cartesian3.multiplyByScalar(basisE, v.x, new C.Cartesian3()), out);
-      out = C.Cartesian3.add(out, C.Cartesian3.multiplyByScalar(basisN, v.y, new C.Cartesian3()), out);
-      out = C.Cartesian3.add(out, C.Cartesian3.multiplyByScalar(basisU, v.z, new C.Cartesian3()), out);
-      return out;
+    if (charModel){
+      try {
+        charModel.modelMatrix = characterModelMatrix();
+        charModel.show = cameraMode !== "first";
+      } catch (e) { /* model not ready yet */ }
     }
-    function orientationFromXY(xAxis, yAxis){
-      var x = vNorm(xAxis);
-      var z = vNorm(vCross(x, yAxis));
-      var y = vCross(z, x);
-      var xe = enuToEcef(x), ye = enuToEcef(y), ze = enuToEcef(z);
-      var m = C.Matrix3.fromColumnMajorArray([
-        xe.x, xe.y, xe.z, ye.x, ye.y, ye.z, ze.x, ze.y, ze.z
-      ]);
-      return C.Quaternion.fromRotationMatrix(m);
-    }
-    // slight forward lean while moving (more when running)
-    var lean = reducedMotion ? 0 : moveBlend * (isRunningNow ? 0.16 : 0.06);
-    var leanY = {
-      x: F.x * Math.cos(lean), y: F.y * Math.cos(lean), z: -Math.sin(lean)
-    };
-    var bodyOrientation = orientationFromXY(R, leanY);   // x=right, y=forward, z=up
-
-    for (var i = 0; i < humanParts.length; i++){
-      var part = humanParts[i];
-      var f = part.f, r = part.r, u = part.u;
-      var swingAngle = 0;
-      if (part.swingPhase !== undefined){
-        var ph = movePhase + part.swingPhase;
-        swingAngle = part.swingBend + Math.sin(ph) * swingBase * part.swingAmp;
-        if (part.knee && !reducedMotion){
-          // knee folds while the leg swings forward through the air
-          swingAngle -= 0.6 * moveBlend * Math.max(0, Math.cos(ph)) * (isRunningNow ? 1.25 : 1);
-        }
-        if (reducedMotion) swingAngle = part.swingBend;
-        // rotate the part around its shoulder/hip pivot (f-u plane)
-        var df = f - part.pivotF, du = u - part.pivotU;
-        var cosA = Math.cos(swingAngle), sinA = Math.sin(swingAngle);
-        f = part.pivotF + df * cosA - du * sinA;
-        u = part.pivotU + df * sinA + du * cosA;
-      }
-      if (part.headPart){
-        f += headNod;
-        u += Math.abs(headNod) * 0.5;
-      }
-      var northM = cosT * f - sinT * r;
-      var eastM = sinT * f + cosT * r;
-      var lat = player.lat + northM / 111320;
-      var lon = player.lon + eastM / (111320 * Math.cos(player.lat * Math.PI / 180));
-      // Feet rest exactly on the sampled terrain height.
-      var height = groundH + (part.fixed ? 0 : player.alt) + u + bounce * part.bounceK;
-      part.entity.position = C.Cartesian3.fromDegrees(lon, lat, height);
-      // In first person the body would block the eyes; keep only the
-      // ground shadow so looking down still reads as standing there.
-      part.entity.show = !(cameraMode === "first" && !part.keepInFirst);
-
-      if (part.orient === "body"){
-        part.entity.orientation = bodyOrientation;
-      } else if (part.orient === "limb"){
-        // cylinder axis (local z) tilts forward/back with the swing
-        var axis = vNorm({
-          x: F.x * Math.sin(swingAngle),
-          y: F.y * Math.sin(swingAngle),
-          z: Math.cos(swingAngle)
-        });
-        var limbY = vCross(axis, R); // x=R, z=axis -> y = z cross x
-        part.entity.orientation = orientationFromXY(R, limbY);
-      }
-      // orient "none": keep Cesium's default ENU frame (ground ellipse,
-      // label) so they stay upright on the terrain.
+    if (shadowEntity){
+      shadowEntity.position =
+        C.Cartesian3.fromDegrees(player.lon, player.lat, groundH + 0.03);
     }
   }
 
@@ -1678,7 +1628,7 @@
     var cosLat = Math.cos(player.lat * Math.PI / 180);
     var first = cameraMode === "first";
     // third (reference framing): ~4.5m behind, ~2.4m up, camera shifted
-    // right so the 1.75m character sits slightly left/below centre and
+    // right so the 1.8m character sits slightly left/below centre and
     // fills roughly 40% of the screen height at a ~60 degree FOV.
     // first: at the eyes, 1.65m up, a touch ahead of the head centre
     var back = first ? -0.12 : CAM_BACK;
@@ -2080,7 +2030,7 @@
   function setFollow(on, silent){
     follow = on;
     els.followBtn.setAttribute("aria-pressed", on ? "true" : "false");
-    if (on){ camState = null; if (humanReady) swoopPending = false; }
+    if (on){ camState = null; if (sceneReady) swoopPending = false; }
     if (!silent) toast(on ? "카메라가 캐릭터를 따라가요." : "자유 카메라예요. 지도를 드래그·확대해서 둘러보세요.");
   }
   els.followBtn.addEventListener("click", function(){ setFollow(!follow); });
@@ -2094,7 +2044,7 @@
     swoopPending = false;
     syncEntities(performance.now());
     diag("카메라 모드 전환: " + (cameraMode === "first"
-      ? "1인칭 (눈높이 " + EYE_HEIGHT + "m · 몸통 숨김)"
+      ? "1인칭 (눈높이 " + EYE_HEIGHT + "m · 캐릭터 숨김)"
       : "3인칭 (뒤 약 " + CAM_BACK + "m · 높이 약 " + CAM_HEIGHT + "m · 시야각 약 " + CAM_FOV_DEG + "도 · 캐릭터 왼쪽·아래 오프셋)"));
     if (!silent) toast(cameraMode === "first"
       ? "<b>1인칭 시점</b>이에요. 눈높이 1.65m에서 거리를 봐요."
@@ -2176,6 +2126,10 @@
     camState = null;
     swoopPending = false;
     setSettings(false);
+    if (charLoadState === "failed"){
+      diag("캐릭터 GLB 로드를 다시 시도합니다.");
+      loadCharacterModel();
+    }
     toast("카메라가 <b>캐릭터</b>에게 돌아왔어요.");
   });
   $("resetBtn").addEventListener("click", function(){
@@ -2362,6 +2316,16 @@
       moveBlend += ((isMovingNow ? 1 : 0) - moveBlend) * Math.min(1, dt * 6);
       if (isMovingNow && !reducedMotion){
         movePhase += dt * (running ? 11 : 7.2) * Math.min(1, len);
+      }
+      // GLB walk animation: multiplier 0 (paused) when idle, walk speed
+      // when moving, faster when running; smoothed so poses never snap.
+      var targetAnimMult = !isMovingNow ? 0
+        : (running ? RUN_ANIM_MULT : WALK_ANIM_MULT);
+      animMultiplier += (targetAnimMult - animMultiplier) * Math.min(1, dt * 7);
+      if (!isMovingNow && animMultiplier < 0.01) animMultiplier = 0;
+      animPhase = (animPhase + dt * animMultiplier / ANIM_DURATION) % 1;
+      if (mapReady && viewer && viewer.clock && !viewer.clock.shouldAnimate){
+        try { viewer.clock.shouldAnimate = true; } catch (e) { /* optional */ }
       }
       var headingDiff = ((player.heading - displayHeading + 540) % 360) - 180;
       displayHeading = (displayHeading + headingDiff * Math.min(1, dt * 8) + 360) % 360;
