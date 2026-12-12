@@ -287,7 +287,7 @@
   <div class="coord">천안시 서북구 두정동<br>36.8335, 127.1420<br>두정역 36.8340, 127.1492</div>
   <div class="waiting">
     <div class="big">우리 동네 <em>두정동</em>,<br>실사로 걸어보기</div>
-    <p id="waitingText">브이월드 인증키를 넣고 시작하면 실제 건물과 위성영상이 깔린 3D 지도가 열려요.<br>키를 넣기 전에도 아래 조이스틱으로 캐릭터 이동과 미션을 미리 시험할 수 있어요. 지도가 열리면 가시성 확인용으로 임시 1.5배 키운 키 약 2.7m 캐릭터와 높이 6m의 밝은 분홍 위치 비콘이 보여요. 카메라는 캐릭터 뒤 약 4.5m, 높이 약 2.4m에서 살짝 내려다보는 3인칭 시점이에요.</p>
+    <p id="waitingText">브이월드 인증키를 넣고 시작하면 실제 건물과 위성영상이 깔린 3D 지도가 열려요.<br>키를 넣기 전에도 아래 조이스틱으로 캐릭터 이동과 미션을 미리 시험할 수 있어요. 지도가 열리면 가시성 확인용으로 임시 1.5배 키운 키 약 2.7m 캐릭터와 반경 0.4m·높이 8m의 속이 찬 밝은 분홍 위치 비콘이 보여요. 카메라는 캐릭터 뒤 7m, 지면 위 3.5m에서 캐릭터 머리(지면+1.6m)를 정확히 바라보는 3인칭 시점이에요.</p>
   </div>
 </div>
 
@@ -333,7 +333,7 @@
 
 <div id="topBtns">
   <button class="hudBtn" id="followBtn" aria-pressed="true" title="카메라가 캐릭터를 따라갑니다">카메라 따라가기</button>
-  <button class="hudBtn" id="viewBtn" aria-pressed="false" title="3인칭(캐릭터 뒤 약 4.5m · 높이 약 2.4m)과 1인칭(눈높이 1.65m) 시점을 바꿉니다">시점: 3인칭</button>
+  <button class="hudBtn" id="viewBtn" aria-pressed="false" title="3인칭(캐릭터 뒤 7m · 지면 위 3.5m에서 머리 높이 1.6m를 바라봄)과 1인칭(눈높이 1.65m) 시점을 바꿉니다">시점: 3인칭</button>
   <button class="hudBtn" id="settingsBtn" aria-expanded="true" aria-controls="settings">설정 · 키</button>
 </div>
 
@@ -390,8 +390,8 @@
 
   <p class="note">
     조작: <b>WASD·방향키</b> 이동, <b>Shift</b> 달리기, <b>Space</b> 점프, <b>Q/E</b> 카메라 회전, <b>V</b> 시점 전환. 휴대폰에서는 조이스틱과 오른쪽 버튼을 쓰세요.
-    캐릭터는 실제 사람 텍스처·리깅 GLB 모델인 Soldier(Mixamo Vanguard, three.js 예제 모델)이에요. 지금은 안 보이는 문제를 확인하기 위해 원래 키 약 1.8m에서 1.5배 임시 확대한 키 약 2.7m로 표시하고, 캐릭터 위치에는 높이 6m의 밝은 분홍 비콘 기둥과 발밑 링을 항상 함께 표시해요. 분홍 비콘이 보이면 위치와 카메라는 맞고 모델 표시만 문제인 것이고, 비콘도 안 보이면 카메라·좌표 문제로 구분할 수 있어요. 발이 지면에 닿게 서서 걷기 1.6m/s, 달리기 5m/s로 움직이고, 멈추면 Idle, 걸으면 Walk, 달리면 Run 애니메이션이 재생돼요. 얼굴과 몸은 이동 방향을 정확히 향하도록 방향을 보정했어요. 지면 고도는 천안 지역 범위(20~150m) 안의 샘플만 받아들이고, 지형이 로딩되기 전 나오는 음수 같은 값은 버린 채 기본 고도로 서 있다가 정상 샘플이 오면 그 고도로 맞춥니다. 캐릭터 발·카메라·보완 건물이 모두 같은 지면 고도를 써서 땅속에 묻히지 않아요. 캐릭터가 안 보이면 아래 연결 진단 기록에 5초마다 model.ready·model.show·boundingSphere 중심과 반경·modelMatrix 위치·카메라 위치와 거리·카메라가 캐릭터를 바라보는지(lookAt 방향 각도)가 남으니 진단 복사로 보내 주세요.
-    기본 시점은 캐릭터 뒤 약 4.5m, 높이 약 2.4m에서 살짝 내려다보는 3인칭(시야각 약 60도, 캐릭터가 화면 중앙보다 살짝 왼쪽·아래에 와요)이고, 이동 방향으로 카메라가 부드럽게 따라 돌아요. 조이스틱 방향은 카메라 기준이에요. 위 <b>시점</b> 버튼이나 V 키로 눈높이 1.65m 1인칭으로 바꿀 수 있어요. 캐릭터가 안 보이면 위 <b>캐릭터에게 카메라 이동</b>을 눌러 보세요.
+    캐릭터는 실제 사람 텍스처·리깅 GLB 모델인 Soldier(Mixamo Vanguard, three.js 예제 모델)이에요. 지금은 안 보이는 문제를 확인하기 위해 원래 키 약 1.8m에서 1.5배 임시 확대한 키 약 2.7m로 표시하고, 캐릭터 위치에는 반경 0.4m·높이 8m의 속이 찬 불투명 분홍 비콘 기둥(건물에 가려져도 보이게 깊이 검사를 끔)과 발밑 링을 항상 함께 표시해요. 분홍 비콘이 보이면 위치와 카메라는 맞고 모델 표시만 문제인 것이고, 비콘도 안 보이면 카메라·좌표 문제로 구분할 수 있어요. 발이 지면에 닿게 서서 걷기 1.6m/s, 달리기 5m/s로 움직이고, 멈추면 Idle, 걸으면 Walk, 달리면 Run 애니메이션이 재생돼요. 얼굴과 몸은 이동 방향을 정확히 향하도록 방향을 보정했어요. 지면 고도는 천안 지역 범위(20~150m) 안의 샘플만 받아들이고, 지형이 로딩되기 전 나오는 음수 같은 값은 버린 채 기본 고도로 서 있다가 정상 샘플이 오면 그 고도로 맞춥니다. 캐릭터 발·카메라·보완 건물이 모두 같은 지면 고도를 써서 땅속에 묻히지 않아요. 캐릭터가 안 보이면 아래 연결 진단 기록에 5초마다 model.ready·model.show·boundingSphere 중심과 반경·modelMatrix 위치·카메라 위치와 거리·카메라가 캐릭터를 바라보는지(lookAt 방향 각도)가 남으니 진단 복사로 보내 주세요.
+    기본 시점은 캐릭터 뒤 7m, 지면 위 3.5m에서 캐릭터 머리(지면+1.6m)를 정확히 바라보는 3인칭(시야각 약 60도, 좌우 오프셋 없이 캐릭터가 화면 중앙 아래쪽에 와요)이고, 이동 방향으로 카메라가 부드럽게 따라 돌아요. 조이스틱 방향은 카메라 기준이에요. 위 <b>시점</b> 버튼이나 V 키로 눈높이 1.65m 1인칭으로 바꿀 수 있어요. 캐릭터가 안 보이면 위 <b>캐릭터에게 카메라 이동</b>을 눌러 보세요.
     카메라 따라가기를 끄면 지도를 드래그·확대해서 자유롭게 둘러볼 수 있어요.
   </p>
   <p class="note">
@@ -469,7 +469,8 @@
   var MODEL_SCALE = HUMAN_HEIGHT / MODEL_NATIVE_HEIGHT;
   var MODEL_MIN_PIXEL_SIZE = 160;
   var MODEL_MAX_SCALE = 10000;
-  var PLAYER_BEACON_HEIGHT = 6;
+  var PLAYER_BEACON_HEIGHT = 8;
+  var PLAYER_BEACON_RADIUS = 0.4;
   // Yaw correction so the face/body point exactly along the movement
   // heading. Soldier faces -Z in glTF space (visor/toes at -Z, measured
   // from the GLB), opposite the +Z glTF forward convention Cesium's axis
@@ -510,10 +511,12 @@
   // Human scale: normally about 1.8m; HUMAN_HEIGHT above is the
   // temporary 1.5x visibility size (2.7m), feet on sampled terrain.
   var EYE_HEIGHT = 1.65;
-  // Reference (GTA-style third person) framing: camera ~4.5m behind the
-  // enlarged character at ~2.4m height, ~60 degree FOV, character slightly
-  // left/below centre so it fills roughly 40% of the screen height.
-  var CAM_BACK = 4.5, CAM_HEIGHT = 2.4, CAM_SIDE = 0.55, CAM_FOV_DEG = 60;
+  // Simplified third-person framing (the old side offset pushed the
+  // character out of frame / behind the camera on a real device):
+  // camera exactly 7m behind the character, 3.5m above the ground,
+  // NO side offset, looking exactly at the head (ground + 1.6m), so
+  // the body sits centre-lower in the frame at a ~60 degree FOV.
+  var CAM_BACK = 7, CAM_HEIGHT = 3.5, CAM_LOOK_HEIGHT = 1.6, CAM_FOV_DEG = 60;
   var lastManualCamRotate = 0;
   var WALK_SPEED = 1.6, RUN_SPEED = 5.0;   // m/s, human pace
   var centerRingEntity = null;
@@ -663,7 +666,7 @@
     }
   });
   diag("페이지 열림 · 도메인: " + (location.hostname || "없음(파일로 열림)") + " · 프로토콜: " + location.protocol);
-  diag("카메라 모드: 3인칭 (캐릭터 뒤 약 " + CAM_BACK + "m · 높이 약 " + CAM_HEIGHT + "m · 시야각 약 " + CAM_FOV_DEG + "도 · 캐릭터 화면 왼쪽·아래 오프셋) · 시점 버튼/V 키로 1인칭(눈높이 1.65m) 전환 가능 · 캐릭터 키 약 " + HUMAN_HEIGHT.toFixed(1) + "m(가시성 확인용 임시 1.5배) · 높이 " + PLAYER_BEACON_HEIGHT + "m 분홍 비콘·발밑 링 항상 표시 · 걷기 1.6m/s 달리기 5m/s · 조이스틱은 카메라 기준, 카메라는 이동 방향으로 부드럽게 따라 돎");
+  diag("카메라 모드: 3인칭 (캐릭터 뒤 " + CAM_BACK + "m · 지면 위 " + CAM_HEIGHT + "m · 머리(지면+" + CAM_LOOK_HEIGHT + "m) 정확히 lookAt · 좌우 오프셋 없음 · 캐릭터 화면 중앙 아래쪽 · 시야각 약 " + CAM_FOV_DEG + "도) · 시점 버튼/V 키로 1인칭(눈높이 1.65m) 전환 가능 · 캐릭터 키 약 " + HUMAN_HEIGHT.toFixed(1) + "m(가시성 확인용 임시 1.5배) · 높이 " + PLAYER_BEACON_HEIGHT + "m 분홍 비콘·발밑 링 항상 표시 · 걷기 1.6m/s 달리기 5m/s · 조이스틱은 카메라 기준, 카메라는 이동 방향으로 부드럽게 따라 돎");
   function distM(aLat, aLon, bLat, bLon){
     var dLat = (bLat - aLat) * 111320;
     var dLon = (bLon - aLon) * 111320 * Math.cos(aLat * Math.PI / 180);
@@ -1619,8 +1622,14 @@
             if (screen){
               var cw = viewer.canvas ? viewer.canvas.clientWidth : 0;
               var ch = viewer.canvas ? viewer.canvas.clientHeight : 0;
+              var onScreen = cw > 0 && ch > 0 &&
+                screen.x >= 0 && screen.x <= cw &&
+                screen.y >= 0 && screen.y <= ch;
               lookText += " · 캐릭터 화면좌표=(" + screen.x.toFixed(0) + ", " +
-                screen.y.toFixed(0) + ") / 화면 " + cw + "x" + ch;
+                screen.y.toFixed(0) + ") / 화면 " + cw + "x" + ch +
+                " · 화면 " + (onScreen ? "안" : "밖");
+            } else {
+              lookText += " · 캐릭터 화면좌표=(투영 없음 · 화면 밖으로 간주)";
             }
           } catch (e) { /* screen projection optional */ }
         } catch (e) {
@@ -1750,7 +1759,7 @@
       syncEntities(performance.now());
       logCharacterVisibility(performance.now(), true);
       setStatus("ok", "브이월드 실사 지도 연결됨 · 캐릭터 로드됨");
-      toast("<b>3D 사람 캐릭터 모델</b>을 불러왔어요. 높이 6m 분홍 비콘이 캐릭터 위치예요. 멈추면 Idle, 걸으면 Walk, 달리면 Run 동작이 재생돼요!", 4200);
+      toast("<b>3D 사람 캐릭터 모델</b>을 불러왔어요. 높이 " + PLAYER_BEACON_HEIGHT + "m 분홍 비콘이 캐릭터 위치예요. 멈추면 Idle, 걸으면 Walk, 달리면 Run 동작이 재생돼요!", 4200);
     }
     function attach(model){
       charModel = model;
@@ -1849,8 +1858,11 @@
         }
       });
 
-      // Character-position diagnostic beacon: a bright pink 6m pillar
-      // plus a ground ring, always shown at the exact player position.
+      // Character-position diagnostic beacon: a solid, opaque bright
+      // pink cylinder (radius 0.4m, height 8m) plus a ground ring,
+      // always shown at the exact player position. The depth-fail
+      // material is the same opaque pink, so the pillar renders even
+      // where buildings/terrain would occlude it (depth test off).
       // If this is visible but the GLB model is not, the coordinates
       // and camera are right and only model rendering is wrong; if
       // this is not visible either, the camera/coordinate path is.
@@ -1860,10 +1872,11 @@
         position: C.Cartesian3.fromDegrees(
           player.lon, player.lat, groundH + PLAYER_BEACON_HEIGHT / 2),
         cylinder: {
-          length: PLAYER_BEACON_HEIGHT, topRadius: 0.18, bottomRadius: 0.18,
-          material: col("#ff2fb3", 0.82),
-          depthFailMaterial: col("#ff2fb3", 0.55),
-          outline: true, outlineColor: col("#ffffff"), outlineWidth: 2,
+          length: PLAYER_BEACON_HEIGHT,
+          topRadius: PLAYER_BEACON_RADIUS, bottomRadius: PLAYER_BEACON_RADIUS,
+          material: col("#ff2fb3"),
+          depthFailMaterial: col("#ff2fb3"),
+          outline: false,
           show: true
         },
         label: {
@@ -1873,7 +1886,7 @@
           outlineColor: C.Color.fromCssColorString("#7a0057"),
           outlineWidth: 4,
           style: C.LabelStyle.FILL_AND_OUTLINE,
-          pixelOffset: new C.Cartesian2(0, -118),
+          pixelOffset: new C.Cartesian2(0, -150),
           disableDepthTestDistance: Number.POSITIVE_INFINITY,
           show: true
         }
@@ -1943,7 +1956,7 @@
       sceneReady = true;
       if (sceneRetryTimer){ clearTimeout(sceneRetryTimer); sceneRetryTimer = null; }
       camState = null;
-      swoopPending = true;
+      swoopPending = false;
       sampleGround(performance.now(), true);
       loadCharacterModel();
       syncEntities(performance.now());
@@ -1955,7 +1968,7 @@
         " · 캐릭터 발·카메라·보완 건물 기준 고도 모두 이 값에서 파생" +
         " · 카메라 모드: " + (cameraMode === "first"
           ? "1인칭 (눈높이 " + EYE_HEIGHT + "m)"
-          : "3인칭 (뒤 약 " + CAM_BACK + "m · 높이 약 " + CAM_HEIGHT + "m · 시야각 약 " + CAM_FOV_DEG + "도)") +
+          : "3인칭 (뒤 " + CAM_BACK + "m · 지면 위 " + CAM_HEIGHT + "m · 머리 lookAt · 좌우 오프셋 없음 · 시야각 약 " + CAM_FOV_DEG + "도)") +
         " · 이동 속도 걷기 " + WALK_SPEED + "m/s · 달리기 " + RUN_SPEED + "m/s" +
         " · viewer=" + viewerSource);
       applyQuality(isMovingNow, true);
@@ -2041,44 +2054,33 @@
     var rad = camHeading * Math.PI / 180;
     var cosLat = Math.cos(player.lat * Math.PI / 180);
     var first = cameraMode === "first";
-    // third (reference framing): ~4.5m behind, ~2.4m up, camera shifted
-    // right so the enlarged character sits slightly left/below centre and
-    // fills roughly 40% of the screen height at a ~60 degree FOV.
-    // first: at the eyes, 1.65m up, a touch ahead of the head centre
+    // Simplified third person: camera exactly CAM_BACK (7m) behind the
+    // character and CAM_HEIGHT (3.5m) above the ground, NO side offset,
+    // looking exactly at the head (ground + CAM_LOOK_HEIGHT 1.6m), so
+    // the character sits centre-lower in the frame. (The old side
+    // offset pushed the character out of frame on a real device.)
+    // First person: at the eyes, 1.65m up, a touch ahead of the head.
     var back = first ? -0.12 : CAM_BACK;
-    // Side offset scaled to the horizontal FOV so the character sits
-    // slightly left of centre in both portrait and landscape (a fixed
-    // offset would pin it to the left edge on a narrow phone screen).
-    var side = 0;
-    if (!first){
-      var cw = viewer.canvas ? viewer.canvas.clientWidth : 0;
-      var ch = viewer.canvas ? viewer.canvas.clientHeight : 0;
-      var aspect = (cw > 0 && ch > 0) ? cw / ch : 1;
-      var halfV = CAM_FOV_DEG * Math.PI / 360;
-      var halfH = aspect >= 1 ? halfV : Math.atan(Math.tan(halfV) * aspect);
-      side = Math.min(CAM_SIDE, back * Math.tan(halfH * 0.2));
-    }
     try {
       var frustum = viewer.camera.frustum;
       var wantFov = CAM_FOV_DEG * Math.PI / 180;
       if (frustum && typeof frustum.fov === "number" &&
           Math.abs(frustum.fov - wantFov) > 0.001) frustum.fov = wantFov;
     } catch (e) { /* frustum not ready yet */ }
-    var bob = (!reducedMotion && moveBlend > 0.02)
+    var bob = (first && !reducedMotion && moveBlend > 0.02)
       ? Math.abs(Math.sin(movePhase)) * (isRunningNow ? 0.05 : 0.025) * moveBlend : 0;
     var targetH = groundH + (first ? EYE_HEIGHT : CAM_HEIGHT) + player.alt + bob;
-    var camLat = player.lat + (-Math.cos(rad) * back - Math.sin(rad) * side) / 111320;
-    var camLon = player.lon + (-Math.sin(rad) * back + Math.cos(rad) * side) / (111320 * cosLat);
+    // Directly behind the character along the camera heading; no
+    // lateral shift of any kind.
+    var camLat = player.lat - Math.cos(rad) * back / 111320;
+    var camLon = player.lon - Math.sin(rad) * back / (111320 * cosLat);
     if (!camState){
-      camState = { lat: camLat, lon: camLon,
-        h: swoopPending && !first ? groundH + 70 : targetH };
+      camState = { lat: camLat, lon: camLon, h: targetH };
     }
     var k = Math.min(1, dt * (first ? 18 : 7));
-    var kH = Math.min(1, dt * (swoopPending ? 1.7 : first ? 18 : 7));
     camState.lat += (camLat - camState.lat) * k;
     camState.lon += (camLon - camState.lon) * k;
-    camState.h += (targetH - camState.h) * kH;
-    if (swoopPending && Math.abs(camState.h - targetH) < 0.4) swoopPending = false;
+    camState.h += (targetH - camState.h) * k;
     // Never sink into the terrain under the camera itself. The camera
     // ground sample goes through the same 20~150m plausibility check
     // as the character ground, and the floor never drops below the
@@ -2093,17 +2095,26 @@
       camGroundH !== null ? camGroundH : groundH);
     var minH = camFloorBase + (first ? 1.15 : 0.55);
     var camH = Math.max(camState.h, minH);
-    // pitch: look at head height ahead; during the opening swoop this
-    // naturally tilts down at the character, then settles near level.
-    var lookH = groundH + (first ? EYE_HEIGHT - 0.04 : 1.62) + player.alt;
-    var pitchDeg = first ? -2
-      : Math.max(swoopPending ? -82 : -55, Math.min(-4,
-          Math.atan2(lookH - camH, Math.max(1, back)) * 180 / Math.PI - 2));
+    // Exact lookAt: derive heading/pitch from the camera's actual
+    // (smoothed) position to the character's head, so the character
+    // is centred even while the camera is still easing into place.
+    var headingDeg = camHeading;
+    var pitchDeg = -2;
+    if (!first){
+      var lookH = groundH + CAM_LOOK_HEIGHT + player.alt;
+      var northM = (player.lat - camState.lat) * 111320;
+      var eastM = (player.lon - camState.lon) * 111320 * cosLat;
+      var horizM = Math.sqrt(northM * northM + eastM * eastM);
+      if (horizM > 0.05){
+        headingDeg = (Math.atan2(eastM, northM) * 180 / Math.PI + 360) % 360;
+      }
+      pitchDeg = Math.atan2(lookH - camH, Math.max(0.05, horizM)) * 180 / Math.PI;
+    }
     try{
       viewer.camera.setView({
         destination: C.Cartesian3.fromDegrees(camState.lon, camState.lat, camH),
         orientation: {
-          heading: C.Math.toRadians(camHeading),
+          heading: C.Math.toRadians(headingDeg),
           pitch: C.Math.toRadians(pitchDeg),
           roll: 0
         }
@@ -2469,7 +2480,7 @@
     syncEntities(performance.now());
     diag("카메라 모드 전환: " + (cameraMode === "first"
       ? "1인칭 (눈높이 " + EYE_HEIGHT + "m · 캐릭터 숨김)"
-      : "3인칭 (뒤 약 " + CAM_BACK + "m · 높이 약 " + CAM_HEIGHT + "m · 시야각 약 " + CAM_FOV_DEG + "도 · 캐릭터 왼쪽·아래 오프셋)"));
+      : "3인칭 (뒤 " + CAM_BACK + "m · 지면 위 " + CAM_HEIGHT + "m · 머리(지면+" + CAM_LOOK_HEIGHT + "m) lookAt · 좌우 오프셋 없음 · 시야각 약 " + CAM_FOV_DEG + "도)"));
     if (!silent) toast(cameraMode === "first"
       ? "<b>1인칭 시점</b>이에요. 눈높이 1.65m에서 거리를 봐요."
       : "<b>3인칭 시점</b>이에요. 캐릭터 뒤에서 살짝 내려다봐요.");
