@@ -287,7 +287,7 @@
   <div class="coord">천안시 서북구 두정동<br>36.8335, 127.1420<br>두정역 36.8340, 127.1492</div>
   <div class="waiting">
     <div class="big">우리 동네 <em>두정동</em>,<br>실사로 걸어보기</div>
-    <p id="waitingText">브이월드 인증키를 넣고 시작하면 실제 건물과 위성영상이 깔린 3D 지도가 열려요.<br>키를 넣기 전에도 아래 조이스틱으로 캐릭터 이동과 미션을 미리 시험할 수 있어요. 지도가 열리면 키 약 1.8m 캐릭터 뒤 약 4.5m, 높이 약 2.4m에서 살짝 내려다보는 3인칭 시점으로 거리를 봐요.</p>
+    <p id="waitingText">브이월드 인증키를 넣고 시작하면 실제 건물과 위성영상이 깔린 3D 지도가 열려요.<br>키를 넣기 전에도 아래 조이스틱으로 캐릭터 이동과 미션을 미리 시험할 수 있어요. 지도가 열리면 가시성 확인용으로 임시 1.5배 키운 키 약 2.7m 캐릭터와 높이 6m의 밝은 분홍 위치 비콘이 보여요. 카메라는 캐릭터 뒤 약 4.5m, 높이 약 2.4m에서 살짝 내려다보는 3인칭 시점이에요.</p>
   </div>
 </div>
 
@@ -390,7 +390,7 @@
 
   <p class="note">
     조작: <b>WASD·방향키</b> 이동, <b>Shift</b> 달리기, <b>Space</b> 점프, <b>Q/E</b> 카메라 회전, <b>V</b> 시점 전환. 휴대폰에서는 조이스틱과 오른쪽 버튼을 쓰세요.
-    캐릭터는 실제 사람 텍스처·리깅 GLB 모델인 Soldier(Mixamo Vanguard, three.js 예제 모델)이에요. 키 약 1.8m로 발이 지면에 닿게 서서 걷기 1.6m/s, 달리기 5m/s로 움직이고, 멈추면 Idle, 걸으면 Walk, 달리면 Run 애니메이션이 재생돼요. 얼굴과 몸은 이동 방향을 정확히 향하도록 방향을 보정했어요. 지면 고도는 천안 지역 범위(20~150m) 안의 샘플만 받아들이고, 지형이 로딩되기 전 나오는 음수 같은 값은 버린 채 기본 고도로 서 있다가 정상 샘플이 오면 그 고도로 맞춥니다. 캐릭터 발·카메라·보완 건물이 모두 같은 지면 고도를 써서 땅속에 묻히지 않아요. 캐릭터가 안 보이면 아래 연결 진단 기록에 GLB 로드 성공·실패와 지면 고도 원본값·최종 적용 고도가 남으니 진단 복사로 보내 주세요.
+    캐릭터는 실제 사람 텍스처·리깅 GLB 모델인 Soldier(Mixamo Vanguard, three.js 예제 모델)이에요. 지금은 안 보이는 문제를 확인하기 위해 원래 키 약 1.8m에서 1.5배 임시 확대한 키 약 2.7m로 표시하고, 캐릭터 위치에는 높이 6m의 밝은 분홍 비콘 기둥과 발밑 링을 항상 함께 표시해요. 분홍 비콘이 보이면 위치와 카메라는 맞고 모델 표시만 문제인 것이고, 비콘도 안 보이면 카메라·좌표 문제로 구분할 수 있어요. 발이 지면에 닿게 서서 걷기 1.6m/s, 달리기 5m/s로 움직이고, 멈추면 Idle, 걸으면 Walk, 달리면 Run 애니메이션이 재생돼요. 얼굴과 몸은 이동 방향을 정확히 향하도록 방향을 보정했어요. 지면 고도는 천안 지역 범위(20~150m) 안의 샘플만 받아들이고, 지형이 로딩되기 전 나오는 음수 같은 값은 버린 채 기본 고도로 서 있다가 정상 샘플이 오면 그 고도로 맞춥니다. 캐릭터 발·카메라·보완 건물이 모두 같은 지면 고도를 써서 땅속에 묻히지 않아요. 캐릭터가 안 보이면 아래 연결 진단 기록에 5초마다 model.ready·model.show·boundingSphere 중심과 반경·modelMatrix 위치·카메라 위치와 거리·카메라가 캐릭터를 바라보는지(lookAt 방향 각도)가 남으니 진단 복사로 보내 주세요.
     기본 시점은 캐릭터 뒤 약 4.5m, 높이 약 2.4m에서 살짝 내려다보는 3인칭(시야각 약 60도, 캐릭터가 화면 중앙보다 살짝 왼쪽·아래에 와요)이고, 이동 방향으로 카메라가 부드럽게 따라 돌아요. 조이스틱 방향은 카메라 기준이에요. 위 <b>시점</b> 버튼이나 V 키로 눈높이 1.65m 1인칭으로 바꿀 수 있어요. 캐릭터가 안 보이면 위 <b>캐릭터에게 카메라 이동</b>을 눌러 보세요.
     카메라 따라가기를 끄면 지도를 드래그·확대해서 자유롭게 둘러볼 수 있어요.
   </p>
@@ -452,6 +452,7 @@
   var mapReady = false, mapLoading = false, scriptLoaded = false;
   var vwMap = null, viewer = null;
   var beaconEntity = null, centerEntity = null, shadowEntity = null;
+  var playerBeaconEntity = null, playerRingEntity = null;
   var camState = null;     // smoothed follow-camera position
   var sceneReady = false, sceneRetryTimer = null, sceneRetryCount = 0;
   // Real textured/rigged human GLB character: Soldier (Mixamo Vanguard,
@@ -459,7 +460,16 @@
   // primitive -- no primitive body parts, no white android look.
   var MODEL_URL = "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/models/gltf/Soldier.glb";
   var MODEL_NATIVE_HEIGHT = 1.832;   // measured from the skinned GLB bounds
-  var MODEL_SCALE = 1.8 / MODEL_NATIVE_HEIGHT;   // -> about 1.8m tall, feet at y=0
+  var BASE_HUMAN_HEIGHT = 1.8;
+  // Temporary visibility diagnostic: enlarge the model 1.5x so a
+  // rendering/scale problem is easy to distinguish from a camera or
+  // coordinate problem. Labels/logs use the actual applied height.
+  var MODEL_VISIBILITY_BOOST = 1.5;
+  var HUMAN_HEIGHT = BASE_HUMAN_HEIGHT * MODEL_VISIBILITY_BOOST;   // 2.7m
+  var MODEL_SCALE = HUMAN_HEIGHT / MODEL_NATIVE_HEIGHT;
+  var MODEL_MIN_PIXEL_SIZE = 160;
+  var MODEL_MAX_SCALE = 10000;
+  var PLAYER_BEACON_HEIGHT = 6;
   // Yaw correction so the face/body point exactly along the movement
   // heading. Soldier faces -Z in glTF space (visor/toes at -Z, measured
   // from the GLB), opposite the +Z glTF forward convention Cesium's axis
@@ -472,6 +482,7 @@
   var charModelReady = false, charLoadState = "idle";   // idle|loading|ready|failed
   var gltfAnimNames = [];
   var charAnimState = "";            // current animation: Idle | Walk | Run
+  var lastVisibilityDiag = 0;
   var ANIM_MULTIPLIER = { Idle: 1.0, Walk: 1.1, Run: 1.3 };
   var cameraMode = "third";  // "third" = over-shoulder, "first" = eye level 1.65m
   var isRunningNow = false;
@@ -496,10 +507,11 @@
   var groundJumpPending = null;      // {value, count} sudden-change confirmation
   var detailedSampleInFlight = false, lastDetailedSample = 0;
   var markerGroundH = null;          // groundH the static markers were placed at
-  // Human scale: GLB model scaled to about 1.8m, feet on sampled terrain.
-  var HUMAN_HEIGHT = 1.8, EYE_HEIGHT = 1.65;
+  // Human scale: normally about 1.8m; HUMAN_HEIGHT above is the
+  // temporary 1.5x visibility size (2.7m), feet on sampled terrain.
+  var EYE_HEIGHT = 1.65;
   // Reference (GTA-style third person) framing: camera ~4.5m behind the
-  // 1.8m character at ~2.4m height, ~60 degree FOV, character slightly
+  // enlarged character at ~2.4m height, ~60 degree FOV, character slightly
   // left/below centre so it fills roughly 40% of the screen height.
   var CAM_BACK = 4.5, CAM_HEIGHT = 2.4, CAM_SIDE = 0.55, CAM_FOV_DEG = 60;
   var lastManualCamRotate = 0;
@@ -651,7 +663,7 @@
     }
   });
   diag("페이지 열림 · 도메인: " + (location.hostname || "없음(파일로 열림)") + " · 프로토콜: " + location.protocol);
-  diag("카메라 모드: 3인칭 (캐릭터 뒤 약 " + CAM_BACK + "m · 높이 약 " + CAM_HEIGHT + "m · 시야각 약 " + CAM_FOV_DEG + "도 · 캐릭터 화면 왼쪽·아래 오프셋) · 시점 버튼/V 키로 1인칭(눈높이 1.65m) 전환 가능 · 캐릭터 키 약 1.8m · 걷기 1.6m/s 달리기 5m/s · 조이스틱은 카메라 기준, 카메라는 이동 방향으로 부드럽게 따라 돎");
+  diag("카메라 모드: 3인칭 (캐릭터 뒤 약 " + CAM_BACK + "m · 높이 약 " + CAM_HEIGHT + "m · 시야각 약 " + CAM_FOV_DEG + "도 · 캐릭터 화면 왼쪽·아래 오프셋) · 시점 버튼/V 키로 1인칭(눈높이 1.65m) 전환 가능 · 캐릭터 키 약 " + HUMAN_HEIGHT.toFixed(1) + "m(가시성 확인용 임시 1.5배) · 높이 " + PLAYER_BEACON_HEIGHT + "m 분홍 비콘·발밑 링 항상 표시 · 걷기 1.6m/s 달리기 5m/s · 조이스틱은 카메라 기준, 카메라는 이동 방향으로 부드럽게 따라 돎");
   function distM(aLat, aLon, bLat, bLon){
     var dLat = (bLat - aLat) * 111320;
     var dLon = (bLon - aLon) * 111320 * Math.cos(aLat * Math.PI / 180);
@@ -1488,6 +1500,145 @@
     return C.Transforms.headingPitchRollToFixedFrame(position, hpr);
   }
 
+  // Visibility hardening, re-applied every frame: in third person the
+  // model is forced visible with a large minimum pixel size and an
+  // effectively uncapped maximum scale; only first person hides it.
+  // The pink beacon/ring are forced visible in both modes so the
+  // character position can always be checked visually.
+  function enforceCharacterVisibility(){
+    if (charModel){
+      try {
+        charModel.show = cameraMode !== "first";
+        charModel.scale = MODEL_SCALE;
+        charModel.minimumPixelSize = MODEL_MIN_PIXEL_SIZE;
+        charModel.maximumScale = MODEL_MAX_SCALE;
+        charModel.cull = false;
+      } catch (e) { /* model not ready yet */ }
+    }
+    if (playerBeaconEntity) playerBeaconEntity.show = true;
+    if (playerRingEntity) playerRingEntity.show = true;
+  }
+  function cartoText(cartesian){
+    if (!cartesian || !window.Cesium) return "(없음)";
+    try {
+      var c = window.Cesium.Cartographic.fromCartesian(cartesian);
+      if (!c) return "(변환 실패)";
+      return window.Cesium.Math.toDegrees(c.latitude).toFixed(6) + ", " +
+        window.Cesium.Math.toDegrees(c.longitude).toFixed(6) +
+        " · 고도 " + c.height.toFixed(1) + "m";
+    } catch (e) {
+      return "(변환 실패: " + sanitize(e && e.message ? e.message : String(e)) + ")";
+    }
+  }
+  // Every 5 seconds, record enough state to separate model rendering
+  // problems from camera/coordinate problems: ready/show, the world
+  // bounding sphere, the applied modelMatrix position, the camera
+  // position/distance, and whether the camera look direction actually
+  // points at the character (dot product + angle + screen position).
+  function logCharacterVisibility(nowMs, force){
+    if (!sceneReady || !viewer || !window.Cesium) return;
+    nowMs = nowMs || performance.now();
+    if (!force && nowMs - lastVisibilityDiag < 5000) return;
+    lastVisibilityDiag = nowMs;
+    enforceCharacterVisibility();
+    var C = window.Cesium;
+    var feet = C.Cartesian3.fromDegrees(player.lon, player.lat, groundH + player.alt);
+    var center = C.Cartesian3.fromDegrees(
+      player.lon, player.lat, groundH + player.alt + HUMAN_HEIGHT / 2);
+    var modelText = "모델 객체 없음";
+    var sphereCenter = null;
+    if (charModel){
+      var sphereText = "boundingSphere=(없음)";
+      try {
+        var sphere = charModel.boundingSphere;
+        if (sphere && sphere.center){
+          sphereCenter = sphere.center;
+          sphereText = "boundingSphere 중심=" + cartoText(sphere.center) +
+            " · 반경=" + (typeof sphere.radius === "number" ? sphere.radius.toFixed(2) + "m" : "(없음)");
+        }
+      } catch (e) {
+        sphereText = "boundingSphere=(읽기 실패: " +
+          sanitize(e && e.message ? e.message : String(e)) + ")";
+      }
+      var matrixText = "modelMatrix 위치=(없음)";
+      try {
+        if (charModel.modelMatrix && C.Matrix4 && C.Matrix4.getTranslation){
+          var translation = C.Matrix4.getTranslation(charModel.modelMatrix, new C.Cartesian3());
+          matrixText = "modelMatrix 위치=" + cartoText(translation);
+        }
+      } catch (e) {
+        matrixText = "modelMatrix 위치=(읽기 실패: " +
+          sanitize(e && e.message ? e.message : String(e)) + ")";
+      }
+      modelText = "model.ready=" + !!charModel.ready +
+        " · model.show=" + !!charModel.show +
+        " · minimumPixelSize=" + charModel.minimumPixelSize +
+        " · maximumScale=" + charModel.maximumScale +
+        " · scale=" + (typeof charModel.scale === "number" ? charModel.scale.toFixed(3) : charModel.scale) +
+        " · cull=" + !!charModel.cull +
+        " · " + sphereText + " · " + matrixText;
+    }
+    var camPos = viewer.camera ? (viewer.camera.positionWC || viewer.camera.position) : null;
+    var camDir = viewer.camera ? (viewer.camera.directionWC || viewer.camera.direction) : null;
+    var camText = "카메라 위치=(없음)";
+    var lookText = "lookAt 검증=(카메라 방향 없음)";
+    if (camPos){
+      var distCenter = C.Cartesian3.distance(camPos, center);
+      camText = "카메라 위치=" + cartoText(camPos) +
+        " · 카메라→캐릭터 중심 거리=" + distCenter.toFixed(2) + "m" +
+        " · 카메라→캐릭터 발 거리=" + C.Cartesian3.distance(camPos, feet).toFixed(2) + "m";
+      if (sphereCenter){
+        camText += " · 카메라→boundingSphere 중심 거리=" +
+          C.Cartesian3.distance(camPos, sphereCenter).toFixed(2) + "m";
+      }
+      if (camDir){
+        try {
+          var toChar = C.Cartesian3.subtract(center, camPos, new C.Cartesian3());
+          var toCharNorm = C.Cartesian3.normalize(toChar, new C.Cartesian3());
+          var dirNorm = C.Cartesian3.normalize(camDir, new C.Cartesian3());
+          var dot = Math.max(-1, Math.min(1, C.Cartesian3.dot(dirNorm, toCharNorm)));
+          var angle = Math.acos(dot) * 180 / Math.PI;
+          var verdict = angle <= 30 ? "캐릭터를 바라봄(화면 중앙 부근)"
+            : dot > 0 ? "카메라 앞이지만 중심에서 벗어남"
+            : "캐릭터가 카메라 뒤/시야 밖";
+          lookText = "lookAt 검증: 카메라 방향·캐릭터 방향 내적=" + dot.toFixed(3) +
+            " · 각도=" + angle.toFixed(1) + "도 · 판정=" + verdict;
+          if (viewer.camera.heading !== undefined && viewer.camera.pitch !== undefined){
+            lookText += " · 카메라 heading=" +
+              C.Math.toDegrees(viewer.camera.heading).toFixed(1) + "도" +
+              " · pitch=" + C.Math.toDegrees(viewer.camera.pitch).toFixed(1) + "도";
+          }
+          try {
+            var transforms = C.SceneTransforms;
+            var screen = null;
+            if (transforms && transforms.wgs84ToWindowCoordinates){
+              screen = transforms.wgs84ToWindowCoordinates(viewer.scene, center);
+            } else if (transforms && transforms.worldToWindowCoordinates){
+              screen = transforms.worldToWindowCoordinates(viewer.scene, center);
+            }
+            if (screen){
+              var cw = viewer.canvas ? viewer.canvas.clientWidth : 0;
+              var ch = viewer.canvas ? viewer.canvas.clientHeight : 0;
+              lookText += " · 캐릭터 화면좌표=(" + screen.x.toFixed(0) + ", " +
+                screen.y.toFixed(0) + ") / 화면 " + cw + "x" + ch;
+            }
+          } catch (e) { /* screen projection optional */ }
+        } catch (e) {
+          lookText = "lookAt 검증=(계산 실패: " +
+            sanitize(e && e.message ? e.message : String(e)) + ")";
+        }
+      }
+    }
+    diag("캐릭터 가시성 진단(5초 주기): " + modelText +
+      " · 의도한 캐릭터 발 위치=" + player.lat.toFixed(6) + ", " +
+      player.lon.toFixed(6) + " · 고도 " + (groundH + player.alt).toFixed(1) + "m" +
+      " · 적용 키=" + HUMAN_HEIGHT.toFixed(1) + "m(임시 1.5배)" +
+      " · " + camText + " · " + lookText +
+      " · 분홍 비콘 show=" + !!(playerBeaconEntity && playerBeaconEntity.show) +
+      " · 발밑 링 show=" + !!(playerRingEntity && playerRingEntity.show) +
+      " · 시점=" + (cameraMode === "first" ? "1인칭(모델 숨김 정상)" : "3인칭(모델 show 강제)"));
+  }
+
   function desiredAnimState(){
     return !isMovingNow ? "Idle" : (isRunningNow ? "Run" : "Walk");
   }
@@ -1548,14 +1699,20 @@
         ? "Cesium.Model.fromGltfAsync → scene.primitives 추가"
         : "fromGltfAsync가 없는 Cesium 버전이라 Model.fromGltf 폴백 → scene.primitives 추가") +
       " · 스케일 " + MODEL_SCALE.toFixed(3) + " (원본 높이 약 " +
-      MODEL_NATIVE_HEIGHT.toFixed(2) + "m → 키 약 " + HUMAN_HEIGHT + "m, 발 지면 접촉)" +
+      MODEL_NATIVE_HEIGHT.toFixed(2) + "m → 적용 키 약 " + HUMAN_HEIGHT.toFixed(1) +
+      "m, 원래 " + BASE_HUMAN_HEIGHT.toFixed(1) + "m에서 가시성 확인용 임시 " +
+      MODEL_VISIBILITY_BOOST + "배 확대, 발 지면 접촉)" +
+      " · show=true 강제(3인칭) · minimumPixelSize=" + MODEL_MIN_PIXEL_SIZE +
+      " · maximumScale=" + MODEL_MAX_SCALE + " · cull=false" +
       " · 방향 보정 yaw +" + MODEL_YAW_OFFSET_DEG + "도 (모델 전방축 -Z, 얼굴·몸이 이동 방향을 향함)" +
       " · viewer.clock.shouldAnimate=true");
     var options = {
       url: MODEL_URL,
       scale: MODEL_SCALE,
       modelMatrix: characterModelMatrix(),
-      minimumPixelSize: 32,
+      show: cameraMode !== "first",
+      minimumPixelSize: MODEL_MIN_PIXEL_SIZE,
+      maximumScale: MODEL_MAX_SCALE,
       cull: false,
       credit: "Character model from mixamo.com via three.js examples",
       showCreditsOnScreen: false,
@@ -1579,8 +1736,9 @@
       charModelReady = true;
       charLoadState = "ready";
       try { if (viewer.clock) viewer.clock.shouldAnimate = true; } catch (e) { /* optional */ }
+      enforceCharacterVisibility();
       diag("캐릭터 GLB 로드 성공 · readyEvent 수신 · scene.primitives의 리깅 모델" +
-        " · 키 약 " + HUMAN_HEIGHT + "m · 발 고도 약 " + groundH.toFixed(1) +
+        " · 적용 키 약 " + HUMAN_HEIGHT.toFixed(1) + "m(임시 1.5배) · 발 고도 약 " + groundH.toFixed(1) +
         "m (최종 적용 지면 고도, " +
         (groundSampled ? "plausible 범위 안 샘플 확정값" : "아직 기본값 · 범위 밖 샘플은 버리는 중") +
         " · 카메라·보완 건물과 동일 기준) · 애니메이션 이름: " +
@@ -1590,14 +1748,19 @@
       charAnim = null;
       setCharacterAnimation(desiredAnimState());
       syncEntities(performance.now());
-      setStatus("ok", "브이월드 실사 지도 연결됨 · 캐릭터 표시 중");
-      toast("<b>3D 사람 캐릭터</b>가 나타났어요. 멈추면 Idle, 걸으면 Walk, 달리면 Run 동작이 재생돼요!", 4200);
+      logCharacterVisibility(performance.now(), true);
+      setStatus("ok", "브이월드 실사 지도 연결됨 · 캐릭터 로드됨");
+      toast("<b>3D 사람 캐릭터 모델</b>을 불러왔어요. 높이 6m 분홍 비콘이 캐릭터 위치예요. 멈추면 Idle, 걸으면 Walk, 달리면 Run 동작이 재생돼요!", 4200);
     }
     function attach(model){
       charModel = model;
       viewer.scene.primitives.add(model);
+      enforceCharacterVisibility();
       diag("캐릭터 모델을 scene.primitives에 추가했어요 · model.ready=" +
-        !!model.ready + " · readyEvent 대기");
+        !!model.ready + " · model.show=" + !!model.show +
+        " · minimumPixelSize=" + model.minimumPixelSize +
+        " · maximumScale=" + model.maximumScale +
+        " · readyEvent 대기");
       if (model.errorEvent && model.errorEvent.addEventListener){
         model.errorEvent.addEventListener(function(err){
           diag("캐릭터 모델 오류 이벤트: " +
@@ -1686,6 +1849,50 @@
         }
       });
 
+      // Character-position diagnostic beacon: a bright pink 6m pillar
+      // plus a ground ring, always shown at the exact player position.
+      // If this is visible but the GLB model is not, the coordinates
+      // and camera are right and only model rendering is wrong; if
+      // this is not visible either, the camera/coordinate path is.
+      playerBeaconEntity = viewer.entities.add({
+        name: "캐릭터 위치 비콘",
+        show: true,
+        position: C.Cartesian3.fromDegrees(
+          player.lon, player.lat, groundH + PLAYER_BEACON_HEIGHT / 2),
+        cylinder: {
+          length: PLAYER_BEACON_HEIGHT, topRadius: 0.18, bottomRadius: 0.18,
+          material: col("#ff2fb3", 0.82),
+          depthFailMaterial: col("#ff2fb3", 0.55),
+          outline: true, outlineColor: col("#ffffff"), outlineWidth: 2,
+          show: true
+        },
+        label: {
+          text: "캐릭터 위치",
+          font: "bold 13px sans-serif",
+          fillColor: C.Color.WHITE,
+          outlineColor: C.Color.fromCssColorString("#7a0057"),
+          outlineWidth: 4,
+          style: C.LabelStyle.FILL_AND_OUTLINE,
+          pixelOffset: new C.Cartesian2(0, -118),
+          disableDepthTestDistance: Number.POSITIVE_INFINITY,
+          show: true
+        }
+      });
+      playerRingEntity = viewer.entities.add({
+        name: "캐릭터 발밑 링",
+        show: true,
+        position: C.Cartesian3.fromDegrees(player.lon, player.lat, groundH + 0.06),
+        ellipse: {
+          semiMajorAxis: 1.25, semiMinorAxis: 1.25,
+          material: col("#ff2fb3", 0.3), outline: true,
+          outlineColor: col("#ff2fb3"), outlineWidth: 4,
+          heightReference: C.HeightReference.NONE, show: true
+        }
+      });
+      try {
+        playerRingEntity.ellipse.depthFailMaterial = col("#ff2fb3", 0.45);
+      } catch (e) { /* older Cesium ellipse has no depth-fail material */ }
+
       // 두정역 mission beacon: slim light pillar + label, readable
       // from street level without towering over the neighborhood.
       beaconEntity = viewer.entities.add({
@@ -1740,7 +1947,7 @@
       sampleGround(performance.now(), true);
       loadCharacterModel();
       syncEntities(performance.now());
-      diag("지도 마커 준비 완료 · 두정역 비콘·두정동 중심 링·캐릭터 그림자" +
+      diag("지도 마커 준비 완료 · 두정역 비콘·두정동 중심 링·캐릭터 그림자·높이 " + PLAYER_BEACON_HEIGHT + "m 분홍 캐릭터 비콘·발밑 링(항상 표시)" +
         " · 최종 적용 지면 고도 약 " + groundH.toFixed(1) + "m" +
         (groundSampled
           ? " (plausible 범위 " + GROUND_MIN_H + "~" + GROUND_MAX_H + "m 안 샘플 확정값)"
@@ -1774,8 +1981,19 @@
     if (charModel){
       try {
         charModel.modelMatrix = characterModelMatrix();
-        charModel.show = cameraMode !== "first";
       } catch (e) { /* model not ready yet */ }
+    }
+    enforceCharacterVisibility();
+    if (playerBeaconEntity){
+      playerBeaconEntity.show = true;
+      playerBeaconEntity.position = C.Cartesian3.fromDegrees(
+        player.lon, player.lat,
+        groundH + player.alt + PLAYER_BEACON_HEIGHT / 2);
+    }
+    if (playerRingEntity){
+      playerRingEntity.show = true;
+      playerRingEntity.position = C.Cartesian3.fromDegrees(
+        player.lon, player.lat, groundH + player.alt + 0.06);
     }
     if (shadowEntity){
       shadowEntity.position =
@@ -1824,7 +2042,7 @@
     var cosLat = Math.cos(player.lat * Math.PI / 180);
     var first = cameraMode === "first";
     // third (reference framing): ~4.5m behind, ~2.4m up, camera shifted
-    // right so the 1.8m character sits slightly left/below centre and
+    // right so the enlarged character sits slightly left/below centre and
     // fills roughly 40% of the screen height at a ~60 degree FOV.
     // first: at the eyes, 1.65m up, a touch ahead of the head centre
     var back = first ? -0.12 : CAM_BACK;
@@ -2565,6 +2783,7 @@
       syncEntities(now);
       updateFollowCamera(dt);
       enforceCameraBounds();
+      logCharacterVisibility(now, false);
       updateShellHuman(now);
 
       if (mapReady && viewer){
