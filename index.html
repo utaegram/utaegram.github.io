@@ -287,7 +287,7 @@
   <div class="coord">천안시 서북구 두정동<br>시작 두정역 앞 두정로 36.83321, 127.14679<br>두정동 중심 36.8335, 127.1420 · 두정역 36.8340, 127.1492</div>
   <div class="waiting">
     <div class="big">우리 동네 <em>두정동</em>,<br>실사로 걸어보기</div>
-    <p id="waitingText">브이월드 인증키를 넣고 시작하면 실제 건물과 위성영상이 깔린 3D 지도가 열려요.<br>키를 넣기 전에도 아래 조이스틱으로 캐릭터 이동과 미션을 미리 시험할 수 있어요. 지도가 열리면 건물 없는 두정역 앞 두정로 도로 위에서 시작해요. 지금은 가시성 호버 테스트 중이라 임시 1.5배 키운 키 약 2.7m 캐릭터가 지형 위 10m에 떠 있고, 옆에는 캐릭터 발 높이에서 3m 솟은 반경 0.15m의 속이 찬 밝은 분홍 비콘 기둥이 보여요. 카메라는 캐릭터 뒤 7m, 지형 위 13.5m에서 캐릭터 머리(지형+11.6m)를 정확히 바라보는 3인칭 시점이에요.</p>
+    <p id="waitingText">브이월드 인증키를 넣고 시작하면 실제 건물과 위성영상이 깔린 3D 지도가 열려요.<br>키를 넣기 전에도 아래 조이스틱으로 캐릭터 이동과 미션을 미리 시험할 수 있어요. 지도가 열리면 건물 없는 두정역 앞 두정로 도로 위에서 시작해요. 키 약 1.8m 캐릭터가 지형 높이+0.1m에 발을 붙이고 서고, 카메라는 캐릭터 뒤 4.5m, 지형 위 2.4m에서 캐릭터를 바라보는 3인칭 시점이에요.</p>
   </div>
 </div>
 
@@ -333,7 +333,7 @@
 
 <div id="topBtns">
   <button class="hudBtn" id="followBtn" aria-pressed="true" title="카메라가 캐릭터를 따라갑니다">카메라 따라가기</button>
-  <button class="hudBtn" id="viewBtn" aria-pressed="false" title="3인칭(캐릭터 뒤 7m · 지형 위 13.5m에서 호버 중인 머리 높이 지형+11.6m를 바라봄)과 1인칭(호버 발 위 눈높이 1.65m) 시점을 바꿉니다">시점: 3인칭</button>
+  <button class="hudBtn" id="viewBtn" aria-pressed="false" title="3인칭(캐릭터 뒤 4.5m · 지형 위 2.4m에서 캐릭터를 바라봄)과 1인칭(발 위 눈높이 1.65m) 시점을 바꿉니다">시점: 3인칭</button>
   <button class="hudBtn" id="settingsBtn" aria-expanded="true" aria-controls="settings">설정 · 키</button>
 </div>
 
@@ -390,8 +390,8 @@
 
   <p class="note">
     조작: <b>WASD·방향키</b> 이동, <b>Shift</b> 달리기, <b>Space</b> 점프, <b>Q/E</b> 카메라 회전, <b>V</b> 시점 전환. 휴대폰에서는 조이스틱과 오른쪽 버튼을 쓰세요.
-    캐릭터는 코드로 직접 생성해 페이지에 base64로 내장한 자체 제작 리깅 GLB 모델이에요(관절 16개 · 캡슐형 팔다리·몸통·머리 · 피부/주황 상의/남색 하의/노란 모자 버텍스 컬러 · 텍스처 없음). 이전 Mixamo 모델(Soldier/Xbot)은 관절이 약 65개라 이 Cesium 버전과 휴대폰에서 스키닝 버텍스 셰이더의 유니폼 수가 한계(MAX_VERTEX_UNIFORM_VECTORS 256)를 넘어 프로그램 링크가 실패했고, 그래서 모델이 화면에 그려지지 않았어요. 관절 16개면 유니폼 사용량이 한계보다 훨씬 적어 정상적으로 그려져요. 지금은 안 보이는 문제를 확인하는 호버 테스트 중이에요. 시작 위치는 건물에 가려지지 않는 두정역 앞 두정로 도로 위(36.83321, 127.14679)이고, 캐릭터는 원래 키 약 1.8m에서 1.5배 임시 확대한 키 약 2.7m로 지형 위 10m에 떠 있어요. 캐릭터 오른쪽 1.8m 옆에는 반경 0.15m·높이 3m의 속이 찬 불투명 분홍 비콘 기둥이 캐릭터 발 높이에서 솟아 있고 발밑 링도 함께 표시돼요. 비콘은 entity가 아니라 scene.primitives의 Cesium 원기둥 지오메트리로 그려서 건물에 가려져도 보이게 깊이 검사를 껐어요. 호버에서 캐릭터가 보이면 셰이더 링크 실패가 원인이었다는 뜻이라 확인 뒤 지면으로 내릴 거예요. 분홍 비콘만 보이면 위치와 카메라는 맞고 모델 표시만 문제인 것이고, 비콘도 안 보이면 카메라·좌표 문제로 구분할 수 있어요. 발 높이는 고정값이 아니에요. 100ms마다 캐릭터 현재 위치의 지형 높이를 읽어 발을 지형 높이+10m(호버 테스트)에 띄우고, 오르막·내리막을 따라 부드럽게 오르내려요. 걷기 1.6m/s, 달리기 5m/s로 움직이고, 멈추면 Idle, 걸으면 Walk, 달리면 Run 애니메이션이 재생돼요(GLB에 Idle/Walk/Run으로 베이크돼 있어요). 얼굴과 몸은 이동 방향을 정확히 향하도록 방향을 보정했어요. 지형 샘플은 천안 지역 범위(20~150m) 안의 값만 받아들이고, 지형 로딩 전 나오는 -82m 같은 값은 버려요. 직전 지형 높이와 3m 넘게 차이 나는 샘플은 바로 적용하지 않고, 비슷한 값이 연속 3회 올 때만 반영해서 68.9m·100.7m 같은 튀는 값에 캐릭터가 끌려가지 않아요. 그 외에는 부드럽게 보간해 지형을 따라가고, 카메라·분홍 비콘·발밑 링도 같은 지형 높이를 따라가요. 점프 중에는 지형 높이+10m+점프 오프셋만큼 떠올라요. 캐릭터가 안 보이면 아래 연결 진단 기록에 5초마다 model.ready·model.show·boundingSphere 중심과 반경·modelMatrix 위치·카메라 위치와 거리·카메라가 캐릭터를 바라보는지(lookAt 방향 각도)·현재 지형 높이·최근 지형 샘플값·발 고도와 그 차이가 남으니 진단 복사로 보내 주세요.
-    기본 시점은 캐릭터 뒤 7m, 지형 위 13.5m에서 호버 중인 캐릭터 머리(지형+11.6m)를 정확히 바라보는 3인칭(시야각 약 60도, 좌우 오프셋 없이 캐릭터가 화면 중앙 아래쪽에 와요)이고, 이동 방향으로 카메라가 부드럽게 따라 돌아요. 조이스틱 방향은 카메라 기준이에요. 위 <b>시점</b> 버튼이나 V 키로 호버 발 위 눈높이 1.65m 1인칭으로 바꿀 수 있어요. 캐릭터가 안 보이면 위 <b>캐릭터에게 카메라 이동</b>을 눌러 보세요.
+    캐릭터는 코드로 직접 생성해 페이지에 base64로 내장한 자체 제작 리깅 GLB 모델이에요(관절 16개 · 캡슐형 팔다리·몸통·머리 · 피부/주황 상의/남색 하의/노란 모자 버텍스 컬러 · 텍스처 없음). 이전 Mixamo 모델(Soldier/Xbot)은 관절이 약 65개라 이 Cesium 버전과 휴대폰에서 스키닝 버텍스 셰이더의 유니폼 수가 한계(MAX_VERTEX_UNIFORM_VECTORS 256)를 넘어 프로그램 링크가 실패했고, 그래서 모델이 화면에 그려지지 않았어요. 관절 16개면 유니폼 사용량이 한계보다 훨씬 적어 정상적으로 그려져요. 시작 위치는 건물에 가려지지 않는 두정역 앞 두정로 도로 위(36.83321, 127.14679)이고, 캐릭터 키는 약 1.8m예요. 발 높이는 고정값이 아니에요. 100ms마다 캐릭터 현재 위치의 지형 높이를 읽어 발을 지형 높이+0.1m에 붙이고, 오르막·내리막을 따라 부드럽게 오르내려요. 걷기 1.6m/s, 달리기 5m/s로 움직이고, 멈추면 Idle, 걸으면 Walk, 달리면 Run 애니메이션이 재생돼요(GLB에 Idle/Walk/Run으로 베이크돼 있어요). 얼굴과 몸은 이동 방향을 정확히 향하도록 방향을 보정했어요. 지형 샘플은 천안 지역 범위(20~150m) 안의 값만 받아들이고, 지형 로딩 전 나오는 -82m 같은 값은 버려요. 직전 지형 높이와 3m 넘게 차이 나는 샘플은 바로 적용하지 않고, 비슷한 값이 연속 3회 올 때만 반영해서 68.9m·100.7m 같은 튀는 값에 캐릭터가 끌려가지 않아요. 그 외에는 부드럽게 보간해 지형을 따라가고, 카메라도 같은 지형 높이를 따라가요. 점프 중에는 지형 높이+0.1m+점프 오프셋만큼 떠올라요. 캐릭터가 안 보이면 아래 연결 진단 기록에 5초마다 model.ready·model.show·boundingSphere 중심과 반경·modelMatrix 위치·카메라 위치와 거리·카메라가 캐릭터를 바라보는지(lookAt 방향 각도)·현재 지형 높이·최근 지형 샘플값·발 고도와 그 차이가 남으니 진단 복사로 보내 주세요.
+    기본 시점은 캐릭터 뒤 4.5m, 지형 위 2.4m에서 캐릭터를 바라보는 3인칭(시야각 약 60도, 좌우 오프셋 없이 캐릭터가 화면 중앙 아래쪽에 와요)이고, 이동 방향으로 카메라가 부드럽게 따라 돌아요. 조이스틱 방향은 카메라 기준이에요. 위 <b>시점</b> 버튼이나 V 키로 발 위 눈높이 1.65m 1인칭으로 바꿀 수 있어요. 캐릭터가 안 보이면 위 <b>캐릭터에게 카메라 이동</b>을 눌러 보세요.
     카메라 따라가기를 끄면 지도를 드래그·확대해서 자유롭게 둘러볼 수 있어요.
   </p>
   <p class="note">
@@ -438,7 +438,7 @@
 
   var CENTER  = { lat: 36.8335,    lon: 127.1420,    name: "두정동 중심" };
   var STATION = { lat: 36.8339917, lon: 127.1491861, name: "두정역" };
-  // Hover-test start: on the open Dujeong-ro road in front of (south-
+  // Start: on the open Dujeong-ro road in front of (south-
   // west of) Dujeong Station, verified on the road centreline, so no
   // building mesh can hide the character at spawn. The old start
   // (CENTER) may have been inside/behind a building.
@@ -457,7 +457,6 @@
   var mapReady = false, mapLoading = false, scriptLoaded = false;
   var vwMap = null, viewer = null;
   var beaconEntity = null, centerEntity = null, shadowEntity = null;
-  var playerBeaconPrimitive = null, playerRingEntity = null;
   var camState = null;     // smoothed follow-camera position
   var sceneReady = false, sceneRetryTimer = null, sceneRetryCount = 0;
   // Rigged human GLB character, generated in code and embedded
@@ -467,7 +466,7 @@
   // version on that phone the skinning vertex shader exceeded
   // MAX_VERTEX_UNIFORM_VECTORS (256), so the program failed to link
   // ("RuntimeError: Program failed to link") and nothing drew --
-  // while the pink beacon primitive beside it rendered fine.
+  // while a simple diagnostic primitive beside it rendered fine.
   // This replacement has only 16 joints (Hips/Spine/Chest/Head,
   // upper+fore arm and hand x2, thigh/shin/foot x2), capsule limbs,
   // torso and head, vertex colours (skin / orange top / navy
@@ -646,17 +645,12 @@
     "IT8AAAAAAAAAAArzRj+86Ko+AAAAAAAAAAD0UHE/AAAAAAAAAAAAAAAAAACAP7zoqj4AAAAAAAAAAPRQcT+86Ko+AAAAAAAAAAD0UHE/AAAAAAAAAAAAAAAAAACAP7zoqj4AAAAAAAAAAPRQcT8kGyE/AAAAAAAAAAAK80Y/vOiqPgAAAAAAAAAA9FBxP7I2aD0AAAAAAAAAAJmWfz+yNmg9AAAAAAAAAACZln8/sjZoPQAAAAAAAAAAmZZ/P7I2aD0AAAAAAAAAAJmWfz+yNmg9AAAAAAAAAACZln8/AAAAAAAAAAAAAAAAAACAP2/Mv74AAAAAAAAAAOxbbT8I21ikAAAAAAAAAAAAAIA/b8y/PgAAAAAAAAAA7FttPwjb2CQAAAAAAAAAAAAAgD8AAAAAAAAAAAAAAAAAAIA/b8y/PgAAAAAAAAAA7FttPwjbWCQAAAAAAAAAAAAAgD9vzL++AAAAAAAAAADsW20/CNvYpAAAAAAAAAAAAACAPwAAAAAAAAAAtn6yPZ4Gfz/rH5U+XL/QPBKyqj3n4XM/ve4mJOKsaSK2frI9ngZ/P+sflb5cv9C8ErKqPefhcz+97qak4qzporZ+sj2eBn8/AAAAAAAAAAC2frK9ngZ/P+sflb5cv9A8ErKqvefhcz+97iak4qxpIrZ+sr2eBn8/6x+VPly/0LwSsqq95+FzP73upiTirOmitn6yvZ4Gfz8AAAAArBx6PwAAAAAAAAAAbxJjPwAAAAAAAAAArBx6PwAAAAAAAAAAbxJjPwAAAAAAAAAArBx6PwAAAAA=";
   var MODEL_NATIVE_HEIGHT = 1.8;     // generated GLB bounds y 0..1.80m
   var BASE_HUMAN_HEIGHT = 1.8;
-  // Temporary visibility diagnostic: enlarge the model 1.5x so a
-  // rendering/scale problem is easy to distinguish from a camera or
-  // coordinate problem. Labels/logs use the actual applied height.
-  var MODEL_VISIBILITY_BOOST = 1.5;
-  var HUMAN_HEIGHT = BASE_HUMAN_HEIGHT * MODEL_VISIBILITY_BOOST;   // 2.7m
-  var MODEL_SCALE = HUMAN_HEIGHT / MODEL_NATIVE_HEIGHT;
-  var MODEL_MIN_PIXEL_SIZE = 160;
-  var MODEL_MAX_SCALE = 10000;
-  var PLAYER_BEACON_HEIGHT = 3;    // feet -> just above the hovering head
-  var PLAYER_BEACON_RADIUS = 0.15;
-  var BEACON_SIDE_OFFSET = 1.8;    // beside the character, not hiding it
+  // Normal game scale: the 1.5x visibility boost used during the
+  // hover test is removed; the character is a plain 1.8m person.
+  var HUMAN_HEIGHT = BASE_HUMAN_HEIGHT;   // 1.8m
+  var MODEL_SCALE = HUMAN_HEIGHT / MODEL_NATIVE_HEIGHT;   // 1.0
+  var MODEL_MIN_PIXEL_SIZE = 0;
+  var MODEL_MAX_SCALE = 1;
   // Yaw correction so the face/body point exactly along the movement
   // heading. The embedded model faces +Z in glTF space (eyes, nose,
   // cap brim and shoe toes at +Z, by construction), the same forward
@@ -683,12 +677,10 @@
   var movePhase = 0, moveBlend = 0, isMovingNow = false;
   // Terrain height under the player -- NOT a fixed altitude. Every
   // 100ms the terrain height at the player's current lat/lon is read
-  // with globe.getHeight(). HOVER TEST: the feet float at terrain +
-  // HOVER_HEIGHT (10m, plus the jump offset while airborne) and the
-  // camera sits at terrain + 13.5m, so if the character is visible
-  // now, building occlusion / ground burial was the cause and it can
-  // be lowered back to the ground afterwards. The camera, pink
-  // beacon and foot ring all derive from the same terrain height.
+  // with globe.getHeight(). The feet sit at terrain +
+  // FOOT_CLEARANCE (0.1m, plus the jump offset while airborne) and
+  // the third-person camera at terrain + 2.4m; both derive from the
+  // same sampled terrain height, never a fixed altitude.
   // Device samples jump around while tiles refine (about -82.3m,
   // 68.9m, 100.7m, 59.6m, 54.6m were all observed near the start), so
   // samples are filtered: outside the plausible Cheonan range
@@ -711,21 +703,20 @@
   var lastGroundUpdate = 0;          // last lerp timestamp
   var lastGroundPendingLog = 0, lastGroundAcceptLog = 0;
   var lastLoggedGroundTarget = null;
-  var HOVER_HEIGHT = 10;              // HOVER TEST: feet = terrain + 10m
+  var FOOT_CLEARANCE = 0.1;            // feet = terrain + 0.1m (just above ground)
   var lastRawGroundH = null, lastRawGroundSource = "";
   var detailedSampleInFlight = false, lastDetailedSample = 0;
   var markerGroundH = null;          // height the static markers use
   var markerGroundLocked = false;    // stop dragging static markers along
-  // Human scale: normally about 1.8m; HUMAN_HEIGHT above is the
-  // temporary 1.5x visibility size (2.7m), feet on sampled terrain.
+  // Human scale: about 1.8m, feet on the sampled terrain.
   var EYE_HEIGHT = 1.65;
-  // Simplified third-person framing (the old side offset pushed the
-  // character out of frame / behind the camera on a real device):
-  // camera exactly 7m behind the character, NO side offset, looking
-  // exactly at the head. HOVER TEST heights are terrain-relative:
-  // feet terrain+10m, head terrain+11.6m, camera terrain+13.5m, so
-  // the body sits centre-lower in the frame at a ~60 degree FOV.
-  var CAM_BACK = 7, CAM_HEIGHT = 13.5, CAM_LOOK_HEIGHT = 1.6, CAM_FOV_DEG = 60;
+  // Third-person framing (the old side offset pushed the character
+  // out of frame / behind the camera on a real device): camera
+  // exactly 4.5m behind the character, NO side offset, 2.4m above
+  // the terrain, looking at a point 1.4m above the feet
+  // (terrain + 0.1 + 1.4 = terrain + 1.5m), GTA-style, so the body
+  // sits centre-lower in the frame at a ~60 degree FOV.
+  var CAM_BACK = 4.5, CAM_HEIGHT = 2.4, CAM_LOOK_HEIGHT = 1.4, CAM_FOV_DEG = 60;
   var lastManualCamRotate = 0;
   var WALK_SPEED = 1.6, RUN_SPEED = 5.0;   // m/s, human pace
   var centerRingEntity = null;
@@ -876,8 +867,8 @@
     }
   });
   diag("페이지 열림 · 도메인: " + (location.hostname || "없음(파일로 열림)") + " · 프로토콜: " + location.protocol);
-  diag("호버 테스트: 시작 위치 " + START.name + " 도로 위 " + START.lat.toFixed(6) + ", " + START.lon.toFixed(6) + " (건물 없는 열린 도로 · 이전 시작점 두정동 중심 " + CENTER.lat.toFixed(4) + ", " + CENTER.lon.toFixed(4) + "에서 이동) · 캐릭터 발=지형+" + HOVER_HEIGHT + "m 호버 · 카메라=지형+" + CAM_HEIGHT + "m · 분홍 비콘은 entity가 아닌 scene.primitives의 Cesium 원기둥 지오메트리(반경 " + PLAYER_BEACON_RADIUS + "m · 높이 " + PLAYER_BEACON_HEIGHT + "m · 캐릭터 오른쪽 " + BEACON_SIDE_OFFSET + "m 옆 · 깊이 검사 끔) · 이전 Mixamo 모델은 관절 약 65개라 스키닝 셰이더 유니폼 한계(256)를 넘어 링크 실패로 그려지지 않았음 · 관절 16개 자체 제작 GLB를 base64로 내장해 교체함 · 호버에서 캐릭터가 보이면 원인 확정하고 이후 지면으로 내림");
-  diag("카메라 모드: 3인칭 (캐릭터 뒤 " + CAM_BACK + "m · 지형 위 " + CAM_HEIGHT + "m · 머리(지형+" + (HOVER_HEIGHT + CAM_LOOK_HEIGHT).toFixed(1) + "m) 정확히 lookAt · 좌우 오프셋 없음 · 캐릭터 화면 중앙 아래쪽 · 시야각 약 " + CAM_FOV_DEG + "도) · 시점 버튼/V 키로 1인칭(호버 발 위 눈높이 1.65m) 전환 가능 · 캐릭터 키 약 " + HUMAN_HEIGHT.toFixed(1) + "m(가시성 확인용 임시 1.5배) · 발 고도=현재 지형 높이+" + HOVER_HEIGHT + "m 호버 (고정값 아님 · " + GROUND_SAMPLE_MS + "ms마다 globe.getHeight로 현재 위치 지형 높이를 읽어 따라감 · 범위 " + GROUND_MIN_H + "~" + GROUND_MAX_H + "m 밖 샘플 버림 · " + GROUND_JUMP_M + "m 넘게 튀면 비슷한 샘플 연속 3회일 때만 반영 · 그 외 부드럽게 보간 · 점프 중 지형+" + HOVER_HEIGHT + "m+점프 오프셋) · 높이 " + PLAYER_BEACON_HEIGHT + "m 분홍 primitive 비콘·발밑 링 항상 표시 · 걷기 1.6m/s 달리기 5m/s · 조이스틱은 카메라 기준, 카메라는 이동 방향으로 부드럽게 따라 돎");
+  diag("시작 위치 " + START.name + " 도로 위 " + START.lat.toFixed(6) + ", " + START.lon.toFixed(6) + " (건물 없는 열린 도로) · 캐릭터 발=지형+" + FOOT_CLEARANCE + "m · 카메라 뒤 " + CAM_BACK + "m · 지형+" + CAM_HEIGHT + "m · 캐릭터 키 약 " + HUMAN_HEIGHT.toFixed(1) + "m · 자체 제작 16관절 GLB 내장");
+  diag("카메라 모드: 3인칭 (캐릭터 뒤 " + CAM_BACK + "m · 지형 위 " + CAM_HEIGHT + "m · 발 위 " + CAM_LOOK_HEIGHT + "m 지점(지형+" + (FOOT_CLEARANCE + CAM_LOOK_HEIGHT).toFixed(1) + "m) lookAt · 좌우 오프셋 없음 · 캐릭터 화면 중앙 아래쪽 · 시야각 약 " + CAM_FOV_DEG + "도) · 시점 버튼/V 키로 1인칭(발 위 눈높이 1.65m) 전환 가능 · 캐릭터 키 약 " + HUMAN_HEIGHT.toFixed(1) + "m · 발 고도=현재 지형 높이+" + FOOT_CLEARANCE + "m (고정값 아님 · " + GROUND_SAMPLE_MS + "ms마다 globe.getHeight로 현재 위치 지형 높이를 읽어 따라감 · 범위 " + GROUND_MIN_H + "~" + GROUND_MAX_H + "m 밖 샘플 버림 · " + GROUND_JUMP_M + "m 넘게 튀면 비슷한 샘플 연속 3회일 때만 반영 · 그 외 부드럽게 보간 · 점프 중 지형+" + FOOT_CLEARANCE + "m+점프 오프셋) · 걷기 1.6m/s 달리기 5m/s · 조이스틱은 카메라 기준, 카메라는 이동 방향으로 부드럽게 따라 돎");
   function distM(aLat, aLon, bLat, bLon){
     var dLat = (bLat - aLat) * 111320;
     var dLon = (bLon - aLon) * 111320 * Math.cos(aLat * Math.PI / 180);
@@ -1254,7 +1245,7 @@
           setStatus("ok", "브이월드 실사 지도 연결됨");
           setupEntities();
           setSettings(false);
-          toast("<b>두정동 실사 지도</b>가 열렸어요. 지금은 가시성 호버 테스트라 캐릭터가 두정역 앞 도로 위 지형+10m에 떠 있어요. 분홍 기둥 옆 캐릭터가 보이는지 확인해 주세요!", 5200);
+          toast("<b>두정동 실사 지도</b>가 열렸어요. 두정역 앞 두정로 도로 위에서 시작해요. 조이스틱으로 움직여 보세요!", 5200);
         };
         diag("ws3dInitCallBack 등록 완료");
         var options = {
@@ -1579,9 +1570,9 @@
     return (h === null || h === undefined) ? "(없음)" : h.toFixed(1) + "m";
   }
   function feetAlt(){
-    // HOVER TEST: feet float HOVER_HEIGHT (10m) above the (smoothed)
-    // terrain height, plus the jump offset while airborne.
-    return groundH + HOVER_HEIGHT + player.alt;
+    // Feet sit FOOT_CLEARANCE (0.1m) above the (smoothed) terrain
+    // height, plus the jump offset while airborne.
+    return groundH + FOOT_CLEARANCE + player.alt;
   }
   function signedM(v){
     return (v >= 0 ? "+" : "") + v.toFixed(1) + "m";
@@ -1671,19 +1662,19 @@
         " · 현재 지형 높이 " + fmtH(groundTargetH) +
         " (적용 중 " + fmtH(groundH) + " · 매 프레임 보간해 따라감)" +
         " · 캐릭터 발 고도 " + fmtH(feetAlt()) +
-        " (지형+" + HOVER_HEIGHT + "m" +
+        " (지형+" + FOOT_CLEARANCE + "m" +
         (player.alt > 0 ? "+점프 " + player.alt.toFixed(1) + "m" : "") +
         ") · 발-지형 차이 " + signedM(feetAlt() - groundTargetH) +
-        " · 호버 눈높이 약 " + fmtH(groundTargetH + HOVER_HEIGHT + EYE_HEIGHT) +
+        " · 눈높이 약 " + fmtH(groundTargetH + FOOT_CLEARANCE + EYE_HEIGHT) +
         " · 3인칭 카메라 고도 약 " + fmtH(groundTargetH + CAM_HEIGHT) +
-        " · 분홍 primitive 비콘·발밑 링도 같은 지형 높이 기준 · 호버 테스트 중");
+        " · 카메라도 같은 지형 높이 기준");
     }
     rebaseSupplemental();
     return true;
   }
   // Per-frame smoothing: the applied terrain height lerps toward the
-  // accepted target, so feet/camera/beacon/ring glide over slopes and
-  // settle exactly on terrain + HOVER_HEIGHT instead of snapping.
+  // accepted target, so feet/camera glide over slopes and settle
+  // exactly on terrain + FOOT_CLEARANCE instead of snapping.
   function updateGroundHeight(nowMs){
     if (!lastGroundUpdate){ lastGroundUpdate = nowMs; return; }
     var dt = Math.min(0.1, Math.max(0, (nowMs - lastGroundUpdate) / 1000));
@@ -1779,35 +1770,8 @@
     return C.Transforms.headingPitchRollToFixedFrame(position, hpr);
   }
 
-  // Pink beacon position: BEACON_SIDE_OFFSET metres to the character's
-  // right, so the pillar stands beside the hovering character instead
-  // of swallowing it, and stays in frame from the follow camera.
-  function beaconLatLon(){
-    var rad = displayHeading * Math.PI / 180;
-    var northM = -Math.sin(rad) * BEACON_SIDE_OFFSET;
-    var eastM = Math.cos(rad) * BEACON_SIDE_OFFSET;
-    return {
-      lat: player.lat + northM / 111320,
-      lon: player.lon + eastM / (111320 * Math.cos(player.lat * Math.PI / 180))
-    };
-  }
-  function beaconModelMatrix(){
-    var C = window.Cesium;
-    var pos = beaconLatLon();
-    // Cylinder axis is local +Z; eastNorthUp puts it upright, centred
-    // halfway up so the slim pillar runs from the hovering feet
-    // (terrain + HOVER_HEIGHT + jump) up PLAYER_BEACON_HEIGHT (3m),
-    // beside the character rather than towering from the ground.
-    return C.Transforms.eastNorthUpToFixedFrame(C.Cartesian3.fromDegrees(
-      pos.lon, pos.lat,
-      groundH + HOVER_HEIGHT + player.alt + PLAYER_BEACON_HEIGHT / 2));
-  }
-
-  // Visibility hardening, re-applied every frame: in third person the
-  // model is forced visible with a large minimum pixel size and an
-  // effectively uncapped maximum scale; only first person hides it.
-  // The pink beacon/ring are forced visible in both modes so the
-  // character position can always be checked visually.
+  // Re-applied every frame: in third person the model is shown at
+  // its normal 1.8m scale; only first person hides it.
   function enforceCharacterVisibility(){
     if (charModel){
       try {
@@ -1818,8 +1782,6 @@
         charModel.cull = false;
       } catch (e) { /* model not ready yet */ }
     }
-    if (playerBeaconPrimitive) playerBeaconPrimitive.show = true;
-    if (playerRingEntity) playerRingEntity.show = true;
   }
   function cartoText(cartesian){
     if (!cartesian || !window.Cesium) return "(없음)";
@@ -1845,9 +1807,9 @@
     lastVisibilityDiag = nowMs;
     enforceCharacterVisibility();
     var C = window.Cesium;
-    var feet = C.Cartesian3.fromDegrees(player.lon, player.lat, groundH + HOVER_HEIGHT + player.alt);
+    var feet = C.Cartesian3.fromDegrees(player.lon, player.lat, groundH + FOOT_CLEARANCE + player.alt);
     var center = C.Cartesian3.fromDegrees(
-      player.lon, player.lat, groundH + HOVER_HEIGHT + player.alt + HUMAN_HEIGHT / 2);
+      player.lon, player.lat, groundH + FOOT_CLEARANCE + player.alt + HUMAN_HEIGHT / 2);
     var modelText = "모델 객체 없음";
     var sphereCenter = null;
     if (charModel){
@@ -1945,7 +1907,7 @@
       (groundSampled ? "(샘플 적용 중 · 고정값 아님)" : "(기본값 · 첫 샘플 대기)") +
       " · 적용 중 지면 높이 " + groundH.toFixed(1) + "m(보간)" +
       " · 캐릭터 발 고도 " + feetAlt().toFixed(1) + "m" +
-      " (지형+" + HOVER_HEIGHT + "m" +
+      " (지형+" + FOOT_CLEARANCE + "m" +
       (player.alt > 0 ? "+점프 오프셋 " + player.alt.toFixed(1) + "m" : "") + ")" +
       " · 발-지형 차이 " + signedM(feetAlt() - groundTargetH) +
       " · 최근 지형 샘플값 " +
@@ -1953,14 +1915,10 @@
         : lastRawGroundH.toFixed(1) + "m (" + lastRawGroundSource + ")") +
       " · 발-샘플 차이 " +
       (lastRawGroundH === null ? "(없음)" : signedM(feetAlt() - lastRawGroundH)) +
-      " · 적용 키=" + HUMAN_HEIGHT.toFixed(1) + "m(임시 1.5배)" +
+      " · 적용 키=" + HUMAN_HEIGHT.toFixed(1) + "m" +
       " · " + camText + " · " + lookText +
-      " · 호버 높이 지형+" + HOVER_HEIGHT + "m · 시작 위치 " + START.name + " " +
+      " · 발 지형+" + FOOT_CLEARANCE + "m · 시작 위치 " + START.name + " " +
       START.lat.toFixed(6) + ", " + START.lon.toFixed(6) +
-      " · 분홍 비콘 primitive show=" + !!(playerBeaconPrimitive && playerBeaconPrimitive.show) +
-      " · 비콘 위치=" + beaconLatLon().lat.toFixed(6) + ", " + beaconLatLon().lon.toFixed(6) +
-      " (캐릭터 오른쪽 " + BEACON_SIDE_OFFSET + "m · 반경 " + PLAYER_BEACON_RADIUS + "m · 발(지형+" + HOVER_HEIGHT + "m)~발+" + PLAYER_BEACON_HEIGHT + "m)" +
-      " · 발밑 링 show=" + !!(playerRingEntity && playerRingEntity.show) +
       " · 시점=" + (cameraMode === "first" ? "1인칭(모델 숨김 정상)" : "3인칭(모델 show 강제)"));
   }
 
@@ -2070,8 +2028,7 @@
         : "fromGltfAsync가 없는 Cesium 버전이라 Model.fromGltf 폴백 → scene.primitives 추가") +
       " · 스케일 " + MODEL_SCALE.toFixed(3) + " (원본 높이 약 " +
       MODEL_NATIVE_HEIGHT.toFixed(2) + "m → 적용 키 약 " + HUMAN_HEIGHT.toFixed(1) +
-      "m, 원래 " + BASE_HUMAN_HEIGHT.toFixed(1) + "m에서 가시성 확인용 임시 " +
-      MODEL_VISIBILITY_BOOST + "배 확대, 발 지형+" + HOVER_HEIGHT + "m 호버 테스트)" +
+      "m, 발 지형+" + FOOT_CLEARANCE + "m)" +
       " · show=true 강제(3인칭) · minimumPixelSize=" + MODEL_MIN_PIXEL_SIZE +
       " · maximumScale=" + MODEL_MAX_SCALE + " · cull=false" +
       " · 방향 보정 yaw " + MODEL_YAW_OFFSET_DEG + "도 (모델 전방축 +Z · 눈·코·모자챙·신발코 +Z, 얼굴·몸이 이동 방향을 향함)" +
@@ -2109,10 +2066,10 @@
       try { if (viewer.clock) viewer.clock.shouldAnimate = true; } catch (e) { /* optional */ }
       enforceCharacterVisibility();
       diag("캐릭터 GLB 로드 성공 · readyEvent 수신 · scene.primitives의 리깅 모델" +
-        " · 적용 키 약 " + HUMAN_HEIGHT.toFixed(1) + "m(임시 1.5배) · 현재 지형 높이 약 " + groundTargetH.toFixed(1) +
-        "m · 발 고도 약 " + feetAlt().toFixed(1) + "m (지형+" + HOVER_HEIGHT + "m · " +
+        " · 적용 키 약 " + HUMAN_HEIGHT.toFixed(1) + "m · 현재 지형 높이 약 " + groundTargetH.toFixed(1) +
+        "m · 발 고도 약 " + feetAlt().toFixed(1) + "m (지형+" + FOOT_CLEARANCE + "m · " +
         (groundSampled ? "100ms마다 지형 높이를 읽어 따라감" : "아직 기본값 · 범위 밖 샘플은 버리는 중") +
-        " · 카메라·비콘·링과 동일 기준) · 애니메이션 이름: " +
+        " · 카메라와 동일 기준) · 애니메이션 이름: " +
         (gltfAnimNames.length ? gltfAnimNames.join(", ") : "(이름 없음)") +
         " · 방향 보정 yaw " + MODEL_YAW_OFFSET_DEG + "도 적용");
       charAnimState = "";
@@ -2121,7 +2078,7 @@
       syncEntities(performance.now());
       logCharacterVisibility(performance.now(), true);
       setStatus("ok", "브이월드 실사 지도 연결됨 · 캐릭터 로드됨");
-      toast("<b>3D 사람 캐릭터 모델</b>을 불러왔어요. 호버 테스트 중이라 캐릭터가 지형 위 " + HOVER_HEIGHT + "m에 떠 있고, 옆 높이 " + PLAYER_BEACON_HEIGHT + "m 분홍 기둥이 위치 표시예요. 캐릭터가 보이면 캡처를 보내 주세요!", 5200);
+      toast("<b>3D 사람 캐릭터</b>가 지면 위에 섰어요. 조이스틱으로 걸어 보세요!", 5200);
     }
     function attach(model){
       charModel = model;
@@ -2206,7 +2163,7 @@
         var c = C.Color.fromCssColorString(hex);
         return alpha === undefined ? c : c.withAlpha(alpha);
       };
-      var startPos = C.Cartesian3.fromDegrees(player.lon, player.lat, groundH + 0.13);
+      var startPos = C.Cartesian3.fromDegrees(player.lon, player.lat, groundH + 0.03);
 
       // Soft contact shadow on the ground under the feet (the GLB model
       // itself is the character; this only grounds it visually).
@@ -2219,65 +2176,6 @@
           heightReference: C.HeightReference.NONE, show: true
         }
       });
-
-      // Character-position diagnostic beacon: a solid, opaque bright
-      // pink cylinder (radius 0.15m, height 3m, hovering feet -> just
-      // above the head) built as a Cesium CylinderGeometry PRIMITIVE in
-      // scene.primitives -- NOT an entity, because the entity version
-      // never appeared on the real device. Depth test is off so
-      // buildings/terrain cannot occlude it, and it stands beside the
-      // character so it cannot hide the model either. If this pillar
-      // is visible but the GLB model is not, coordinates/camera are
-      // right and only model rendering is wrong; if neither shows,
-      // the camera/coordinate path is.
-      try {
-        playerBeaconPrimitive = viewer.scene.primitives.add(new C.Primitive({
-          geometryInstances: new C.GeometryInstance({
-            geometry: new C.CylinderGeometry({
-              length: PLAYER_BEACON_HEIGHT,
-              topRadius: PLAYER_BEACON_RADIUS,
-              bottomRadius: PLAYER_BEACON_RADIUS,
-              slices: 24
-            }),
-            modelMatrix: beaconModelMatrix(),
-            attributes: {
-              color: C.ColorGeometryInstanceAttribute.fromColor(col("#ff2fb3"))
-            }
-          }),
-          appearance: new C.PerInstanceColorAppearance({
-            flat: true,
-            translucent: false,
-            renderState: { depthTest: { enabled: false }, depthMask: false }
-          }),
-          asynchronous: false,
-          allowPicking: false,
-          show: true
-        }));
-        diag("분홍 비콘 primitive 생성 완료 · scene.primitives · Cesium CylinderGeometry (반경 " +
-          PLAYER_BEACON_RADIUS + "m · 높이 " + PLAYER_BEACON_HEIGHT + "m · 발(지형+" +
-          HOVER_HEIGHT + "m)~발+" + PLAYER_BEACON_HEIGHT + "m) · 캐릭터 오른쪽 " + BEACON_SIDE_OFFSET +
-          "m 옆 " + beaconLatLon().lat.toFixed(6) + ", " + beaconLatLon().lon.toFixed(6) +
-          " · depthTest 꺼짐(건물에 가려져도 표시) · asynchronous=false · show=true");
-      } catch (e) {
-        playerBeaconPrimitive = null;
-        diag("분홍 비콘 primitive 생성 실패: " +
-          sanitize(e && e.message ? e.message : String(e)) +
-          " · 발밑 링(entity)만으로 위치를 확인해 주세요.");
-      }
-      playerRingEntity = viewer.entities.add({
-        name: "캐릭터 발밑 링",
-        show: true,
-        position: C.Cartesian3.fromDegrees(player.lon, player.lat, groundH + HOVER_HEIGHT + 0.06),
-        ellipse: {
-          semiMajorAxis: 1.25, semiMinorAxis: 1.25,
-          material: col("#ff2fb3", 0.3), outline: true,
-          outlineColor: col("#ff2fb3"), outlineWidth: 4,
-          heightReference: C.HeightReference.NONE, show: true
-        }
-      });
-      try {
-        playerRingEntity.ellipse.depthFailMaterial = col("#ff2fb3", 0.45);
-      } catch (e) { /* older Cesium ellipse has no depth-fail material */ }
 
       // 두정역 mission beacon: slim light pillar + label, readable
       // from street level without towering over the neighborhood.
@@ -2333,15 +2231,15 @@
       sampleGround(performance.now(), true);
       loadCharacterModel();
       syncEntities(performance.now());
-      diag("지도 마커 준비 완료 · 두정역 비콘·두정동 중심 링·캐릭터 그림자·높이 " + PLAYER_BEACON_HEIGHT + "m 분홍 primitive 캐릭터 비콘·발밑 링(항상 표시) · 시작 위치 " + START.name + " " + START.lat.toFixed(6) + ", " + START.lon.toFixed(6) + " · 호버 높이 지형+" + HOVER_HEIGHT + "m" +
-        " · 현재 지형 높이 약 " + groundTargetH.toFixed(1) + "m · 캐릭터 발 고도 약 " + feetAlt().toFixed(1) + "m (지형+" + HOVER_HEIGHT + "m)" +
+      diag("지도 마커 준비 완료 · 두정역 비콘·두정동 중심 링·캐릭터 그림자 · 시작 위치 " + START.name + " " + START.lat.toFixed(6) + ", " + START.lon.toFixed(6) + " · 발 지형+" + FOOT_CLEARANCE + "m" +
+        " · 현재 지형 높이 약 " + groundTargetH.toFixed(1) + "m · 캐릭터 발 고도 약 " + feetAlt().toFixed(1) + "m (지형+" + FOOT_CLEARANCE + "m)" +
         (groundSampled
           ? " (plausible 범위 " + GROUND_MIN_H + "~" + GROUND_MAX_H + "m 안 샘플 · 이후에도 " + GROUND_SAMPLE_MS + "ms마다 다시 읽어 지형을 따라감)"
           : " (기본값 · 범위 밖 샘플은 버리고 재시도 중)") +
-        " · 캐릭터 발(지형+" + HOVER_HEIGHT + "m 호버)·카메라(지형+" + CAM_HEIGHT + "m)·분홍 primitive 비콘·발밑 링 모두 같은 지형 높이에서 파생" +
+        " · 캐릭터 발(지형+" + FOOT_CLEARANCE + "m)·카메라(지형+" + CAM_HEIGHT + "m) 모두 같은 지형 높이에서 파생" +
         " · 카메라 모드: " + (cameraMode === "first"
-          ? "1인칭 (호버 발 위 눈높이 " + EYE_HEIGHT + "m)"
-          : "3인칭 (뒤 " + CAM_BACK + "m · 지형 위 " + CAM_HEIGHT + "m · 머리(지형+" + (HOVER_HEIGHT + CAM_LOOK_HEIGHT).toFixed(1) + "m) lookAt · 좌우 오프셋 없음 · 시야각 약 " + CAM_FOV_DEG + "도)") +
+          ? "1인칭 (발 위 눈높이 " + EYE_HEIGHT + "m)"
+          : "3인칭 (뒤 " + CAM_BACK + "m · 지형 위 " + CAM_HEIGHT + "m · 발 위 " + CAM_LOOK_HEIGHT + "m 지점 lookAt · 좌우 오프셋 없음 · 시야각 약 " + CAM_FOV_DEG + "도)") +
         " · 이동 속도 걷기 " + WALK_SPEED + "m/s · 달리기 " + RUN_SPEED + "m/s" +
         " · viewer=" + viewerSource);
       applyQuality(isMovingNow, true);
@@ -2365,9 +2263,8 @@
     nowMs = nowMs || performance.now();
     // Terrain following: sample the height under the player every
     // 100ms, lerp the applied height toward it every frame, then
-    // place model/ring at terrain + HOVER_HEIGHT (+ jump), the slim
-    // beacon pillar feet -> feet+3m beside the character, shadow on
-    // the ground.
+    // place the model at terrain + FOOT_CLEARANCE (+ jump) with its
+    // shadow on the ground.
     sampleGround(nowMs, false);
     updateGroundHeight(nowMs);
     if (charModel){
@@ -2376,19 +2273,9 @@
       } catch (e) { /* model not ready yet */ }
     }
     enforceCharacterVisibility();
-    if (playerBeaconPrimitive){
-      playerBeaconPrimitive.show = true;
-      try { playerBeaconPrimitive.modelMatrix = beaconModelMatrix(); }
-      catch (e) { /* primitive not ready yet */ }
-    }
-    if (playerRingEntity){
-      playerRingEntity.show = true;
-      playerRingEntity.position = C.Cartesian3.fromDegrees(
-        player.lon, player.lat, groundH + HOVER_HEIGHT + player.alt + 0.06);
-    }
     if (shadowEntity){
       shadowEntity.position =
-        C.Cartesian3.fromDegrees(player.lon, player.lat, groundH + 0.13);
+        C.Cartesian3.fromDegrees(player.lon, player.lat, groundH + 0.03);
     }
     // Static markers (station/center) were placed at the height known
     // at setup (maybe the 55m default); move them onto the sampled
@@ -2438,13 +2325,12 @@
     var rad = camHeading * Math.PI / 180;
     var cosLat = Math.cos(player.lat * Math.PI / 180);
     var first = cameraMode === "first";
-    // Simplified third person: camera exactly CAM_BACK (7m) behind the
-    // character and CAM_HEIGHT (13.5m) above the terrain, NO side
-    // offset, looking exactly at the hovering head (terrain +
-    // HOVER_HEIGHT 10m + CAM_LOOK_HEIGHT 1.6m), so the character sits
-    // centre-lower in the frame. (The old side offset pushed the
-    // character out of frame on a real device.)
-    // First person: at the eyes, 1.65m above the hovering feet.
+    // Third person, GTA-style: camera exactly CAM_BACK (4.5m) behind
+    // the character and CAM_HEIGHT (2.4m) above the terrain, NO side
+    // offset, looking at a point CAM_LOOK_HEIGHT (1.4m) above the
+    // feet, so the character sits centre-lower in the frame. (The
+    // old side offset pushed the character out of frame on a real
+    // device.) First person: at the eyes, 1.65m above the feet.
     var back = first ? -0.12 : CAM_BACK;
     try {
       var frustum = viewer.camera.frustum;
@@ -2454,7 +2340,7 @@
     } catch (e) { /* frustum not ready yet */ }
     var bob = (first && !reducedMotion && moveBlend > 0.02)
       ? Math.abs(Math.sin(movePhase)) * (isRunningNow ? 0.05 : 0.025) * moveBlend : 0;
-    var targetH = groundH + (first ? HOVER_HEIGHT + EYE_HEIGHT : CAM_HEIGHT) + player.alt + bob;
+    var targetH = groundH + (first ? FOOT_CLEARANCE + EYE_HEIGHT : CAM_HEIGHT) + player.alt + bob;
     // Directly behind the character along the camera heading; no
     // lateral shift of any kind.
     var camLat = player.lat - Math.cos(rad) * back / 111320;
@@ -2468,19 +2354,19 @@
     camState.h += (targetH - camState.h) * k;
     // The camera rides on the same terrain height as the feet
     // (groundH, sampled under the player and lerped every frame):
-    // third person at terrain + 13.5m, first person at hover eye
-    // level, both plus the jump offset. The floor keeps it from
-    // lagging below that height while the terrain rises.
+    // third person at terrain + 2.4m, first person at eye level,
+    // both plus the jump offset. The floor keeps it from lagging
+    // below that height while the terrain rises.
     var minH = groundH +
-      (first ? HOVER_HEIGHT + EYE_HEIGHT : CAM_HEIGHT) + player.alt;
+      (first ? FOOT_CLEARANCE + EYE_HEIGHT : CAM_HEIGHT) + player.alt;
     var camH = Math.max(camState.h, minH);
     // Exact lookAt: derive heading/pitch from the camera's actual
-    // (smoothed) position to the character's head, so the character
+    // (smoothed) position to the look point above the feet, so the character
     // is centred even while the camera is still easing into place.
     var headingDeg = camHeading;
     var pitchDeg = -2;
     if (!first){
-      var lookH = groundH + HOVER_HEIGHT + CAM_LOOK_HEIGHT + player.alt;
+      var lookH = groundH + FOOT_CLEARANCE + CAM_LOOK_HEIGHT + player.alt;
       var northM = (player.lat - camState.lat) * 111320;
       var eastM = (player.lon - camState.lon) * 111320 * cosLat;
       var horizM = Math.sqrt(northM * northM + eastM * eastM);
@@ -2859,10 +2745,10 @@
     swoopPending = false;
     syncEntities(performance.now());
     diag("카메라 모드 전환: " + (cameraMode === "first"
-      ? "1인칭 (호버 발 위 눈높이 " + EYE_HEIGHT + "m · 캐릭터 숨김)"
-      : "3인칭 (뒤 " + CAM_BACK + "m · 지형 위 " + CAM_HEIGHT + "m · 머리(지형+" + (HOVER_HEIGHT + CAM_LOOK_HEIGHT).toFixed(1) + "m) lookAt · 좌우 오프셋 없음 · 시야각 약 " + CAM_FOV_DEG + "도)"));
+      ? "1인칭 (발 위 눈높이 " + EYE_HEIGHT + "m · 캐릭터 숨김)"
+      : "3인칭 (뒤 " + CAM_BACK + "m · 지형 위 " + CAM_HEIGHT + "m · 발 위 " + CAM_LOOK_HEIGHT + "m 지점 lookAt · 좌우 오프셋 없음 · 시야각 약 " + CAM_FOV_DEG + "도)"));
     if (!silent) toast(cameraMode === "first"
-      ? "<b>1인칭 시점</b>이에요. 호버 발 위 눈높이 1.65m에서 거리를 봐요."
+      ? "<b>1인칭 시점</b>이에요. 발 위 눈높이 1.65m에서 거리를 봐요."
       : "<b>3인칭 시점</b>이에요. 캐릭터 뒤에서 살짝 내려다봐요.");
   }
   els.viewBtn.addEventListener("click", function(){
