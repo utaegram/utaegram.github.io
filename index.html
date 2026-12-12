@@ -390,7 +390,7 @@
 
   <p class="note">
     조작: <b>WASD·방향키</b> 이동, <b>Shift</b> 달리기, <b>Space</b> 점프, <b>Q/E</b> 카메라 회전, <b>V</b> 시점 전환. 휴대폰에서는 조이스틱과 오른쪽 버튼을 쓰세요.
-    캐릭터는 실제 리깅·애니메이션 GLB 모델인 Cesium Man(© Cesium, CC-BY 4.0)이에요. 키 약 1.8m로 발이 지면에 닿게 서서 걷기 1.6m/s, 달리기 5m/s로 움직이고, 이동하면 걷기 애니메이션이 재생되고 멈추면 일시정지하며 달리면 애니메이션이 빨라져요. 캐릭터가 안 보이면 아래 연결 진단 기록에 GLB 로드 성공·실패가 남으니 진단 복사로 보내 주세요.
+    캐릭터는 실제 사람 텍스처·리깅 GLB 모델인 Soldier(Mixamo Vanguard, three.js 예제 모델)이에요. 키 약 1.8m로 발이 지면에 닿게 서서 걷기 1.6m/s, 달리기 5m/s로 움직이고, 멈추면 Idle, 걸으면 Walk, 달리면 Run 애니메이션이 재생돼요. 얼굴과 몸은 이동 방향을 정확히 향하도록 방향을 보정했어요. 캐릭터가 안 보이면 아래 연결 진단 기록에 GLB 로드 성공·실패가 남으니 진단 복사로 보내 주세요.
     기본 시점은 캐릭터 뒤 약 4.5m, 높이 약 2.4m에서 살짝 내려다보는 3인칭(시야각 약 60도, 캐릭터가 화면 중앙보다 살짝 왼쪽·아래에 와요)이고, 이동 방향으로 카메라가 부드럽게 따라 돌아요. 조이스틱 방향은 카메라 기준이에요. 위 <b>시점</b> 버튼이나 V 키로 눈높이 1.65m 1인칭으로 바꿀 수 있어요. 캐릭터가 안 보이면 위 <b>캐릭터에게 카메라 이동</b>을 눌러 보세요.
     카메라 따라가기를 끄면 지도를 드래그·확대해서 자유롭게 둘러볼 수 있어요.
   </p>
@@ -428,7 +428,7 @@
 </div>
 
 <div id="attrib">지도 데이터 · 국토교통부 브이월드(VWorld)</div>
-<div id="charCredit">Character: Cesium Man © Cesium, CC-BY 4.0</div>
+<div id="charCredit">Character model from mixamo.com via three.js examples</div>
 <div id="hint"><b>WASD</b> 이동 · <b>Shift</b> 달리기 · <b>Space</b> 점프 · <b>Q/E</b> 회전 · <b>V</b> 시점 전환</div>
 <div id="toast" role="status"></div>
 
@@ -454,17 +454,25 @@
   var beaconEntity = null, centerEntity = null, shadowEntity = null;
   var camState = null;     // smoothed follow-camera position
   var sceneReady = false, sceneRetryTimer = null, sceneRetryCount = 0;
-  // Real rigged/animated GLB character (Cesium Man, CC-BY 4.0, (c) Cesium),
-  // loaded as a scene primitive -- no primitive body parts anymore.
-  var MODEL_URL = "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/CesiumMan/glTF-Binary/CesiumMan.glb";
-  var MODEL_NATIVE_HEIGHT = 1.5065;   // measured from the GLB mesh bounds
-  var MODEL_SCALE = 1.8 / MODEL_NATIVE_HEIGHT;   // -> about 1.8m tall
+  // Real textured/rigged human GLB character: Soldier (Mixamo Vanguard,
+  // three.js examples) with Idle/Walk/Run animations, loaded as a scene
+  // primitive -- no primitive body parts, no white android look.
+  var MODEL_URL = "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/models/gltf/Soldier.glb";
+  var MODEL_NATIVE_HEIGHT = 1.832;   // measured from the skinned GLB bounds
+  var MODEL_SCALE = 1.8 / MODEL_NATIVE_HEIGHT;   // -> about 1.8m tall, feet at y=0
+  // Yaw correction so the face/body point exactly along the movement
+  // heading. Soldier faces -Z in glTF space (visor/toes at -Z, measured
+  // from the GLB), opposite the +Z glTF forward convention Cesium's axis
+  // correction assumes; and with headingPitchRollToFixedFrame the old
+  // +Z-facing model visibly walked facing 90 degrees to the RIGHT of
+  // travel on a real device. -Z facing flips that to 90 degrees LEFT,
+  // so heading + 90 puts the face exactly on the movement direction.
+  var MODEL_YAW_OFFSET_DEG = 90;
   var charModel = null, charAnim = null;
   var charModelReady = false, charLoadState = "idle";   // idle|loading|ready|failed
   var gltfAnimNames = [];
-  var animPhase = 0, animMultiplier = 0;   // walk-cycle phase (cycles) + speed
-  var ANIM_DURATION = 2.0;                 // CesiumMan walk cycle, seconds
-  var WALK_ANIM_MULT = 1.6, RUN_ANIM_MULT = 2.9;
+  var charAnimState = "";            // current animation: Idle | Walk | Run
+  var ANIM_MULTIPLIER = { Idle: 1.0, Walk: 1.1, Run: 1.3 };
   var cameraMode = "third";  // "third" = over-shoulder, "first" = eye level 1.65m
   var isRunningNow = false;
   var camGroundH = null, lastCamGroundSample = 0;
@@ -1260,15 +1268,15 @@
     if (e.key === "Enter"){ e.preventDefault(); startMap(); }
   });
 
-  /* ---------------- Cesium Man GLB character ----------------
-     프리미티브 몸통 부품은 전부 제거하고, 실제 리깅·애니메이션 GLB
-     모델(Cesium Man, CC-BY 4.0, (c) Cesium)을 Cesium.Model.fromGltfAsync로
-     불러와 scene.primitives에 추가합니다(entity model 아님).
-     readyEvent 후 걷기 애니메이션을 REPEAT로 재생하고, 매 프레임
-     플레이어 좌표·지면 샘플 고도·이동 방향 heading으로 modelMatrix를
-     갱신합니다. 애니메이션 위상은 직접 누적해 정지 시 일시정지(0),
-     걷기 multiplier 1.6, 달리기 2.9로 부드럽게 속도가 바뀌고
-     자세가 끊기지 않습니다. 발은 지면 샘플 고도에 닿게 둡니다. */
+  /* ---------------- Soldier GLB character ----------------
+     프리미티브 몸통 부품은 전부 제거하고, 실제 사람 텍스처·리깅 GLB
+     모델(Soldier, Mixamo Vanguard, three.js 예제)을
+     Cesium.Model.fromGltfAsync로 불러와 scene.primitives에 추가합니다
+     (entity model 아님). readyEvent 후 상태에 따라 Idle/Walk/Run
+     애니메이션을 REPEAT로 전환 재생하고, 매 프레임 플레이어 좌표·
+     지면 샘플 고도·이동 방향 heading(+90도 yaw 보정, 모델 전방축 -Z
+     기준)으로 modelMatrix를 갱신해 얼굴·몸이 이동 방향을 정확히
+     향하게 합니다. 발은 지면 샘플 고도에 닿게 둡니다. */
 
   function isViewerLike(v){
     return !!(v && typeof v === "object" && v.entities &&
@@ -1332,32 +1340,44 @@
   function characterModelMatrix(){
     var C = window.Cesium;
     var position = C.Cartesian3.fromDegrees(player.lon, player.lat, groundH + player.alt);
-    var hpr = new C.HeadingPitchRoll(C.Math.toRadians(displayHeading), 0, 0);
+    var hpr = new C.HeadingPitchRoll(
+      C.Math.toRadians(displayHeading + MODEL_YAW_OFFSET_DEG), 0, 0);
     return C.Transforms.headingPitchRollToFixedFrame(position, hpr);
   }
 
-  function startWalkAnimation(model){
+  function desiredAnimState(){
+    return !isMovingNow ? "Idle" : (isRunningNow ? "Run" : "Walk");
+  }
+  // Play exactly one of Idle/Walk/Run (REPEAT), switching on state
+  // change: stopped -> Idle, walking -> Walk, running -> Run.
+  function setCharacterAnimation(state){
+    if (!charModel || !charModelReady || !window.Cesium) return;
+    if (state === charAnimState && charAnim) return;
     var C = window.Cesium;
     try {
-      if (model.activeAnimations) model.activeAnimations.animateWhilePaused = true;
-      var anims = model.activeAnimations.addAll({
+      if (charModel.activeAnimations){
+        charModel.activeAnimations.animateWhilePaused = true;
+        if (charAnim && charModel.activeAnimations.remove){
+          try { charModel.activeAnimations.remove(charAnim); } catch (e) { /* already gone */ }
+        }
+      }
+      charAnim = charModel.activeAnimations.add({
+        name: state,
         loop: C.ModelAnimationLoop.REPEAT,
-        multiplier: 1.0,
-        // Local animation time is our accumulated walk phase (in cycles):
-        // frozen while idle, advancing at the walk/run multiplier.
-        animationTime: function(duration, seconds){ return animPhase; }
+        multiplier: ANIM_MULTIPLIER[state] || 1.0
       });
-      charAnim = (anims && anims.length) ? anims[0] : null;
-      var animName = (charAnim && charAnim.name) ? charAnim.name
-        : (gltfAnimNames.length ? gltfAnimNames[0] : "(이름 없음 · index 0 · 걷기)");
-      diag("걷기 애니메이션 재생 시작 · 애니메이션 이름: " + animName +
-        " · loop=REPEAT · multiplier 정지 0(일시정지) / 걷기 " + WALK_ANIM_MULT +
-        " / 달리기 " + RUN_ANIM_MULT +
-        " · viewer.clock.shouldAnimate=" +
+      charAnimState = state;
+      diag("캐릭터 애니메이션 전환: " + state + " · loop=REPEAT · multiplier " +
+        (ANIM_MULTIPLIER[state] || 1.0) +
+        " (정지 Idle / 걷기 Walk / 달리기 Run) · viewer.clock.shouldAnimate=" +
         (viewer && viewer.clock ? String(!!viewer.clock.shouldAnimate) : "?"));
     } catch (e) {
-      diag("걷기 애니메이션 시작 실패: " +
-        sanitize(e && e.message ? e.message : String(e)));
+      charAnim = null;
+      charAnimState = "";
+      diag("캐릭터 애니메이션(" + state + ") 시작 실패: " +
+        sanitize(e && e.message ? e.message : String(e)) +
+        " · GLB 애니메이션 목록: " +
+        (gltfAnimNames.length ? gltfAnimNames.join(", ") : "없음"));
       toast("<b>캐릭터 애니메이션</b>을 시작하지 못했어요. 설정에서 진단 기록을 복사해 보내 주세요.", 5600);
     }
   }
@@ -1367,7 +1387,7 @@
     var message = err && err.message ? err.message : String(err);
     diag("캐릭터 GLB 로드 실패: " + sanitize(message) + " · URL: " + MODEL_URL);
     setStatus("err", "캐릭터 모델 로드 실패 · 진단 기록 확인");
-    toast("<b>캐릭터 모델(Cesium Man GLB)을 불러오지 못했어요.</b> 네트워크를 확인한 뒤 설정의 <b>캐릭터에게 카메라 이동</b>을 눌러 다시 시도하거나, 진단 기록을 복사해 보내 주세요. 지도는 그대로 쓸 수 있어요.", 6800);
+    toast("<b>캐릭터 모델(Soldier GLB)을 불러오지 못했어요.</b> 네트워크를 확인한 뒤 설정의 <b>캐릭터에게 카메라 이동</b>을 눌러 다시 시도하거나, 진단 기록을 복사해 보내 주세요. 지도는 그대로 쓸 수 있어요.", 6800);
   }
 
   function loadCharacterModel(){
@@ -1380,12 +1400,13 @@
     charLoadState = "loading";
     try { if (viewer.clock) viewer.clock.shouldAnimate = true; } catch (e) { /* optional */ }
     var useAsync = typeof C.Model.fromGltfAsync === "function";
-    diag("캐릭터 GLB 로드 시작 · Cesium Man (CC-BY 4.0, © Cesium) · " + MODEL_URL +
+    diag("캐릭터 GLB 로드 시작 · Soldier (Mixamo Vanguard, three.js 예제) · " + MODEL_URL +
       " · 방식: " + (useAsync
         ? "Cesium.Model.fromGltfAsync → scene.primitives 추가"
         : "fromGltfAsync가 없는 Cesium 버전이라 Model.fromGltf 폴백 → scene.primitives 추가") +
       " · 스케일 " + MODEL_SCALE.toFixed(3) + " (원본 높이 약 " +
-      MODEL_NATIVE_HEIGHT.toFixed(2) + "m → 키 약 " + HUMAN_HEIGHT + "m)" +
+      MODEL_NATIVE_HEIGHT.toFixed(2) + "m → 키 약 " + HUMAN_HEIGHT + "m, 발 지면 접촉)" +
+      " · 방향 보정 yaw +" + MODEL_YAW_OFFSET_DEG + "도 (모델 전방축 -Z, 얼굴·몸이 이동 방향을 향함)" +
       " · viewer.clock.shouldAnimate=true");
     var options = {
       url: MODEL_URL,
@@ -1393,17 +1414,23 @@
       modelMatrix: characterModelMatrix(),
       minimumPixelSize: 32,
       cull: false,
-      credit: "Character: Cesium Man © Cesium, CC-BY 4.0",
+      credit: "Character model from mixamo.com via three.js examples",
       showCreditsOnScreen: false,
       gltfCallback: function(gltf){
         var list = (gltf && gltf.animations) ? gltf.animations : [];
         gltfAnimNames = list.map(function(a, i){
-          return (a && a.name) ? a.name : "(이름 없음 · index " + i + " · 걷기)";
+          return (a && a.name) ? a.name : "(이름 없음 · index " + i + ")";
         });
         diag("캐릭터 GLB 애니메이션 목록: " +
           (gltfAnimNames.length ? gltfAnimNames.join(", ") : "없음"));
       }
     };
+    if (C.Axis){
+      // glTF convention Cesium assumes; Soldier is Y-up (face -Z is
+      // handled by the +90 degree yaw offset in the model matrix).
+      options.upAxis = C.Axis.Y;
+      options.forwardAxis = C.Axis.Z;
+    }
     function onReady(model){
       if (charModelReady) return;
       charModelReady = true;
@@ -1412,11 +1439,14 @@
       diag("캐릭터 GLB 로드 성공 · readyEvent 수신 · scene.primitives의 리깅 모델" +
         " · 키 약 " + HUMAN_HEIGHT + "m · 발 고도 약 " + groundH.toFixed(1) +
         "m (지면 샘플 고도) · 애니메이션 이름: " +
-        (gltfAnimNames.length ? gltfAnimNames.join(", ") : "(이름 없음 · index 0 · 걷기)"));
-      startWalkAnimation(model);
+        (gltfAnimNames.length ? gltfAnimNames.join(", ") : "(이름 없음)") +
+        " · 방향 보정 yaw +" + MODEL_YAW_OFFSET_DEG + "도 적용");
+      charAnimState = "";
+      charAnim = null;
+      setCharacterAnimation(desiredAnimState());
       syncEntities(performance.now());
       setStatus("ok", "브이월드 실사 지도 연결됨 · 캐릭터 표시 중");
-      toast("<b>3D 사람 캐릭터</b>가 나타났어요. 조이스틱으로 걸으면 걷기 애니메이션이 재생돼요!", 4200);
+      toast("<b>3D 사람 캐릭터</b>가 나타났어요. 멈추면 Idle, 걸으면 Walk, 달리면 Run 동작이 재생돼요!", 4200);
     }
     function attach(model){
       charModel = model;
@@ -2317,13 +2347,9 @@
       if (isMovingNow && !reducedMotion){
         movePhase += dt * (running ? 11 : 7.2) * Math.min(1, len);
       }
-      // GLB walk animation: multiplier 0 (paused) when idle, walk speed
-      // when moving, faster when running; smoothed so poses never snap.
-      var targetAnimMult = !isMovingNow ? 0
-        : (running ? RUN_ANIM_MULT : WALK_ANIM_MULT);
-      animMultiplier += (targetAnimMult - animMultiplier) * Math.min(1, dt * 7);
-      if (!isMovingNow && animMultiplier < 0.01) animMultiplier = 0;
-      animPhase = (animPhase + dt * animMultiplier / ANIM_DURATION) % 1;
+      // GLB animation state: Idle when stopped, Walk when moving,
+      // Run when running (each REPEAT; switched on state change).
+      if (charModelReady) setCharacterAnimation(desiredAnimState());
       if (mapReady && viewer && viewer.clock && !viewer.clock.shouldAnimate){
         try { viewer.clock.shouldAnimate = true; } catch (e) { /* optional */ }
       }
