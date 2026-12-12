@@ -1,0 +1,1380 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>두정동 브이월드 게임</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+  :root{
+    --ink:#f4f7fb; --muted:#a9b8c9; --panel:rgba(10,18,30,.82); --panel2:rgba(16,28,44,.92);
+    --line:rgba(148,184,220,.28); --accent:#ff7d9c; --accent2:#37d5e8; --good:#52e6a8; --warn:#ffc857; --bad:#ff6b6b;
+    --bottom-pad:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    margin:0;overflow:hidden;background:#0a1420;color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif;
+    user-select:none;-webkit-user-select:none;
+  }
+  button,input{font:inherit}
+  button{cursor:pointer}
+  button:focus-visible,input:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+
+  /* ---------- map + placeholder ---------- */
+  #vmap{position:fixed;inset:0;background:#0a1420}
+  #vmap canvas{display:block}
+  #placeholder{
+    position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden;
+    background:
+      radial-gradient(900px 520px at 78% 12%,rgba(55,213,232,.16),transparent 60%),
+      radial-gradient(760px 560px at 12% 88%,rgba(255,125,156,.14),transparent 60%),
+      linear-gradient(160deg,#0d1b2c 0%,#0a1420 55%,#0c1a26 100%);
+    transition:opacity .6s ease;
+  }
+  #placeholder.hidden{opacity:0}
+  #placeholder .grid{
+    position:absolute;inset:-40%;
+    background:
+      linear-gradient(rgba(120,170,220,.13) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(120,170,220,.13) 1px,transparent 1px);
+    background-size:56px 56px;
+    transform:perspective(700px) rotateX(58deg) translateY(18%);
+    transform-origin:center bottom;
+  }
+  #placeholder .blocks{position:absolute;left:0;right:0;bottom:16%;height:34%;opacity:.5}
+  #placeholder .coord{
+    position:absolute;right:18px;top:96px;text-align:right;color:rgba(169,184,201,.55);
+    font-variant-numeric:tabular-nums;font-size:12px;line-height:1.7;letter-spacing:.04em;
+  }
+  #placeholder .waiting{
+    position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);text-align:center;width:min(88vw,520px);
+  }
+  #placeholder .waiting .big{font-size:clamp(26px,5vw,44px);font-weight:800;letter-spacing:-.02em;line-height:1.15}
+  #placeholder .waiting .big em{font-style:normal;color:var(--accent)}
+  #placeholder .waiting p{color:var(--muted);margin:12px 0 0;line-height:1.6;font-size:14px}
+
+  /* ---------- HUD plates ---------- */
+  .plate{
+    background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    box-shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+  #mission{position:fixed;z-index:10;left:12px;top:12px;padding:12px 14px;max-width:min(78vw,360px)}
+  #mission .place{font-size:12px;color:var(--accent2);font-weight:700;letter-spacing:.06em}
+  #mission h1{font-size:19px;margin:3px 0 6px;letter-spacing:-.01em}
+  #mission .goal{display:flex;align-items:center;gap:9px;font-size:14px;line-height:1.45}
+  #arrow{
+    flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);
+    display:grid;place-items:center;background:rgba(55,213,232,.12);
+  }
+  #arrow svg{transition:transform .15s linear}
+  #mission .meta{margin-top:8px;color:var(--muted);font-size:12.5px;line-height:1.65;font-variant-numeric:tabular-nums}
+  #mission .meta b{color:var(--ink);font-weight:700}
+  #statusPill{
+    display:inline-flex;align-items:center;gap:6px;margin-top:9px;padding:4px 10px;border-radius:999px;
+    border:1px solid var(--line);font-size:12px;font-weight:700;color:var(--warn);background:rgba(255,200,87,.08);
+  }
+  #statusPill .dot{width:8px;height:8px;border-radius:50%;background:currentColor}
+  #statusPill.ok{color:var(--good);background:rgba(82,230,168,.08)}
+  #statusPill.err{color:var(--bad);background:rgba(255,107,107,.08)}
+  #statusPill.loading{color:var(--accent2);background:rgba(55,213,232,.08)}
+
+  #topBtns{position:fixed;z-index:11;right:12px;top:12px;display:flex;gap:8px}
+  .hudBtn{
+    min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);
+    background:var(--panel);color:var(--ink);font-weight:700;font-size:13.5px;
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  }
+  .hudBtn[aria-pressed="true"]{background:rgba(255,125,156,.22);border-color:rgba(255,125,156,.65);color:#ffd7e0}
+  .hudBtn:active{transform:translateY(1px)}
+
+  /* ---------- settings panel ---------- */
+  #settings{
+    position:fixed;z-index:12;right:12px;top:66px;width:min(92vw,384px);
+    max-height:calc(100dvh - 316px);overflow:auto;padding:16px;
+    background:var(--panel2);border:1px solid var(--line);border-radius:16px;
+    box-shadow:0 18px 44px rgba(0,0,0,.45);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  }
+  #settings[hidden]{display:none}
+  #settings h2{margin:0 0 6px;font-size:17px}
+  #settings p{margin:0 0 12px;color:var(--muted);font-size:13px;line-height:1.65}
+  #settings label{display:block;font-size:12.5px;font-weight:700;margin:12px 0 6px;color:#d7e4f2}
+  #settings input{
+    width:100%;min-height:46px;border-radius:11px;border:1px solid var(--line);
+    background:rgba(5,11,19,.75);color:var(--ink);padding:0 12px;font-size:14px;
+    user-select:text;-webkit-user-select:text;
+  }
+  #settings input::placeholder{color:#63768c}
+  .keyRow{display:flex;gap:8px}
+  .keyRow input{flex:1;min-width:0}
+  .smallBtn{
+    min-height:46px;padding:0 13px;border-radius:11px;border:1px solid var(--line);
+    background:rgba(55,213,232,.1);color:var(--ink);font-weight:700;font-size:13px;white-space:nowrap;
+  }
+  #startBtn{
+    width:100%;min-height:52px;margin-top:16px;border:0;border-radius:13px;
+    background:linear-gradient(135deg,#ff7d9c,#ff5f7e);color:#fff;font-size:16px;font-weight:800;
+    box-shadow:0 10px 24px rgba(255,95,126,.35);
+  }
+  #startBtn:disabled{opacity:.55;cursor:wait}
+  .rowBtns{display:flex;gap:8px;margin-top:10px}
+  .rowBtns .smallBtn{flex:1}
+  #settings .note{font-size:12px;color:var(--muted);line-height:1.65;margin-top:12px}
+  #settings .note a{color:var(--accent2)}
+  #errorBox{
+    display:none;margin-top:14px;padding:12px;border-radius:12px;font-size:13px;line-height:1.65;
+    border:1px solid rgba(255,107,107,.55);background:rgba(255,107,107,.1);color:#ffd9d9;
+  }
+  #errorBox.show{display:block}
+  #errorBox b{color:#fff}
+  #diagBox{
+    margin-top:14px;padding:12px;border-radius:12px;
+    border:1px solid var(--line);background:rgba(5,11,19,.6);
+  }
+  #diagBox .diagHead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  #diagBox h3{margin:0;font-size:13.5px}
+  #copyDiagBtn{min-height:38px;padding:0 12px;font-size:12.5px}
+  #diagLog{
+    margin:10px 0 0;max-height:190px;overflow:auto;white-space:pre-wrap;word-break:break-all;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:11.5px;line-height:1.65;color:#c7d8ea;user-select:text;-webkit-user-select:text;
+  }
+  #diagBox .diagNote{margin:8px 0 0;font-size:11.5px;color:var(--muted);line-height:1.6}
+  .landmarks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+  .landmarks .smallBtn{min-height:44px}
+  .landmarks .wide{grid-column:1/-1}
+
+  /* ---------- minimap ---------- */
+  #minimapWrap{position:fixed;z-index:10;right:12px;bottom:calc(118px + var(--bottom-pad));padding:8px;text-align:center}
+  #minimap{display:block;width:132px;height:104px}
+  #minimapWrap .cap{font-size:10.5px;color:var(--muted);margin-top:4px}
+
+  /* ---------- touch controls ---------- */
+  #joyBase{
+    position:fixed;z-index:10;left:18px;bottom:calc(42px + var(--bottom-pad));
+    width:128px;height:128px;border-radius:50%;border:1px solid var(--line);
+    background:radial-gradient(circle at 50% 42%,rgba(55,213,232,.14),rgba(10,18,30,.72) 68%);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);touch-action:none;
+  }
+  #joyBase .ring{position:absolute;inset:34px;border-radius:50%;border:1px dashed rgba(148,184,220,.35)}
+  #joyKnob{
+    position:absolute;left:50%;top:50%;width:54px;height:54px;border-radius:50%;
+    transform:translate(-50%,-50%);
+    background:radial-gradient(circle at 38% 32%,#ffb3c4,#ff7d9c 62%,#f45f83);
+    box-shadow:0 8px 20px rgba(0,0,0,.4);display:grid;place-items:center;font-size:22px;
+  }
+  #joyLabel{position:absolute;left:0;right:0;bottom:-20px;text-align:center;font-size:11px;color:var(--muted)}
+  #actions{
+    position:fixed;z-index:10;right:14px;bottom:calc(22px + var(--bottom-pad));
+    display:grid;grid-template-columns:repeat(2,64px);gap:10px;
+  }
+  .actBtn{
+    width:64px;height:64px;border-radius:50%;border:1px solid var(--line);
+    background:var(--panel);color:var(--ink);font-weight:800;font-size:13px;line-height:1.25;
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);touch-action:none;
+  }
+  .actBtn[aria-pressed="true"]{background:rgba(255,125,156,.28);border-color:rgba(255,125,156,.7)}
+  .actBtn:active{transform:scale(.96)}
+  .actBtn .ico{display:block;font-size:17px;line-height:1}
+
+  #hint{
+    position:fixed;z-index:9;left:50%;transform:translateX(-50%);
+    bottom:calc(14px + var(--bottom-pad));padding:7px 14px;border-radius:999px;
+    background:rgba(10,18,30,.66);border:1px solid rgba(148,184,220,.2);
+    color:var(--muted);font-size:12px;white-space:nowrap;pointer-events:none;
+  }
+  #hint b{color:var(--ink)}
+  #attrib{
+    position:fixed;z-index:9;left:50%;transform:translateX(-50%);
+    bottom:calc(48px + var(--bottom-pad));font-size:11px;color:rgba(214,228,242,.75);
+    text-shadow:0 1px 6px rgba(0,0,0,.8);pointer-events:none;white-space:nowrap;
+  }
+  #toast{
+    position:fixed;z-index:20;left:50%;top:18px;transform:translate(-50%,-16px);
+    max-width:min(92vw,520px);padding:12px 18px;border-radius:13px;text-align:center;
+    background:rgba(8,16,27,.94);border:1px solid var(--line);font-size:14px;line-height:1.55;
+    opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;
+    box-shadow:0 14px 36px rgba(0,0,0,.45);
+  }
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+  #toast b{color:var(--accent)}
+
+  body.settings-open #minimapWrap{opacity:0;pointer-events:none}
+  body.settings-open #placeholder .waiting{opacity:0}
+  #placeholder .waiting{transition:opacity .3s ease}
+  @media (max-width:720px){
+    #mission{left:10px;top:10px;max-width:calc(100vw - 168px);padding:10px 12px}
+    #mission .place{display:none}
+    #mission h1{font-size:15.5px;margin:0 0 5px}
+    #mission .goal{font-size:12.5px;gap:7px}
+    #arrow{width:26px;height:26px}
+    #mission .meta{font-size:11.5px;margin-top:6px}
+    #coordLine{display:none}
+    #statusPill{margin-top:7px;font-size:11px;padding:3px 9px}
+    #topBtns{right:10px;top:10px;flex-direction:column;width:140px;gap:7px}
+    .hudBtn{min-height:42px;padding:0 8px;font-size:13px}
+    #settings{left:10px;right:10px;width:auto;top:196px;bottom:calc(176px + var(--bottom-pad));max-height:none}
+    #minimapWrap{display:none}
+    #hint{display:none}
+    #attrib{bottom:calc(162px + var(--bottom-pad));font-size:10.5px}
+    body.settings-open #attrib{opacity:0}
+    #placeholder .coord{display:none}
+    #placeholder .waiting{top:40%}
+    #toast{top:152px}
+    #joyBase{width:116px;height:116px;left:14px;bottom:calc(46px + var(--bottom-pad))}
+    #actions{grid-template-columns:repeat(2,60px);right:12px;bottom:calc(34px + var(--bottom-pad))}
+    .actBtn{width:60px;height:60px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    #placeholder,#toast,#arrow svg{transition:none}
+  }
+</style>
+</head>
+<body class="settings-open">
+
+<div id="vmap" aria-label="브이월드 3D 지도 영역"></div>
+
+<div id="placeholder" aria-hidden="true">
+  <div class="grid"></div>
+  <svg class="blocks" viewBox="0 0 1200 300" preserveAspectRatio="none">
+    <g fill="rgba(90,140,190,.35)">
+      <rect x="40" y="120" width="90" height="180"/><rect x="150" y="70" width="70" height="230"/>
+      <rect x="245" y="150" width="110" height="150"/><rect x="390" y="40" width="80" height="260"/>
+      <rect x="500" y="110" width="60" height="190"/><rect x="600" y="80" width="120" height="220"/>
+      <rect x="755" y="140" width="75" height="160"/><rect x="860" y="55" width="95" height="245"/>
+      <rect x="985" y="125" width="70" height="175"/><rect x="1080" y="90" width="90" height="210"/>
+    </g>
+    <g fill="rgba(255,200,87,.55)">
+      <rect x="170" y="95" width="10" height="12"/><rect x="195" y="130" width="10" height="12"/>
+      <rect x="415" y="75" width="10" height="12"/><rect x="440" y="120" width="10" height="12"/>
+      <rect x="640" y="110" width="10" height="12"/><rect x="885" y="90" width="10" height="12"/>
+      <rect x="1105" y="120" width="10" height="12"/>
+    </g>
+  </svg>
+  <div class="coord">천안시 서북구 두정동<br>36.8335, 127.1420<br>두정역 36.8340, 127.1492</div>
+  <div class="waiting">
+    <div class="big">우리 동네 <em>두정동</em>,<br>실사로 걸어보기</div>
+    <p id="waitingText">브이월드 인증키를 넣고 시작하면 실제 건물과 위성영상이 깔린 3D 지도가 열려요.<br>키를 넣기 전에도 아래 조이스틱으로 캐릭터 이동과 미션을 미리 시험할 수 있어요.</p>
+  </div>
+</div>
+
+<section id="mission" class="plate" aria-live="polite">
+  <div class="place">천안시 서북구 두정동 · 실사모드 프로토타입</div>
+  <h1>뚠빵이의 두정동 탐험</h1>
+  <div class="goal">
+    <span id="arrow" aria-hidden="true">
+      <svg id="arrowSvg" width="16" height="16" viewBox="0 0 16 16"><path d="M8 1 L13 14 L8 10.6 L3 14 Z" fill="#37d5e8"/></svg>
+    </span>
+    <span id="goalText">미션 1 · 두정역까지 이동하세요</span>
+  </div>
+  <div class="meta">
+    목표까지 <b id="distText">—</b> · <span id="speedText">걷기</span> · 시간 <b id="timeText">0:00</b><span id="coordLine"><br>
+    현재 위치 <span id="coordText">36.83350, 127.14200</span></span>
+  </div>
+  <span id="statusPill"><span class="dot"></span><span id="statusText">브이월드 키 대기 중</span></span>
+</section>
+
+<div id="topBtns">
+  <button class="hudBtn" id="followBtn" aria-pressed="true" title="카메라가 캐릭터를 따라갑니다">카메라 따라가기</button>
+  <button class="hudBtn" id="settingsBtn" aria-expanded="true" aria-controls="settings">설정 · 키</button>
+</div>
+
+<section id="settings" aria-label="브이월드 설정">
+  <h2>브이월드 실사 지도 켜기</h2>
+  <p>발급받은 브이월드 WebGL 3D API 인증키를 넣으면 두정동 실제 건물·위성영상 위에서 플레이할 수 있어요. 키는 채팅에 보내지 말고 여기에만 입력하세요.</p>
+
+  <label for="apiKey">브이월드 인증키</label>
+  <div class="keyRow">
+    <input id="apiKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="인증키를 붙여넣으세요" />
+    <button class="smallBtn" id="showKeyBtn" type="button">보기</button>
+  </div>
+
+  <label for="serviceUrl">브이월드에 등록한 서비스 URL <span style="color:var(--muted);font-weight:400">(선택 · 진단 기록에 함께 남음)</span></label>
+  <input id="serviceUrl" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예: https://utaegram.github.io" />
+
+  <button id="startBtn" type="button">실사 지도 시작</button>
+  <div class="rowBtns">
+    <button class="smallBtn" id="clearKeyBtn" type="button">키 지우기</button>
+    <button class="smallBtn" id="closeSettingsBtn" type="button">패널 닫기</button>
+  </div>
+
+  <div id="errorBox" role="alert"></div>
+
+  <div id="diagBox" aria-label="브이월드 연결 진단">
+    <div class="diagHead">
+      <h3>연결 진단 기록</h3>
+      <button class="smallBtn" id="copyDiagBtn" type="button">진단 복사</button>
+    </div>
+    <pre id="diagLog">아직 진단 기록이 없어요. 실사 지도 시작을 누르면 단계별로 기록돼요.</pre>
+    <p class="diagNote">지도가 안 열리면 <b>진단 복사</b>를 눌러 채팅에 붙여넣어 주세요. 인증키는 앞 4자리·뒤 2자리만 남기고 가려서 복사돼요.</p>
+  </div>
+
+  <label>장소 이동</label>
+  <div class="landmarks">
+    <button class="smallBtn" id="viewStationBtn" type="button">두정역 보기</button>
+    <button class="smallBtn" id="viewCenterBtn" type="button">두정동 중심 보기</button>
+    <button class="smallBtn wide" id="resetBtn" type="button">캐릭터를 두정역으로 리셋</button>
+    <button class="smallBtn wide" id="restartBtn" type="button">미션 처음부터 (두정동 중심에서 시작)</button>
+  </div>
+
+  <p class="note">
+    조작: <b>WASD·방향키</b> 이동, <b>Shift</b> 달리기, <b>Space</b> 점프, <b>Q/E</b> 카메라 회전. 휴대폰에서는 조이스틱과 오른쪽 버튼을 쓰세요.
+    카메라 따라가기를 끄면 지도를 드래그·확대해서 자유롭게 둘러볼 수 있어요.
+  </p>
+  <p class="note">
+    키는 이 페이지에서 브이월드 스크립트를 불러올 때만 쓰이고 저장되지 않아요. 새로고침하면 다시 입력해야 합니다.
+    스크립트는 공식 샘플 형태(domain 파라미터 없음)부터 domain=현재 도메인, domain=https://현재 도메인 순으로 자동 재시도해요. 각 시도 전에 응답 상태와 앞부분을 진단 기록에 남기되 키는 가립니다. 그래도 지도가 안 뜨면 위 연결 진단 기록을 복사해서 보내 주세요. 어느 단계에서 막혔는지 바로 확인할 수 있어요.
+  </p>
+  <p class="note">
+    이번 프로토타입은 건물 충돌이 아직 없어요. 건물 사이를 통과할 수 있고, 충돌·차량·NPC는 다음 단계에서 붙일 수 있습니다.
+    사용법 참고: <a href="https://github.com/v-world/v-world_api_sample/blob/HEAD/브이월드_교육/2026년_브이월드_교육/Readme.md" target="_blank" rel="noopener">브이월드 API 샘플</a>
+  </p>
+</section>
+
+<div id="minimapWrap" class="plate" aria-hidden="true">
+  <canvas id="minimap" width="264" height="208"></canvas>
+  <div class="cap">개략 미니맵 · N ↑</div>
+</div>
+
+<div id="joyBase" role="application" aria-label="이동 조이스틱">
+  <div class="ring"></div>
+  <div id="joyKnob" aria-hidden="true">
+    <svg width="34" height="34" viewBox="0 0 48 48">
+      <ellipse cx="13" cy="11" rx="6" ry="8" fill="#ff9db4" transform="rotate(-24 13 11)"/>
+      <ellipse cx="35" cy="11" rx="6" ry="8" fill="#ff9db4" transform="rotate(24 35 11)"/>
+      <circle cx="24" cy="27" r="17" fill="#ffc2d1"/>
+      <ellipse cx="24" cy="31" rx="8" ry="6" fill="#ff8fab"/>
+      <ellipse cx="21" cy="31" rx="1.6" ry="2.4" fill="#c94f6d"/>
+      <ellipse cx="27" cy="31" rx="1.6" ry="2.4" fill="#c94f6d"/>
+      <circle cx="16" cy="22" r="2.2" fill="#33202a"/>
+      <circle cx="32" cy="22" r="2.2" fill="#33202a"/>
+    </svg>
+  </div>
+  <div id="joyLabel">이동</div>
+</div>
+
+<div id="actions">
+  <button class="actBtn" id="rotLeftBtn" type="button" aria-label="카메라 왼쪽 회전"><span class="ico">↺</span>회전</button>
+  <button class="actBtn" id="rotRightBtn" type="button" aria-label="카메라 오른쪽 회전"><span class="ico">↻</span>회전</button>
+  <button class="actBtn" id="runBtn" type="button" aria-pressed="false"><span class="ico">»</span>달리기</button>
+  <button class="actBtn" id="jumpBtn" type="button"><span class="ico">↑</span>점프</button>
+</div>
+
+<div id="attrib">지도 데이터 · 국토교통부 브이월드(VWorld)</div>
+<div id="hint"><b>WASD</b> 이동 · <b>Shift</b> 달리기 · <b>Space</b> 점프 · <b>Q/E</b> 카메라 회전</div>
+<div id="toast" role="status"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var CENTER  = { lat: 36.8335,    lon: 127.1420,    name: "두정동 중심" };
+  var STATION = { lat: 36.8339917, lon: 127.1491861, name: "두정역" };
+
+  var player = {
+    lat: CENTER.lat, lon: CENTER.lon,
+    heading: 90,           // degrees, 0 = north, clockwise
+    alt: 0, vy: 0, grounded: true
+  };
+  var camHeading = 90;     // start looking east, toward the station
+  var follow = true;
+  var runMode = false;
+  var stage = 0;           // 0 -> station, 1 -> center, 2 -> done
+  var startedAt = null, finishedSec = null;
+  var mapReady = false, mapLoading = false, scriptLoaded = false;
+  var vwMap = null, viewer = null;
+  var playerEntity = null, ringEntity = null, beaconEntity = null, centerEntity = null;
+  var camState = null;     // smoothed follow-camera position
+
+  var $ = function(id){ return document.getElementById(id); };
+  var els = {
+    placeholder: $("placeholder"), waitingText: $("waitingText"),
+    goalText: $("goalText"), distText: $("distText"), speedText: $("speedText"),
+    timeText: $("timeText"), coordText: $("coordText"), arrowSvg: $("arrowSvg"),
+    statusPill: $("statusPill"), statusText: $("statusText"),
+    settings: $("settings"), settingsBtn: $("settingsBtn"),
+    apiKey: $("apiKey"), serviceUrl: $("serviceUrl"),
+    startBtn: $("startBtn"), errorBox: $("errorBox"),
+    diagBox: $("diagBox"), diagLog: $("diagLog"), copyDiagBtn: $("copyDiagBtn"),
+    followBtn: $("followBtn"), runBtn: $("runBtn"),
+    joyBase: $("joyBase"), joyKnob: $("joyKnob"),
+    toast: $("toast"), minimap: $("minimap")
+  };
+
+  /* ---------------- helpers ---------------- */
+  function toast(html, ms){
+    els.toast.innerHTML = html;
+    els.toast.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ els.toast.classList.remove("show"); }, ms || 3400);
+  }
+  function setStatus(kind, text){
+    els.statusPill.className = kind === "ok" ? "ok" : kind === "err" ? "err" : kind === "loading" ? "loading" : "";
+    els.statusPill.id = "statusPill";
+    els.statusText.textContent = text;
+  }
+  function showError(html){
+    els.errorBox.innerHTML = html;
+    els.errorBox.classList.add("show");
+  }
+  function hideError(){
+    els.errorBox.classList.remove("show");
+    els.errorBox.innerHTML = "";
+  }
+  function escapeHtml(s){
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  /* ---------------- diagnostics (key always masked) ---------------- */
+  var diagLines = [];
+  var diagT0 = Date.now();
+  var currentKey = "";
+  function maskKey(key){
+    if (!key) return "(없음)";
+    if (key.length <= 6) return key.charAt(0) + "***";
+    return key.slice(0, 4) + "…" + key.slice(-2);
+  }
+  function sanitize(text){
+    var out = String(text == null ? "" : text);
+    if (currentKey) out = out.split(currentKey).join(maskKey(currentKey));
+    out = out.replace(/apiKey=[^&\s"']+/gi, "apiKey=***");
+    out = out.replace(/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}/g,
+      function(m){ return m.slice(0, 4) + "…" + m.slice(-2); });
+    return out;
+  }
+  function diag(msg){
+    var now = new Date();
+    var clock = now.toLocaleTimeString("ko-KR", { hour12: false });
+    var elapsed = ((Date.now() - diagT0) / 1000).toFixed(1);
+    diagLines.push("[" + clock + " +" + elapsed + "s] " + sanitize(msg));
+    els.diagLog.textContent = diagLines.join("\n");
+    els.diagLog.scrollTop = els.diagLog.scrollHeight;
+  }
+  function cleanKey(raw){
+    var key = String(raw || "").replace(/[\u200B-\u200D\uFEFF]/g, "").trim();
+    // strip surrounding quotes pasted along with the key, repeatedly
+    var prev;
+    do {
+      prev = key;
+      key = key.trim().replace(/^["'`]+/, "").replace(/["'`]+$/, "").trim();
+    } while (key !== prev);
+    // keys never contain whitespace; drop spaces/newlines from copy-paste
+    return key.replace(/\s+/g, "");
+  }
+  function keyFormatNote(key){
+    var uuidLike = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.test(key);
+    return "키 형식 확인: 길이 " + key.length + "자, UUID 형태 " + (uuidLike ? "예" : "아니오") +
+      ", 마스킹 " + maskKey(key);
+  }
+  function diagText(){
+    return sanitize(
+      "두정동 브이월드 게임 연결 진단\n" +
+      "페이지 도메인: " + (location.hostname || "(없음 · 파일로 열림)") + "\n" +
+      "프로토콜: " + location.protocol + "\n" +
+      "브라우저: " + navigator.userAgent + "\n" +
+      "기록 시각: " + new Date().toLocaleString("ko-KR") + "\n" +
+      "----\n" + diagLines.join("\n")
+    );
+  }
+  els.copyDiagBtn.addEventListener("click", function(){
+    var text = diagText();
+    function done(){
+      toast("<b>진단 기록을 복사했어요.</b> 채팅에 붙여넣어 주세요. 키는 가려져 있어요.");
+      diag("진단 기록 복사됨 (키 마스킹 상태)");
+    }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch (e) { toast("자동 복사가 안 됐어요. 진단 기록을 길게 눌러 직접 복사해 주세요.", 4600); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else {
+      fallback();
+    }
+  });
+  diag("페이지 열림 · 도메인: " + (location.hostname || "없음(파일로 열림)") + " · 프로토콜: " + location.protocol);
+  function distM(aLat, aLon, bLat, bLon){
+    var dLat = (bLat - aLat) * 111320;
+    var dLon = (bLon - aLon) * 111320 * Math.cos(aLat * Math.PI / 180);
+    return Math.sqrt(dLat * dLat + dLon * dLon);
+  }
+  function bearingDeg(aLat, aLon, bLat, bLon){
+    var dLat = (bLat - aLat) * 111320;
+    var dLon = (bLon - aLon) * 111320 * Math.cos(aLat * Math.PI / 180);
+    return (Math.atan2(dLon, dLat) * 180 / Math.PI + 360) % 360;
+  }
+  function movePlayer(northM, eastM){
+    player.lat += northM / 111320;
+    player.lon += eastM / (111320 * Math.cos(player.lat * Math.PI / 180));
+    if (startedAt === null && stage < 2) startedAt = performance.now();
+  }
+  function target(){
+    return stage === 0 ? STATION : stage === 1 ? CENTER : null;
+  }
+  function fmtTime(sec){
+    var m = Math.floor(sec / 60), s = Math.floor(sec % 60);
+    return m + ":" + (s < 10 ? "0" : "") + s;
+  }
+
+  /* ---------------- settings panel ---------------- */
+  function setSettings(open){
+    els.settings.hidden = !open;
+    document.body.classList.toggle("settings-open", open);
+    els.settingsBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  els.settingsBtn.addEventListener("click", function(){ setSettings(els.settings.hidden); });
+  $("closeSettingsBtn").addEventListener("click", function(){ setSettings(false); });
+  $("showKeyBtn").addEventListener("click", function(){
+    var show = els.apiKey.type === "password";
+    els.apiKey.type = show ? "text" : "password";
+    this.textContent = show ? "숨기기" : "보기";
+  });
+  $("clearKeyBtn").addEventListener("click", function(){
+    els.apiKey.value = "";
+    els.serviceUrl.value = "";
+    hideError();
+    toast("입력한 키를 지웠어요. 이미 열린 지도는 새로고침 전까지 그대로예요.");
+    els.apiKey.focus();
+  });
+
+  /* ---------------- VWorld loading ---------------- */
+  var attemptSeq = 0;
+  var pendingCallback = false;  // script+map started, ws3dInitCallBack not yet fired
+  var scriptKey = "";           // key the loaded script was fetched with
+
+  function deriveDomain(){
+    var host = location.hostname || "";
+    var memo = els.serviceUrl.value.trim();
+    var memoHost = "";
+    if (memo){
+      try {
+        memoHost = new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(memo) ? memo : "https://" + memo).hostname;
+      } catch (e) { memoHost = ""; }
+    }
+    var domain = (memoHost && memoHost !== host) ? memoHost : host;
+    return { host: host, memo: memo, memoHost: memoHost, domain: domain };
+  }
+
+  function stageErrorHtml(stage, detail, domainInfo){
+    var memoLine = domainInfo && domainInfo.memo
+      ? "입력한 등록 URL: <b>" + escapeHtml(domainInfo.memo) + "</b><br>"
+      : "";
+    var hostLine = "지금 페이지 도메인: <b>" + escapeHtml((domainInfo && domainInfo.host) || "없음") + "</b><br>" + memoLine;
+    var tail = "아래 <b>연결 진단 기록</b>에서 <b>진단 복사</b>를 눌러 채팅에 붙여넣어 주세요. 키는 가려진 채로 복사돼요.";
+    if (stage === "script-error"){
+      return "<b>브이월드 스크립트를 불러오지 못했어요.</b><br>" +
+        "스크립트 요청 자체가 실패한 단계예요. 네트워크 문제이거나, 브이월드가 키·도메인을 거부해 오류 응답을 준 경우예요.<br>" +
+        hostLine +
+        "브이월드에서 인증키의 서비스 URL에 이 도메인이 등록돼 있는지, 그리고 키 발급 때 <b>WebGL 3D API</b> 사용이 체크돼 있는지 확인해 주세요.<br>" + tail;
+    }
+    if (stage === "vw-missing" || stage === "api-missing"){
+      return "<b>스크립트는 도착했지만 지도 객체가 없어요.</b><br>" +
+        "domain 파라미터 없는 공식 샘플 형태부터 세 가지 방식으로 자동 재시도했지만 모두 지도 객체가 생기지 않았어요. 키가 틀렸거나, 등록 도메인과 달라서 거부됐거나, 응답이 차단된 경우예요. 진단 기록의 fetch 응답 첫 300자를 보면 브이월드가 실제로 무엇을 돌려줬는지 확인할 수 있어요.<br>" +
+        hostLine +
+        "키를 다시 복사해 붙여넣어 보고, 브이월드에 등록한 서비스 URL이 이 페이지 도메인과 같은지 확인해 주세요.<br>" + tail;
+    }
+    if (stage === "init-exception"){
+      return "<b>지도 초기화 중 오류가 발생했어요.</b><br>" +
+        "오류 메시지: <b>" + escapeHtml(sanitize(detail || "알 수 없음")) + "</b><br>" +
+        hostLine + tail;
+    }
+    return "<b>지도가 열리지 않았어요.</b><br>" + hostLine + tail;
+  }
+
+  function startMap(){
+    var rawKey = els.apiKey.value;
+    var key = cleanKey(rawKey);
+    hideError();
+    if (key !== rawKey){
+      els.apiKey.value = key;
+      diag("키 앞뒤 공백·따옴표·줄바꿈을 자동으로 정리했어요.");
+    }
+    currentKey = key;
+    if (!key){
+      diag("시작 실패: 인증키가 비어 있음");
+      showError("<b>인증키가 비어 있어요.</b><br>발급받은 브이월드 WebGL 3D API 인증키를 붙여넣고 다시 눌러 주세요. 키가 없어도 조이스틱으로 이동·미션은 미리 시험할 수 있어요.");
+      setStatus("err", "인증키를 입력해 주세요");
+      els.apiKey.focus();
+      return;
+    }
+    if (mapReady){
+      diag("이미 지도가 열린 상태라 다시 시작하지 않음");
+      toast("실사 지도가 이미 열려 있어요. 다른 키로 바꾸려면 페이지를 새로고침한 뒤 입력해 주세요.");
+      return;
+    }
+    if (mapLoading){
+      diag("이미 불러오는 중이라 중복 시작 무시");
+      return;
+    }
+    if (pendingCallback){
+      diag("초기화 완료 콜백을 아직 기다리는 중 (중복 시작 안 함)");
+      toast("지도가 아직 초기화 중이에요. 조금 더 기다려 보세요. 계속 안 열리면 진단 기록을 복사해서 보내 주세요.", 4600);
+      setSettings(true);
+      return;
+    }
+
+    var attempt = ++attemptSeq;
+    var domainInfo = deriveDomain();
+    diag("---- 실사 지도 시작 시도 #" + attempt + " ----");
+    diag(keyFormatNote(key));
+    diag("현재 페이지 도메인: " + (domainInfo.host || "없음(파일로 열림)"));
+    if (domainInfo.memo){
+      diag("입력한 등록 URL: " + domainInfo.memo + " → 도메인 " + (domainInfo.memoHost || "해석 실패"));
+    } else {
+      diag("입력한 등록 URL: 없음");
+    }
+    diag("자동 재시도 순서: 1) domain 파라미터 없음(공식 샘플 형태) → 2) domain=" +
+      (domainInfo.host || "hostname 없음") + " → 3) domain=https://" + (domainInfo.host || "hostname 없음"));
+
+    mapLoading = true;
+    els.startBtn.disabled = true;
+    els.startBtn.textContent = "브이월드 불러오는 중…";
+    setStatus("loading", "브이월드 3D 지도 불러오는 중");
+    els.waitingText.textContent = "브이월드에서 두정동 실사 지도를 불러오고 있어요. 건물 데이터가 많아서 몇 초 걸릴 수 있어요.";
+
+    var settled = false;
+    var timedOut = false;
+    var timeout = null;
+    var lastMissingStage = "vw-missing";
+
+    var prevOnError = window.onerror;
+    var onErrorHandler = function(msg, src, line, col){
+      diag("페이지 오류 감지: " + sanitize(String(msg)) +
+        (src ? " (" + sanitize(String(src).split("?")[0]) + " " + line + ":" + col + ")" : ""));
+      if (prevOnError) return prevOnError.apply(window, arguments);
+      return false;
+    };
+    window.onerror = onErrorHandler;
+    var onRejection = function(e){
+      var reason = e && e.reason;
+      diag("처리되지 않은 Promise 오류: " + sanitize(reason && reason.message ? reason.message : String(reason)));
+    };
+    window.addEventListener("unhandledrejection", onRejection);
+    function restoreErrorHandlers(){
+      if (window.onerror === onErrorHandler) window.onerror = prevOnError;
+      window.removeEventListener("unhandledrejection", onRejection);
+    }
+
+    // The 25s callback wait starts only after vwMap.start() actually ran,
+    // so the three loading attempts below never trip it early.
+    function armCallbackTimeout(){
+      timeout = setTimeout(function(){
+        if (settled || mapReady || attempt !== attemptSeq) return;
+        timedOut = true;
+        mapLoading = false;
+        pendingCallback = true;
+        els.startBtn.disabled = false;
+        els.startBtn.textContent = "초기화 대기 중…";
+        setStatus("", "지도 초기화 대기 중 · 완료 콜백 미수신");
+        diag("25초 동안 ws3dInitCallBack이 오지 않았어요. 스크립트 로드와 지도 시작 단계는 통과한 상태라, 완료 신호만 기다리는 중이에요.");
+        showError("<b>지도가 아직 초기화 중이에요.</b><br>" +
+          "스크립트와 지도 객체는 시작됐지만 완료 신호(ws3dInitCallBack)가 아직 안 왔어요. 건물 데이터가 늦게 도착하면 이럴 수 있어요.<br>" +
+          "조금 더 기다려 보세요. 늦게라도 완료되면 자동으로 열립니다. 1분 넘게 그대로면 아래 <b>진단 복사</b>로 기록을 보내 주세요.");
+        setSettings(true);
+      }, 25000);
+    }
+
+    function fail(stage, detail){
+      if (settled) return;
+      settled = true; mapLoading = false; pendingCallback = false;
+      if (timeout) clearTimeout(timeout);
+      restoreErrorHandlers();
+      els.startBtn.disabled = false;
+      els.startBtn.textContent = "실사 지도 다시 시작";
+      var shortText = stage === "script-error" ? "스크립트 로드 실패"
+        : stage === "vw-missing" ? "스크립트 응답에 vw 객체 없음"
+        : stage === "api-missing" ? "지도 API 객체 누락"
+        : stage === "init-exception" ? "지도 초기화 오류"
+        : "지도 로드 실패";
+      diag("실패 단계: " + shortText + (detail ? " · " + sanitize(detail) : ""));
+      setStatus("err", shortText + " · 진단 기록 확인");
+      showError(stageErrorHtml(stage, detail, domainInfo));
+      setSettings(true);
+      els.diagBox.scrollIntoView({ block: "nearest" });
+    }
+
+    // Returns true when map start was kicked off (or a final failure was
+    // already reported); false when this attempt's script left the API
+    // objects missing and the next method should be tried.
+    function initMap(methodLabel){
+      try{
+        diag("지도 초기화 시작" + (methodLabel ? " · " + methodLabel : ""));
+        diag("window.vw 존재: " + (window.vw ? "예" : "아니오"));
+        if (!window.vw){ lastMissingStage = "vw-missing"; return false; }
+        diag("vw.Map 존재: " + (window.vw.Map ? "예" : "아니오") +
+          " · vw.CameraPosition: " + (window.vw.CameraPosition ? "예" : "아니오") +
+          " · vw.CoordZ: " + (window.vw.CoordZ ? "예" : "아니오") +
+          " · vw.Direction: " + (window.vw.Direction ? "예" : "아니오"));
+        if (!window.vw.Map || !window.vw.CameraPosition || !window.vw.CoordZ || !window.vw.Direction){
+          lastMissingStage = "api-missing";
+          diag("지도 초기화에 필요한 API 객체가 부족해 이 방식으로는 진행할 수 없어요.");
+          return false;
+        }
+        window.vw.ws3dInitCallBack = function(){
+          diag("ws3dInitCallBack 호출됨" + (timedOut ? " (시간 초과 뒤 늦게 도착)" : ""));
+          if (mapReady) return;
+          settled = true; mapLoading = false; pendingCallback = false; mapReady = true;
+          if (timeout) clearTimeout(timeout);
+          restoreErrorHandlers();
+          hideError();
+          els.startBtn.disabled = false;
+          els.startBtn.textContent = "실사 지도 연결됨";
+          els.placeholder.classList.add("hidden");
+          setStatus("ok", "브이월드 실사 지도 연결됨");
+          setupEntities();
+          setSettings(false);
+          toast("<b>두정동 실사 지도</b>가 열렸어요. 조이스틱이나 WASD로 두정역까지 가보세요!");
+        };
+        diag("ws3dInitCallBack 등록 완료");
+        var options = {
+          mapId: "vmap",
+          initPosition: new window.vw.CameraPosition(
+            new window.vw.CoordZ(CENTER.lon, CENTER.lat, 1500),
+            new window.vw.Direction(0, -55, 0)
+          ),
+          logo: true,
+          navigation: false
+        };
+        vwMap = new window.vw.Map();
+        diag("vw.Map 객체 생성 완료");
+        vwMap.setOption(options);
+        vwMap.setMapId("vmap");
+        vwMap.setInitPosition(new window.vw.CameraPosition(
+          new window.vw.CoordZ(CENTER.lon, CENTER.lat, 1500),
+          new window.vw.Direction(0, -55, 0)
+        ));
+        if (vwMap.setLogoVisible) vwMap.setLogoVisible(true);
+        if (vwMap.setNavigationZoomVisible) vwMap.setNavigationZoomVisible(false);
+        diag("지도 옵션 설정 완료 · vwMap.start() 호출");
+        vwMap.start();
+        diag("vwMap.start() 반환 · 완료 콜백 대기 시작");
+        setStatus("loading", "지도 초기화 중 · 완료 신호 대기");
+        armCallbackTimeout();
+        return true;
+      }catch(e){
+        var message = e && e.message ? e.message : String(e);
+        diag("초기화 예외 발생: " + sanitize(message));
+        fail("init-exception", message);
+        return true;
+      }
+    }
+
+    if (scriptLoaded && window.vw && window.vw.Map){
+      diag("이미 불러온 브이월드 스크립트 재사용 (새로 요청하지 않음)");
+      if (scriptKey && scriptKey !== key){
+        diag("주의: 스크립트는 이전 키(" + maskKey(scriptKey) + ")로 불러온 상태예요. 키를 바꿨다면 새로고침 후 다시 시작해야 새 키가 적용돼요.");
+        toast("스크립트는 이전 키로 이미 불러온 상태예요. 키를 바꿨다면 새로고침 후 다시 시작해 주세요.", 4600);
+      }
+      if (initMap("기존 스크립트 재사용") || settled) return;
+      diag("기존 스크립트로는 초기화가 안 돼 아래 자동 재시도 순서로 다시 불러옵니다.");
+    }
+
+    // Three request shapes, tried in order. Method 1 is the official
+    // sample form (no domain parameter at all).
+    var host = domainInfo.host;
+    var baseUrl = "https://map.vworld.kr/js/webglMapInit.js.do?version=3.0&apiKey=" + encodeURIComponent(key);
+    var maskedBase = "https://map.vworld.kr/js/webglMapInit.js.do?version=3.0&apiKey=***";
+    var methods = [
+      { label: "방법 1/3 · 공식 샘플 형태 (domain 파라미터 없음)", url: baseUrl, maskedUrl: maskedBase }
+    ];
+    if (host){
+      methods.push({
+        label: "방법 2/3 · domain=" + host,
+        url: baseUrl + "&domain=" + encodeURIComponent(host),
+        maskedUrl: maskedBase + "&domain=" + host
+      });
+      methods.push({
+        label: "방법 3/3 · domain=https://" + host,
+        url: baseUrl + "&domain=" + encodeURIComponent("https://" + host),
+        maskedUrl: maskedBase + "&domain=https%3A%2F%2F" + host
+      });
+    } else {
+      diag("현재 페이지 hostname이 없어 domain을 붙이는 방법 2·3은 건너뜁니다.");
+    }
+
+    function removePreviousScripts(){
+      var olds = document.querySelectorAll('script[data-vworld-loader="1"]');
+      for (var i = 0; i < olds.length; i++){
+        if (olds[i].parentNode) olds[i].parentNode.removeChild(olds[i]);
+      }
+      if (olds.length) diag("이전 브이월드 스크립트 태그 " + olds.length + "개 제거");
+      if (window.vw && !window.vw.Map){
+        try { delete window.vw; } catch (e) { /* non-configurable */ }
+        if (window.vw){ try { window.vw = undefined; } catch (e2) { /* read-only */ } }
+        diag("이전 시도에서 남은 window.vw 정리 결과: " + (window.vw ? "여전히 있음" : "없음"));
+      }
+    }
+
+    // Read the same URL with fetch first so the diagnostics show what
+    // VWorld actually returned. The snippet passes through diag(), which
+    // masks the key. A CORS/network failure here never blocks the
+    // script-tag load that follows.
+    function probeFetch(method, done){
+      if (!window.fetch){
+        diag("[" + method.label + "] fetch를 지원하지 않는 브라우저라 응답 확인을 생략하고 스크립트 태그로 바로 불러옵니다.");
+        done();
+        return;
+      }
+      diag("[" + method.label + "] 응답 확인 fetch 시작: " + method.maskedUrl);
+      var abortTimer = null;
+      var options = { method: "GET", cache: "no-store", credentials: "omit", referrerPolicy: "origin" };
+      if (window.AbortController){
+        var controller = new AbortController();
+        options.signal = controller.signal;
+        abortTimer = setTimeout(function(){ try { controller.abort(); } catch (e) {} }, 6000);
+      }
+      fetch(method.url, options).then(function(res){
+        return res.text().then(function(text){
+          diag("[" + method.label + "] fetch 응답: HTTP " + res.status +
+            (res.statusText ? " " + res.statusText : "") +
+            " · 길이 " + text.length + "자 · content-type " +
+            (res.headers.get("content-type") || "없음"));
+          diag("[" + method.label + "] 응답 첫 300자: " + (text.slice(0, 300) || "(빈 응답)"));
+        });
+      }).catch(function(e){
+        var reason = (e && e.name === "AbortError")
+          ? "6초 안에 응답이 없어 중단"
+          : ((e && e.name ? e.name + ": " : "") + (e && e.message ? e.message : String(e)));
+        diag("[" + method.label + "] fetch 실패 (CORS·네트워크 차단 가능): " + reason +
+          " · 스크립트 태그 로드는 계속 진행합니다.");
+      }).then(function(){
+        if (abortTimer) clearTimeout(abortTimer);
+        done();
+      });
+    }
+
+    function loadAttempt(index){
+      if (settled || mapReady) return;
+      if (index >= methods.length){
+        diag("자동 재시도 종료: " + methods.length + "가지 방법 모두 window.vw / vw.Map이 생기지 않았어요.");
+        fail(lastMissingStage, methods.length + "가지 요청 방식 모두 실패");
+        return;
+      }
+      var method = methods[index];
+      removePreviousScripts();
+      diag("---- " + method.label + " ----");
+      diag("스크립트 요청: " + method.maskedUrl);
+      setStatus("loading", "브이월드 불러오는 중 · 방법 " + (index + 1) + "/" + methods.length);
+      els.startBtn.textContent = "브이월드 불러오는 중… (" + (index + 1) + "/" + methods.length + ")";
+      probeFetch(method, function(){
+        if (settled || mapReady) return;
+        var s = document.createElement("script");
+        s.src = method.url;
+        s.referrerPolicy = "origin";
+        s.setAttribute("data-vworld-loader", "1");
+        var polling = false;
+        var loadTimer = setTimeout(function(){
+          diag("[" + method.label + "] 스크립트 로드 이벤트가 10초 안에 오지 않았어요.");
+          beginPoll("로드 이벤트 없음");
+        }, 10000);
+        function beginPoll(reason){
+          if (polling) return;
+          polling = true;
+          clearTimeout(loadTimer);
+          diag("[" + method.label + "] " + reason +
+            " · window.vw와 vw.Map 폴링 시작 (300ms 간격, 최대 3초)");
+          var waited = 0;
+          (function poll(){
+            var hasVw = !!window.vw;
+            var hasMap = !!(window.vw && window.vw.Map);
+            if (hasMap){
+              diag("[" + method.label + "] 폴링 결과: window.vw 예 · vw.Map 예 (" +
+                (waited / 1000).toFixed(1) + "초 만에 확인) · 이 방식으로 지도 초기화를 진행합니다.");
+              scriptLoaded = true;
+              scriptKey = key;
+              if (!initMap(method.label) && !settled){
+                diag("[" + method.label + "] vw.Map은 있지만 초기화에 필요한 객체가 부족해 다음 방법으로 넘어갑니다.");
+                loadAttempt(index + 1);
+              }
+              return;
+            }
+            if (waited >= 3000){
+              diag("[" + method.label + "] 폴링 종료: window.vw " + (hasVw ? "예" : "아니오") +
+                " · vw.Map 아니오 (3초 동안 생기지 않음)");
+              if (index + 1 < methods.length) diag("다음 방법으로 자동 재시도합니다.");
+              loadAttempt(index + 1);
+              return;
+            }
+            waited += 300;
+            setTimeout(poll, 300);
+          })();
+        }
+        s.onload = function(){
+          diag("[" + method.label + "] 스크립트 onload 발생");
+          beginPoll("onload");
+        };
+        s.onerror = function(){
+          diag("[" + method.label + "] 스크립트 onerror 발생 (HTTP 오류·네트워크·차단 가능)");
+          beginPoll("onerror");
+        };
+        document.head.appendChild(s);
+        diag("[" + method.label + "] 스크립트 태그 삽입 완료 · 응답 대기");
+      });
+    }
+    loadAttempt(0);
+  }
+  els.startBtn.addEventListener("click", startMap);
+  els.apiKey.addEventListener("keydown", function(e){
+    if (e.key === "Enter"){ e.preventDefault(); startMap(); }
+  });
+
+  /* ---------------- Cesium entities ---------------- */
+  function pigBillboardImage(){
+    var c = document.createElement("canvas");
+    c.width = c.height = 256;
+    var g = c.getContext("2d");
+    // ears
+    g.fillStyle = "#ff9db4";
+    g.beginPath(); g.ellipse(66, 58, 34, 40, -0.5, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.ellipse(190, 58, 34, 40, 0.5, 0, Math.PI * 2); g.fill();
+    g.fillStyle = "#ffc2d1";
+    g.beginPath(); g.ellipse(70, 62, 17, 22, -0.5, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.ellipse(186, 62, 17, 22, 0.5, 0, Math.PI * 2); g.fill();
+    // face
+    g.fillStyle = "#ffb3c4";
+    g.beginPath(); g.arc(128, 138, 96, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = "rgba(214,84,116,.55)"; g.lineWidth = 6; g.stroke();
+    // snout
+    g.fillStyle = "#ff8fab";
+    g.beginPath(); g.ellipse(128, 162, 42, 30, 0, 0, Math.PI * 2); g.fill();
+    g.fillStyle = "#c94f6d";
+    g.beginPath(); g.ellipse(114, 162, 7, 11, 0, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.ellipse(142, 162, 7, 11, 0, 0, Math.PI * 2); g.fill();
+    // eyes + cheeks
+    g.fillStyle = "#33202a";
+    g.beginPath(); g.arc(88, 112, 10, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.arc(168, 112, 10, 0, Math.PI * 2); g.fill();
+    g.fillStyle = "#fff";
+    g.beginPath(); g.arc(91, 108, 3.5, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.arc(171, 108, 3.5, 0, Math.PI * 2); g.fill();
+    g.fillStyle = "rgba(255,105,140,.5)";
+    g.beginPath(); g.ellipse(58, 152, 16, 10, 0, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.ellipse(198, 152, 16, 10, 0, 0, Math.PI * 2); g.fill();
+    return c.toDataURL("image/png");
+  }
+
+  function setupEntities(){
+    try{
+      viewer = window.viewer || (vwMap && vwMap.viewer) || null;
+      diag("캐릭터 마커 준비 · viewer 존재: " + (viewer ? "예" : "아니오") +
+        " · Cesium 존재: " + (window.Cesium ? "예" : "아니오"));
+      if (!viewer || !window.Cesium){
+        toast("지도는 열렸지만 캐릭터 마커를 붙일 뷰어를 찾지 못했어요. 지도는 드래그해서 둘러볼 수 있어요.", 5200);
+        return;
+      }
+      var C = window.Cesium;
+      playerEntity = viewer.entities.add({
+        name: "뚠빵이",
+        position: C.Cartesian3.fromDegrees(player.lon, player.lat, 4),
+        billboard: {
+          image: pigBillboardImage(),
+          width: 64, height: 64,
+          verticalOrigin: C.VerticalOrigin.BOTTOM,
+          heightReference: C.HeightReference.RELATIVE_TO_GROUND,
+          disableDepthTestDistance: Number.POSITIVE_INFINITY,
+          scaleByDistance: new C.NearFarScalar(120, 1.15, 1600, 0.45)
+        },
+        label: {
+          text: "뚠빵이",
+          font: "bold 15px sans-serif",
+          fillColor: C.Color.WHITE,
+          outlineColor: C.Color.fromCssColorString("#8a2c47"),
+          outlineWidth: 4,
+          style: C.LabelStyle.FILL_AND_OUTLINE,
+          pixelOffset: new C.Cartesian2(0, -72),
+          heightReference: C.HeightReference.RELATIVE_TO_GROUND,
+          disableDepthTestDistance: Number.POSITIVE_INFINITY
+        }
+      });
+      ringEntity = viewer.entities.add({
+        name: "캐릭터 위치 링",
+        position: C.Cartesian3.fromDegrees(player.lon, player.lat, 1),
+        ellipse: {
+          semiMajorAxis: 9, semiMinorAxis: 9,
+          material: C.Color.fromCssColorString("#ff7d9c").withAlpha(0.35),
+          outline: true,
+          outlineColor: C.Color.fromCssColorString("#ff7d9c"),
+          heightReference: C.HeightReference.CLAMP_TO_GROUND
+        }
+      });
+      beaconEntity = viewer.entities.add({
+        name: "두정역",
+        position: C.Cartesian3.fromDegrees(STATION.lon, STATION.lat, 70),
+        cylinder: {
+          length: 140, topRadius: 7, bottomRadius: 7,
+          material: C.Color.fromCssColorString("#37d5e8").withAlpha(0.32),
+          outline: false
+        },
+        label: {
+          text: "두정역",
+          font: "bold 17px sans-serif",
+          fillColor: C.Color.WHITE,
+          outlineColor: C.Color.fromCssColorString("#0b4a56"),
+          outlineWidth: 4,
+          style: C.LabelStyle.FILL_AND_OUTLINE,
+          pixelOffset: new C.Cartesian2(0, -10),
+          disableDepthTestDistance: Number.POSITIVE_INFINITY
+        }
+      });
+      centerEntity = viewer.entities.add({
+        name: "두정동 중심",
+        position: C.Cartesian3.fromDegrees(CENTER.lon, CENTER.lat, 3),
+        point: {
+          pixelSize: 13,
+          color: C.Color.fromCssColorString("#ffc857"),
+          outlineColor: C.Color.WHITE, outlineWidth: 2,
+          heightReference: C.HeightReference.CLAMP_TO_GROUND,
+          disableDepthTestDistance: Number.POSITIVE_INFINITY
+        },
+        label: {
+          text: "두정동 중심",
+          font: "bold 14px sans-serif",
+          fillColor: C.Color.WHITE,
+          outlineColor: C.Color.fromCssColorString("#6b4a00"),
+          outlineWidth: 4,
+          style: C.LabelStyle.FILL_AND_OUTLINE,
+          pixelOffset: new C.Cartesian2(0, -26),
+          heightReference: C.HeightReference.CLAMP_TO_GROUND,
+          disableDepthTestDistance: Number.POSITIVE_INFINITY
+        }
+      });
+      camState = null;
+      syncEntities();
+      diag("캐릭터·두정역 마커 생성 완료");
+    }catch(e){
+      diag("캐릭터 마커 생성 예외: " + sanitize(e && e.message ? e.message : String(e)));
+      toast("지도는 열렸지만 캐릭터 마커 생성에 실패했어요. 지도는 그대로 둘러볼 수 있어요.", 5200);
+    }
+  }
+
+  function syncEntities(){
+    if (!viewer || !window.Cesium || !playerEntity) return;
+    var C = window.Cesium;
+    playerEntity.position = C.Cartesian3.fromDegrees(player.lon, player.lat, 4 + player.alt);
+    if (ringEntity) ringEntity.position = C.Cartesian3.fromDegrees(player.lon, player.lat, 1);
+  }
+
+  function flyCameraTo(lat, lon, height, pitchDeg){
+    if (!viewer || !window.Cesium) return false;
+    var C = window.Cesium;
+    viewer.camera.flyTo({
+      destination: C.Cartesian3.fromDegrees(lon, lat, height),
+      orientation: {
+        heading: C.Math.toRadians(camHeading),
+        pitch: C.Math.toRadians(pitchDeg),
+        roll: 0
+      },
+      duration: 1.6
+    });
+    return true;
+  }
+
+  function updateFollowCamera(dt){
+    if (!mapReady || !viewer || !window.Cesium || !follow) return;
+    var C = window.Cesium;
+    var back = 150, height = 185;
+    var rad = camHeading * Math.PI / 180;
+    var camLat = player.lat - Math.cos(rad) * back / 111320;
+    var camLon = player.lon - Math.sin(rad) * back / (111320 * Math.cos(player.lat * Math.PI / 180));
+    if (!camState) camState = { lat: camLat, lon: camLon, h: height };
+    var k = Math.min(1, dt * 4.5);
+    camState.lat += (camLat - camState.lat) * k;
+    camState.lon += (camLon - camState.lon) * k;
+    camState.h += (height - camState.h) * k;
+    try{
+      viewer.camera.setView({
+        destination: C.Cartesian3.fromDegrees(camState.lon, camState.lat, camState.h),
+        orientation: {
+          heading: C.Math.toRadians(camHeading),
+          pitch: C.Math.toRadians(-36),
+          roll: 0
+        }
+      });
+    }catch(e){ /* camera not ready yet */ }
+  }
+
+  /* ---------------- controls ---------------- */
+  var keys = {};
+  var joy = { x: 0, y: 0, active: false };
+  var rotHeld = 0;
+
+  function isTyping(){
+    var t = document.activeElement;
+    return t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA");
+  }
+  window.addEventListener("keydown", function(e){
+    if (isTyping()) return;
+    var k = e.key.toLowerCase();
+    if (["arrowup","arrowdown","arrowleft","arrowright"," "].indexOf(k) >= 0) e.preventDefault();
+    keys[k] = true;
+    if (k === " ") jump();
+    if (k === "q") rotateCam(-15);
+    if (k === "e") rotateCam(15);
+  });
+  window.addEventListener("keyup", function(e){ keys[e.key.toLowerCase()] = false; });
+  window.addEventListener("blur", function(){ keys = {}; joy.x = joy.y = 0; rotHeld = 0; });
+
+  function rotateCam(deg){
+    camHeading = (camHeading + deg + 360) % 360;
+  }
+  function jump(){
+    if (player.grounded){
+      player.vy = 9.5;
+      player.grounded = false;
+      if (startedAt === null && stage < 2) startedAt = performance.now();
+    }
+  }
+  $("jumpBtn").addEventListener("click", jump);
+
+  function setRun(on){
+    runMode = on;
+    els.runBtn.setAttribute("aria-pressed", on ? "true" : "false");
+  }
+  els.runBtn.addEventListener("click", function(){ setRun(!runMode); });
+
+  function setFollow(on, silent){
+    follow = on;
+    els.followBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    if (on) camState = null;
+    if (!silent) toast(on ? "카메라가 뚠빵이를 따라가요." : "자유 카메라예요. 지도를 드래그·확대해서 둘러보세요.");
+  }
+  els.followBtn.addEventListener("click", function(){ setFollow(!follow); });
+
+  function bindRotate(id, dir){
+    var btn = $(id);
+    btn.addEventListener("click", function(){ rotateCam(dir * 15); });
+    btn.addEventListener("pointerdown", function(){ rotHeld = dir; });
+    ["pointerup","pointerleave","pointercancel"].forEach(function(ev){
+      btn.addEventListener(ev, function(){ if (rotHeld === dir) rotHeld = 0; });
+    });
+  }
+  bindRotate("rotLeftBtn", -1);
+  bindRotate("rotRightBtn", 1);
+
+  // joystick
+  var joyPointer = null;
+  function joyUpdate(e){
+    var r = els.joyBase.getBoundingClientRect();
+    var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    var dx = e.clientX - cx, dy = e.clientY - cy;
+    var max = r.width / 2 - 14;
+    var len = Math.sqrt(dx * dx + dy * dy);
+    if (len > max){ dx = dx / len * max; dy = dy / len * max; len = max; }
+    els.joyKnob.style.transform = "translate(calc(-50% + " + dx + "px), calc(-50% + " + dy + "px))";
+    joy.x = dx / max;
+    joy.y = dy / max;
+    if (Math.abs(joy.x) < 0.12) joy.x = 0;
+    if (Math.abs(joy.y) < 0.12) joy.y = 0;
+  }
+  els.joyBase.addEventListener("pointerdown", function(e){
+    joyPointer = e.pointerId;
+    els.joyBase.setPointerCapture(e.pointerId);
+    joy.active = true;
+    joyUpdate(e);
+    // a quick tap also nudges, so the character visibly responds
+    if (joy.x || joy.y){
+      var rad = camHeading * Math.PI / 180;
+      var fwd = -joy.y, str = joy.x;
+      var north = (Math.cos(rad) * fwd - Math.sin(rad) * str) * 7;
+      var east  = (Math.sin(rad) * fwd + Math.cos(rad) * str) * 7;
+      movePlayer(north, east);
+      player.heading = (Math.atan2(east, north) * 180 / Math.PI + 360) % 360;
+    }
+    e.preventDefault();
+  });
+  els.joyBase.addEventListener("pointermove", function(e){
+    if (joy.active && e.pointerId === joyPointer) joyUpdate(e);
+  });
+  function joyEnd(e){
+    if (e.pointerId !== joyPointer) return;
+    joy.active = false; joy.x = joy.y = 0; joyPointer = null;
+    els.joyKnob.style.transform = "translate(-50%,-50%)";
+  }
+  els.joyBase.addEventListener("pointerup", joyEnd);
+  els.joyBase.addEventListener("pointercancel", joyEnd);
+
+  /* ---------------- landmarks / reset ---------------- */
+  $("viewStationBtn").addEventListener("click", function(){
+    if (!mapReady){ toast("실사 지도를 먼저 켜면 두정역으로 카메라가 날아가요."); return; }
+    setFollow(false, true);
+    flyCameraTo(STATION.lat, STATION.lon, 650, -48);
+    toast("<b>두정역</b>을 보고 있어요. 따라가기를 다시 켜면 캐릭터로 돌아가요.");
+  });
+  $("viewCenterBtn").addEventListener("click", function(){
+    if (!mapReady){ toast("실사 지도를 먼저 켜면 두정동 중심으로 카메라가 날아가요."); return; }
+    setFollow(false, true);
+    flyCameraTo(CENTER.lat, CENTER.lon, 1100, -52);
+    toast("<b>두정동 중심</b>을 보고 있어요.");
+  });
+  $("resetBtn").addEventListener("click", function(){
+    player.lat = STATION.lat; player.lon = STATION.lon;
+    player.alt = 0; player.vy = 0; player.grounded = true;
+    setFollow(true, true);
+    syncEntities();
+    toast("캐릭터를 <b>두정역</b>으로 옮겼어요.");
+    checkStage();
+  });
+  $("restartBtn").addEventListener("click", function(){
+    player.lat = CENTER.lat; player.lon = CENTER.lon;
+    player.alt = 0; player.vy = 0; player.grounded = true;
+    player.heading = 90; camHeading = 90;
+    stage = 0; startedAt = null; finishedSec = null;
+    setFollow(true, true);
+    syncEntities();
+    toast("미션을 처음부터 시작해요. <b>두정역</b>까지 가보세요!");
+  });
+
+  /* ---------------- mission ---------------- */
+  function checkStage(){
+    var t = target();
+    if (!t) return;
+    var d = distM(player.lat, player.lon, t.lat, t.lon);
+    var radius = stage === 0 ? 38 : 45;
+    if (d <= radius){
+      if (stage === 0){
+        stage = 1;
+        toast("<b>두정역 도착!</b> 이제 미션 2 · 두정동 중심으로 돌아가세요.", 4200);
+      } else if (stage === 1){
+        stage = 2;
+        finishedSec = startedAt ? (performance.now() - startedAt) / 1000 : 0;
+        toast("<b>미션 완료!</b> 두정동 한 바퀴를 " + fmtTime(finishedSec) + " 만에 돌았어요. 설정에서 처음부터 다시 할 수 있어요.", 5600);
+      }
+    }
+  }
+
+  /* ---------------- minimap ---------------- */
+  function drawMinimap(){
+    var ctx = els.minimap.getContext("2d");
+    if (!ctx) return;
+    var W = els.minimap.width, H = els.minimap.height;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = "rgba(8,16,27,.9)";
+    ctx.fillRect(0, 0, W, H);
+    var pts = [
+      { lat: CENTER.lat, lon: CENTER.lon },
+      { lat: STATION.lat, lon: STATION.lon },
+      { lat: player.lat, lon: player.lon }
+    ];
+    var minLat = 1e9, maxLat = -1e9, minLon = 1e9, maxLon = -1e9;
+    pts.forEach(function(p){
+      minLat = Math.min(minLat, p.lat); maxLat = Math.max(maxLat, p.lat);
+      minLon = Math.min(minLon, p.lon); maxLon = Math.max(maxLon, p.lon);
+    });
+    var padLat = Math.max((maxLat - minLat) * 0.35, 0.0016);
+    var padLon = Math.max((maxLon - minLon) * 0.35, 0.0022);
+    minLat -= padLat; maxLat += padLat; minLon -= padLon; maxLon += padLon;
+    function X(lon){ return (lon - minLon) / (maxLon - minLon) * W; }
+    function Y(lat){ return H - (lat - minLat) / (maxLat - minLat) * H; }
+    ctx.strokeStyle = "rgba(120,170,220,.16)"; ctx.lineWidth = 1;
+    for (var i = 1; i < 5; i++){
+      ctx.beginPath(); ctx.moveTo(W * i / 5, 0); ctx.lineTo(W * i / 5, H); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, H * i / 5); ctx.lineTo(W, H * i / 5); ctx.stroke();
+    }
+    // route center <-> station
+    ctx.strokeStyle = "rgba(55,213,232,.55)"; ctx.lineWidth = 3; ctx.setLineDash([7, 6]);
+    ctx.beginPath(); ctx.moveTo(X(CENTER.lon), Y(CENTER.lat)); ctx.lineTo(X(STATION.lon), Y(STATION.lat)); ctx.stroke();
+    ctx.setLineDash([]);
+    function dot(p, color, r, label){
+      ctx.fillStyle = color;
+      ctx.beginPath(); ctx.arc(X(p.lon), Y(p.lat), r, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = "#e8f1fa"; ctx.font = "bold 19px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText(label, X(p.lon), Y(p.lat) - r - 7);
+    }
+    dot(CENTER, "#ffc857", 8, "중심");
+    dot(STATION, "#37d5e8", 9, "두정역");
+    // player arrow
+    var px = X(player.lon), py = Y(player.lat);
+    var hr = player.heading * Math.PI / 180;
+    ctx.save();
+    ctx.translate(px, py); ctx.rotate(hr);
+    ctx.fillStyle = "#ff7d9c";
+    ctx.beginPath(); ctx.moveTo(0, -15); ctx.lineTo(10, 11); ctx.lineTo(0, 5); ctx.lineTo(-10, 11); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.stroke();
+    ctx.restore();
+  }
+
+  /* ---------------- main loop ---------------- */
+  var last = performance.now();
+  var hudTick = 0;
+  function frame(now){
+    requestAnimationFrame(frame);
+    var dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    try{
+      var fwd = 0, str = 0;
+      if (keys["w"] || keys["arrowup"]) fwd += 1;
+      if (keys["s"] || keys["arrowdown"]) fwd -= 1;
+      if (keys["d"] || keys["arrowright"]) str += 1;
+      if (keys["a"] || keys["arrowleft"]) str -= 1;
+      fwd += -joy.y;
+      str += joy.x;
+      var len = Math.sqrt(fwd * fwd + str * str);
+      if (len > 1){ fwd /= len; str /= len; len = 1; }
+
+      if (rotHeld) rotateCam(rotHeld * 65 * dt);
+
+      var running = runMode || keys["shift"];
+      var speed = running ? 46 : 17;   // prototype speed so the neighborhood is traversable
+      if (len > 0.01){
+        var rad = camHeading * Math.PI / 180;
+        var north = (Math.cos(rad) * fwd - Math.sin(rad) * str) * speed * dt;
+        var east  = (Math.sin(rad) * fwd + Math.cos(rad) * str) * speed * dt;
+        movePlayer(north, east);
+        player.heading = (Math.atan2(east, north) * 180 / Math.PI + 360) % 360;
+        checkStage();
+      }
+
+      if (!player.grounded){
+        player.vy -= 26 * dt;
+        player.alt += player.vy * dt;
+        if (player.alt <= 0){ player.alt = 0; player.vy = 0; player.grounded = true; }
+      }
+
+      syncEntities();
+      updateFollowCamera(dt);
+
+      hudTick += dt;
+      if (hudTick > 0.12){
+        hudTick = 0;
+        var t = target();
+        if (t){
+          var d = distM(player.lat, player.lon, t.lat, t.lon);
+          els.goalText.textContent = stage === 0
+            ? "미션 1 · 두정역까지 이동하세요"
+            : "미션 2 · 두정동 중심으로 돌아가세요";
+          els.distText.textContent = d >= 1000 ? (d / 1000).toFixed(2) + "km" : Math.round(d) + "m";
+          var rel = bearingDeg(player.lat, player.lon, t.lat, t.lon) - camHeading;
+          els.arrowSvg.style.transform = "rotate(" + rel + "deg)";
+        } else {
+          els.goalText.textContent = "미션 완료 · 자유롭게 두정동을 탐험하세요";
+          els.distText.textContent = "완료";
+          els.arrowSvg.style.transform = "rotate(0deg)";
+        }
+        els.speedText.textContent = running ? "달리기" : "걷기";
+        els.coordText.textContent = player.lat.toFixed(5) + ", " + player.lon.toFixed(5);
+        var sec = finishedSec !== null ? finishedSec
+          : startedAt ? (now - startedAt) / 1000 : 0;
+        els.timeText.textContent = fmtTime(sec);
+        drawMinimap();
+      }
+    }catch(e){ /* keep the loop alive */ }
+  }
+  requestAnimationFrame(frame);
+  drawMinimap();
+})();
+</script>
+</body>
+</html>
