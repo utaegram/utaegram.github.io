@@ -149,6 +149,12 @@
   .landmarks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
   .landmarks .smallBtn{min-height:44px}
   .landmarks .wide{grid-column:1/-1}
+  .segRow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+  .segRow .smallBtn{min-height:44px}
+  .segRow .smallBtn[aria-pressed="true"],#suppBtn[aria-pressed="true"]{
+    background:rgba(255,125,156,.26);border-color:rgba(255,125,156,.7);color:#ffd7e0;
+  }
+  #suppBtn{width:100%;min-height:46px;margin-top:8px}
 
   /* ---------- minimap ---------- */
   #minimapWrap{position:fixed;z-index:10;right:12px;bottom:calc(118px + var(--bottom-pad));padding:8px;text-align:center}
@@ -362,6 +368,18 @@
     <p class="diagNote">지도가 안 열리면 <b>진단 복사</b>를 눌러 채팅에 붙여넣어 주세요. 인증키는 앞 4자리·뒤 2자리만 남기고 가려서 복사돼요.</p>
   </div>
 
+  <label>지도 품질</label>
+  <div class="segRow" role="group" aria-label="지도 품질 선택">
+    <button class="smallBtn" type="button" data-quality="sharp" aria-pressed="true">선명</button>
+    <button class="smallBtn" type="button" data-quality="balanced" aria-pressed="false">균형</button>
+    <button class="smallBtn" type="button" data-quality="fast" aria-pressed="false">빠름</button>
+  </div>
+  <p class="note" style="margin-top:8px">멈추면 고해상도 타일이 차오르고, 이동 중에는 부드럽게 움직이도록 자동으로 조절해요. 게임 범위는 천안시 안으로 한정돼요.</p>
+
+  <label>보완 건물</label>
+  <button class="smallBtn" id="suppBtn" type="button" aria-pressed="true">보완 건물 켜짐 · 실사 3D 없는 건물 채우기</button>
+  <p class="note" style="margin-top:8px">브이월드 2D데이터(도로명주소 건물 LT_C_SPBD)의 건물 외곽선과 지상층수를 불러와 층수×3m 높이의 반투명 매스로 세워요. 불러오기에 실패해도 게임은 계속돼요.</p>
+
   <label>장소 이동</label>
   <div class="landmarks">
     <button class="smallBtn" id="viewStationBtn" type="button">두정역 보기</button>
@@ -373,7 +391,7 @@
 
   <p class="note">
     조작: <b>WASD·방향키</b> 이동, <b>Shift</b> 달리기, <b>Space</b> 점프, <b>Q/E</b> 카메라 회전. 휴대폰에서는 조이스틱과 오른쪽 버튼을 쓰세요.
-    뚠빵이는 분홍 아기돼지 3D 캐릭터로 지도 위에 서 있고, 이름표와 발밑 링으로 위치를 표시해요. 캐릭터가 안 보이면 위 <b>뚠빵이에게 카메라 이동</b>을 눌러 보세요.
+    뚠빵이는 외부 모델 파일 없이 만든 몸길이 약 20m의 분홍 아기돼지 3D 캐릭터와 캔버스 스프라이트로 지도 위에 떠 있고, 머리 위 이름표와 발밑 분홍 링으로 위치를 표시해요. 건물 뒤에 있어도 보이게 만들었어요. 캐릭터가 안 보이면 위 <b>뚠빵이에게 카메라 이동</b>을 눌러 보세요.
     카메라 따라가기를 끄면 지도를 드래그·확대해서 자유롭게 둘러볼 수 있어요.
   </p>
   <p class="note">
@@ -388,7 +406,7 @@
 
 <div id="minimapWrap" class="plate" aria-hidden="true">
   <canvas id="minimap" width="264" height="208"></canvas>
-  <div class="cap">개략 미니맵 · N ↑</div>
+  <div class="cap">개략 미니맵 · 천안시 범위 · N ↑</div>
 </div>
 
 <div id="joyBase" role="application" aria-label="이동 조이스틱">
@@ -447,6 +465,36 @@
   var movePhase = 0, moveBlend = 0, isMovingNow = false;
   var groundH = 55;        // terrain height under the player (sampled; 55 = safe float until known)
   var groundSampled = false, lastGroundSample = 0;
+  // The pig must read at map scale and never hide inside a building:
+  // body length ~20m, feet floating PIG_LIFT metres above sampled ground.
+  var PIG_SCALE = 2.85;    // 6.8m body -> ~19.4m
+  var PIG_LIFT = 14;       // metres above sampled ground (spec: at least 12)
+  var billboardReady = false, billboardEntity = null, centerRingEntity = null;
+
+  // Play area: Cheonan-si only. Rough admin-area polygon inside the
+  // lat 36.65~36.95 / lon 127.05~127.35 box ([lon, lat] pairs).
+  var CHEONAN_BOX = { minLat: 36.65, maxLat: 36.95, minLon: 127.05, maxLon: 127.35 };
+  var CHEONAN_POLY = [
+    [127.060, 36.820], [127.080, 36.900], [127.130, 36.940], [127.200, 36.950],
+    [127.270, 36.920], [127.330, 36.880], [127.350, 36.820], [127.320, 36.750],
+    [127.270, 36.690], [127.200, 36.660], [127.130, 36.670], [127.070, 36.730]
+  ];
+  var CHEONAN_CENTER = { lat: 36.815, lon: 127.200 };
+  var lastBoundaryNotice = 0;
+
+  // Map quality preset + dynamic (moving vs stopped) tile detail.
+  var qualityPreset = "sharp";
+  var qualityMoving = null;      // last applied moving/stopped state
+  var qualityTilesetCount = -1;
+  var lastQualityCheck = 0;
+  var stoppedSince = 0;
+
+  // Supplemental buildings from the VWorld 2D data API (LT_C_SPBD).
+  var suppEnabled = true;
+  var suppEntities = [];
+  var suppFetching = false;
+  var suppCenter = null;         // {lat, lon} of the last successful fetch
+  var suppLastTry = 0;
   var swoopPending = false;
   var reducedMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
@@ -504,6 +552,7 @@
     var out = String(text == null ? "" : text);
     if (currentKey) out = out.split(currentKey).join(maskKey(currentKey));
     out = out.replace(/apiKey=[^&\s"']+/gi, "apiKey=***");
+    out = out.replace(/([?&]key=)[^&\s"']+/gi, "$1***");
     out = out.replace(/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}/g,
       function(m){ return m.slice(0, 4) + "…" + m.slice(-2); });
     return out;
@@ -575,10 +624,73 @@
     var dLon = (bLon - aLon) * 111320 * Math.cos(aLat * Math.PI / 180);
     return (Math.atan2(dLon, dLat) * 180 / Math.PI + 360) % 360;
   }
+  function insideCheonan(lat, lon){
+    if (lat < CHEONAN_BOX.minLat || lat > CHEONAN_BOX.maxLat ||
+        lon < CHEONAN_BOX.minLon || lon > CHEONAN_BOX.maxLon) return false;
+    // ray casting against the approximate admin-area polygon
+    var inside = false;
+    for (var i = 0, j = CHEONAN_POLY.length - 1; i < CHEONAN_POLY.length; j = i++){
+      var xi = CHEONAN_POLY[i][0], yi = CHEONAN_POLY[i][1];
+      var xj = CHEONAN_POLY[j][0], yj = CHEONAN_POLY[j][1];
+      if (((yi > lat) !== (yj > lat)) &&
+          (lon < (xj - xi) * (lat - yi) / (yj - yi) + xi)) inside = !inside;
+    }
+    return inside;
+  }
+  function boundaryNotice(){
+    var now = Date.now();
+    if (now - lastBoundaryNotice < 2600) return;
+    lastBoundaryNotice = now;
+    toast("<b>천안시 밖으로는 갈 수 없어요.</b> 게임 범위는 천안시 안으로 한정돼 있어요.");
+    diag("천안시 경계에 닿아 이동을 막았어요 (현재 위치 " +
+      player.lat.toFixed(5) + ", " + player.lon.toFixed(5) + ").");
+  }
   function movePlayer(northM, eastM){
-    player.lat += northM / 111320;
-    player.lon += eastM / (111320 * Math.cos(player.lat * Math.PI / 180));
+    var dLat = northM / 111320;
+    var dLon = eastM / (111320 * Math.cos(player.lat * Math.PI / 180));
+    var nextLat = player.lat + dLat;
+    var nextLon = player.lon + dLon;
+    if (insideCheonan(nextLat, nextLon)){
+      player.lat = nextLat; player.lon = nextLon;
+    } else if (insideCheonan(nextLat, player.lon)){
+      player.lat = nextLat; boundaryNotice();   // slide along the border
+    } else if (insideCheonan(player.lat, nextLon)){
+      player.lon = nextLon; boundaryNotice();
+    } else {
+      boundaryNotice();
+      return;
+    }
     if (startedAt === null && stage < 2) startedAt = performance.now();
+  }
+  // Free-camera guard: pull the camera back inside Cheonan if a drag or
+  // zoom takes it out. Follow camera is derived from the (clamped)
+  // player, so it needs no guard.
+  function enforceCameraBounds(){
+    if (!mapReady || !viewer || !window.Cesium || follow) return;
+    var C = window.Cesium;
+    try {
+      var carto = viewer.camera.positionCartographic;
+      if (!carto) return;
+      var lat = C.Math.toDegrees(carto.latitude);
+      var lon = C.Math.toDegrees(carto.longitude);
+      if (insideCheonan(lat, lon)) return;
+      var clat = Math.min(CHEONAN_BOX.maxLat, Math.max(CHEONAN_BOX.minLat, lat));
+      var clon = Math.min(CHEONAN_BOX.maxLon, Math.max(CHEONAN_BOX.minLon, lon));
+      // still outside the polygon: pull toward the city center until in
+      for (var i = 0; i < 40 && !insideCheonan(clat, clon); i++){
+        clat += (CHEONAN_CENTER.lat - clat) * 0.08;
+        clon += (CHEONAN_CENTER.lon - clon) * 0.08;
+      }
+      viewer.camera.setView({
+        destination: C.Cartesian3.fromDegrees(clon, clat, carto.height),
+        orientation: {
+          heading: viewer.camera.heading,
+          pitch: viewer.camera.pitch,
+          roll: 0
+        }
+      });
+      boundaryNotice();
+    } catch (e) { /* camera not ready yet */ }
   }
   function target(){
     return stage === 0 ? STATION : stage === 1 ? CENTER : null;
@@ -1136,10 +1248,16 @@
   });
 
   /* ---------------- Cesium 3D pig character ----------------
-     뚠빵이는 외부 모델 파일 없이 Cesium 엔티티 프리미티브(타원체·원기둥·구)
-     조합으로 만든 3D 아기돼지예요. 몸길이 약 7m로 과장해서 지도 카메라
-     높이에서도 한눈에 보입니다. 각 부품은 플레이어 좌표 기준 로컬 오프셋
-     (앞 f · 오른쪽 r · 위 u, 단위 m)을 매 프레임 회전시켜 배치합니다. */
+     뚠빵이는 외부 모델 파일(GLB 등) 없이 자체적으로 만듭니다.
+     1) Cesium 엔티티 프리미티브(타원체·원기둥·구) 조합의 3D 아기돼지.
+        몸길이 약 20m(PIG_SCALE배)로 키우고 지면 샘플 고도보다 14m 띄워
+        건물·지형에 묻히지 않게 하며, 핵심 부품에 depthTest 비활성화
+        (disableDepthTestDistance=∞)를 적용합니다.
+     2) 보험으로 캔버스에 직접 그린 아기돼지 스프라이트를 Cesium
+        billboard로 겹쳐 띄웁니다. 화면 픽셀 고정 크기 + depthTest
+        비활성화라 프리미티브가 가려져도 뚠빵이는 반드시 보입니다.
+     각 부품은 플레이어 좌표 기준 로컬 오프셋(앞 f · 오른쪽 r · 위 u,
+     단위 m)을 매 프레임 회전시켜 배치합니다. */
 
   function isViewerLike(v){
     return !!(v && typeof v === "object" && v.entities &&
@@ -1188,12 +1306,99 @@
           groundH = h;
           groundSampled = true;
           diag("지면 고도 샘플링 성공: 약 " + h.toFixed(1) +
-            "m · 뚠빵이를 지면 위에 띄워 건물·지형에 묻히지 않게 합니다.");
+            "m · 캐릭터 발 고도 약 " + (h + PIG_LIFT).toFixed(1) +
+            "m (지면보다 " + PIG_LIFT + "m 위) · 건물·지형에 묻히지 않게 띄웁니다.");
         } else {
           groundH += (h - groundH) * 0.65;
         }
       }
     }catch(e){ /* terrain not loaded yet; keep last height */ }
+  }
+
+  // Cute baby-pig sprite drawn on a canvas at runtime (no image file).
+  // Used as a Cesium billboard so the character is visible no matter what
+  // happens to the 3D primitives: pink body, snout, ear, eye, cheek,
+  // curly tail, hooves, and a pink ring under the feet.
+  function makePigSpriteCanvas(){
+    var cv = document.createElement("canvas");
+    cv.width = 640; cv.height = 520;
+    var ctx = cv.getContext("2d");
+    if (!ctx) throw new Error("canvas 2d context를 만들 수 없음");
+    function rr(x, y, w, h, r){
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+    function ell(cx, cy, rx, ry, rot){
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, rx, ry, rot || 0, 0, Math.PI * 2);
+    }
+    // pink ring under the feet
+    ell(320, 472, 248, 40);
+    ctx.fillStyle = "rgba(255,125,156,0.20)"; ctx.fill();
+    ctx.lineWidth = 18; ctx.strokeStyle = "#ff7d9c"; ctx.stroke();
+    ell(320, 472, 222, 29);
+    ctx.lineWidth = 5; ctx.strokeStyle = "rgba(255,255,255,0.9)"; ctx.stroke();
+    // curly tail
+    ctx.lineCap = "round";
+    ctx.beginPath(); ctx.arc(80, 252, 36, Math.PI * 0.15, Math.PI * 1.8);
+    ctx.lineWidth = 17; ctx.strokeStyle = "#ff9db4"; ctx.stroke();
+    ctx.beginPath(); ctx.arc(84, 248, 17, Math.PI * 1.1, Math.PI * 2.9);
+    ctx.lineWidth = 13; ctx.stroke();
+    // legs + hooves
+    [165, 245, 365, 440].forEach(function(x){
+      rr(x, 352, 44, 112, 20); ctx.fillStyle = "#ffa4b8"; ctx.fill();
+      rr(x, 432, 44, 32, 14); ctx.fillStyle = "#e56b8c"; ctx.fill();
+    });
+    // body + belly
+    ell(290, 285, 205, 142);
+    ctx.fillStyle = "#ffb3c4"; ctx.fill();
+    ctx.lineWidth = 7; ctx.strokeStyle = "rgba(184,58,94,0.45)"; ctx.stroke();
+    ell(280, 338, 135, 80);
+    ctx.fillStyle = "rgba(255,214,223,0.92)"; ctx.fill();
+    // ear (behind the head) + inner ear
+    ell(412, 138, 44, 74, -0.42);
+    ctx.fillStyle = "#ff9db4"; ctx.fill();
+    ctx.lineWidth = 6; ctx.strokeStyle = "rgba(184,58,94,0.4)"; ctx.stroke();
+    ell(418, 146, 23, 46, -0.42);
+    ctx.fillStyle = "#ff7d9c"; ctx.fill();
+    // head
+    ctx.beginPath(); ctx.arc(465, 245, 122, 0, Math.PI * 2);
+    ctx.fillStyle = "#ffb9c9"; ctx.fill();
+    ctx.lineWidth = 7; ctx.strokeStyle = "rgba(184,58,94,0.45)"; ctx.stroke();
+    // cheek
+    ell(425, 310, 36, 21);
+    ctx.fillStyle = "rgba(255,105,140,0.55)"; ctx.fill();
+    // snout + nostrils
+    ell(575, 282, 54, 46);
+    ctx.fillStyle = "#ff8fab"; ctx.fill();
+    ctx.lineWidth = 6; ctx.strokeStyle = "rgba(184,58,94,0.5)"; ctx.stroke();
+    ell(560, 282, 8, 15); ctx.fillStyle = "#b83a5e"; ctx.fill();
+    ell(590, 282, 8, 15); ctx.fill();
+    // eye + sparkle
+    ctx.beginPath(); ctx.arc(495, 218, 17, 0, Math.PI * 2);
+    ctx.fillStyle = "#2b1a22"; ctx.fill();
+    ctx.beginPath(); ctx.arc(501, 211, 6, 0, Math.PI * 2);
+    ctx.fillStyle = "#ffffff"; ctx.fill();
+    return cv;
+  }
+  // Flat pink ring sprite for the 두정동 중심 marker (replaces the old
+  // yellow dot; billboard + depthTest off so it is always visible).
+  function makeRingSpriteCanvas(){
+    var cv = document.createElement("canvas");
+    cv.width = 320; cv.height = 128;
+    var ctx = cv.getContext("2d");
+    if (!ctx) throw new Error("canvas 2d context를 만들 수 없음");
+    ctx.beginPath(); ctx.ellipse(160, 64, 142, 46, 0, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(255,125,156,0.16)"; ctx.fill();
+    ctx.lineWidth = 16; ctx.strokeStyle = "#ff7d9c"; ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(160, 64, 122, 33, 0, 0, Math.PI * 2);
+    ctx.lineWidth = 4; ctx.strokeStyle = "rgba(255,255,255,0.9)"; ctx.stroke();
+    return cv;
   }
 
   function setupEntities(){
@@ -1229,16 +1434,26 @@
         var c = C.Color.fromCssColorString(hex);
         return alpha === undefined ? c : c.withAlpha(alpha);
       };
-      var startPos = C.Cartesian3.fromDegrees(player.lon, player.lat, groundH + 4);
+      var startPos = C.Cartesian3.fromDegrees(player.lon, player.lat, groundH + PIG_LIFT + 10);
       pigParts = [];
 
       function addPart(name, graphic, local){
         var def = { name: name, position: startPos };
         def[graphic.kind] = graphic.props;
         var entity = viewer.entities.add(def);
+        // Depth test off so core parts show through buildings/terrain.
+        // (Billboard/label/point honour disableDepthTestDistance in every
+        // Cesium version; ellipsoid/cylinder honour it where supported,
+        // and the billboard sprite below is the guarantee either way.)
+        try {
+          if (entity[graphic.kind]) {
+            entity[graphic.kind].disableDepthTestDistance = Number.POSITIVE_INFINITY;
+          }
+        } catch (e) { /* older Cesium: property simply unused */ }
+        var s = local.noScale ? 1 : PIG_SCALE;
         var part = {
           entity: entity,
-          f: local.f || 0, r: local.r || 0, u: local.u || 0,
+          f: (local.f || 0) * s, r: (local.r || 0) * s, u: (local.u || 0) * s,
           orient: local.orient || "body",
           bounceK: local.bounceK === undefined ? 1 : local.bounceK,
           legPhase: local.legPhase, tailIndex: local.tailIndex,
@@ -1250,14 +1465,15 @@
       }
       function ellipsoid(rx, ry, rz, color){
         return { kind: "ellipsoid", props: {
-          radii: new C.Cartesian3(rx, ry, rz), material: color,
-          outline: false, subdivisions: 24
+          radii: new C.Cartesian3(rx * PIG_SCALE, ry * PIG_SCALE, rz * PIG_SCALE),
+          material: color, outline: false, subdivisions: 24, show: true
         } };
       }
-      function cylinder(length, radius, color){
+      function cylinder(length, radius, color, raw){
+        var s = raw ? 1 : PIG_SCALE;
         return { kind: "cylinder", props: {
-          length: length, topRadius: radius, bottomRadius: radius,
-          material: color, outline: false, slices: 20
+          length: length * s, topRadius: radius * s, bottomRadius: radius * s,
+          material: color, outline: false, slices: 20, show: true
         } };
       }
 
@@ -1312,49 +1528,85 @@
             u: 4.55 + ti * 0.34, tailIndex: ti });
       }
       // soft light beam so the pig is findable behind buildings
-      addPart("뚠빵이 위치 빛줄기", cylinder(17, 0.34, col("#ff7d9c", 0.3)),
-        { f: 0, u: 11.5, orient: "none", bounceK: 0, fixed: true });
+      addPart("뚠빵이 위치 빛줄기", cylinder(38, 0.55, col("#ff7d9c", 0.22), true),
+        { f: 0, u: 12, orient: "none", bounceK: 0, fixed: true, noScale: true });
 
-      // ground shadow + location ring (circles, so heading does not matter)
+      // shadow + pink location ring floating just under the feet (not
+      // clamped to the ground, where buildings/terrain swallowed them)
       var shadowEntity = viewer.entities.add({
         name: "뚠빵이 그림자",
         position: startPos,
         ellipse: {
-          semiMajorAxis: 5.4, semiMinorAxis: 5.4,
-          material: C.Color.BLACK.withAlpha(0.34), outline: false,
-          heightReference: C.HeightReference.CLAMP_TO_GROUND
+          semiMajorAxis: 11.5, semiMinorAxis: 11.5,
+          material: C.Color.BLACK.withAlpha(0.3), outline: false,
+          heightReference: C.HeightReference.NONE, show: true
         }
       });
-      pigParts.push({ entity: shadowEntity, f: 0, r: 0, u: 0.22, orient: "none", bounceK: 0, fixed: true });
+      try { shadowEntity.ellipse.disableDepthTestDistance = Number.POSITIVE_INFINITY; } catch (e) { /* optional */ }
+      pigParts.push({ entity: shadowEntity, f: 0, r: 0, u: -1.9, orient: "none", bounceK: 0, fixed: true });
       ringEntity = viewer.entities.add({
         name: "뚠빵이 위치 링",
         position: startPos,
         ellipse: {
-          semiMajorAxis: 6.6, semiMinorAxis: 6.6,
-          material: col("#ff7d9c", 0.2), outline: true,
-          outlineColor: col("#ff7d9c"), outlineWidth: 3,
-          heightReference: C.HeightReference.CLAMP_TO_GROUND
+          semiMajorAxis: 13.5, semiMinorAxis: 13.5,
+          material: col("#ff7d9c", 0.18), outline: true,
+          outlineColor: col("#ff7d9c"), outlineWidth: 4,
+          heightReference: C.HeightReference.NONE, show: true
         }
       });
-      pigParts.push({ entity: ringEntity, f: 0, r: 0, u: 0.3, orient: "none", bounceK: 0, fixed: true });
+      try { ringEntity.ellipse.disableDepthTestDistance = Number.POSITIVE_INFINITY; } catch (e) { /* optional */ }
+      pigParts.push({ entity: ringEntity, f: 0, r: 0, u: -1.6, orient: "none", bounceK: 0, fixed: true });
 
-      // name label floating above, always readable through buildings
+      // Insurance sprite: canvas-drawn baby pig as a billboard at the
+      // character position. Fixed screen-pixel size (no scaleByDistance)
+      // and depth test off, so 뚠빵이 is visible even if every primitive
+      // ends up hidden behind a building.
+      billboardReady = false;
+      try {
+        billboardEntity = viewer.entities.add({
+          name: "뚠빵이 스프라이트",
+          position: startPos,
+          billboard: {
+            image: makePigSpriteCanvas(),
+            width: 190, height: 154,
+            heightReference: C.HeightReference.NONE,
+            verticalOrigin: C.VerticalOrigin.BOTTOM,
+            horizontalOrigin: C.HorizontalOrigin.CENTER,
+            disableDepthTestDistance: Number.POSITIVE_INFINITY,
+            show: true
+          }
+        });
+        try { billboardEntity.billboard.disableDepthTestDistance = Number.POSITIVE_INFINITY; } catch (e) { /* set above */ }
+        pigParts.push({ entity: billboardEntity, f: 0, r: 0, u: 0, orient: "none", bounceK: 1 });
+        billboardReady = true;
+      } catch (e) {
+        billboardEntity = null;
+        diag("뚠빵이 billboard 스프라이트 생성 실패: " +
+          sanitize(e && e.message ? e.message : String(e)) +
+          " · 3D 프리미티브만으로 표시합니다.");
+      }
+
+      // name label above the head (ear top is ~21m over the feet),
+      // always readable through buildings
       playerEntity = viewer.entities.add({
         name: "뚠빵이",
         position: startPos,
         label: {
           text: "뚠빵이",
-          font: "bold 20px sans-serif",
+          font: "bold 24px sans-serif",
           fillColor: C.Color.WHITE,
           outlineColor: C.Color.fromCssColorString("#8a2c47"),
           outlineWidth: 5,
           style: C.LabelStyle.FILL_AND_OUTLINE,
           heightReference: C.HeightReference.NONE,
+          verticalOrigin: C.VerticalOrigin.BOTTOM,
+          pixelOffset: new C.Cartesian2(0, -6),
           disableDepthTestDistance: Number.POSITIVE_INFINITY,
-          scaleByDistance: new C.NearFarScalar(80, 1.1, 2200, 0.55)
+          scaleByDistance: new C.NearFarScalar(120, 1.15, 2500, 0.55),
+          show: true
         }
       });
-      pigParts.push({ entity: playerEntity, f: 0, r: 0, u: 10.6, orient: "none", bounceK: 0.6 });
+      pigParts.push({ entity: playerEntity, f: 0, r: 0, u: 24, orient: "none", bounceK: 0.6 });
 
       beaconEntity = viewer.entities.add({
         name: "두정역",
@@ -1374,24 +1626,42 @@
           disableDepthTestDistance: Number.POSITIVE_INFINITY
         }
       });
+      // 두정동 중심 marker: pink ring (the old yellow dot is gone).
+      // A 3D ellipse ring on the ground plus a depth-test-off billboard
+      // ring at character height, so the ring itself is always visible.
+      centerRingEntity = viewer.entities.add({
+        name: "두정동 중심 링",
+        position: C.Cartesian3.fromDegrees(CENTER.lon, CENTER.lat, groundH + 2),
+        ellipse: {
+          semiMajorAxis: 17, semiMinorAxis: 17,
+          material: col("#ff7d9c", 0.12), outline: true,
+          outlineColor: col("#ff7d9c"), outlineWidth: 4,
+          heightReference: C.HeightReference.NONE, show: true
+        }
+      });
+      try { centerRingEntity.ellipse.disableDepthTestDistance = Number.POSITIVE_INFINITY; } catch (e) { /* optional */ }
       centerEntity = viewer.entities.add({
         name: "두정동 중심",
-        position: C.Cartesian3.fromDegrees(CENTER.lon, CENTER.lat, groundH + 4),
-        point: {
-          pixelSize: 13,
-          color: col("#ffc857"),
-          outlineColor: C.Color.WHITE, outlineWidth: 2,
-          disableDepthTestDistance: Number.POSITIVE_INFINITY
+        position: C.Cartesian3.fromDegrees(CENTER.lon, CENTER.lat, groundH + PIG_LIFT + 2),
+        billboard: {
+          image: makeRingSpriteCanvas(),
+          width: 124, height: 50,
+          heightReference: C.HeightReference.NONE,
+          verticalOrigin: C.VerticalOrigin.CENTER,
+          horizontalOrigin: C.HorizontalOrigin.CENTER,
+          disableDepthTestDistance: Number.POSITIVE_INFINITY,
+          show: true
         },
         label: {
           text: "두정동 중심",
           font: "bold 14px sans-serif",
           fillColor: C.Color.WHITE,
-          outlineColor: C.Color.fromCssColorString("#6b4a00"),
+          outlineColor: C.Color.fromCssColorString("#8a2c47"),
           outlineWidth: 4,
           style: C.LabelStyle.FILL_AND_OUTLINE,
-          pixelOffset: new C.Cartesian2(0, -26),
-          disableDepthTestDistance: Number.POSITIVE_INFINITY
+          pixelOffset: new C.Cartesian2(0, 34),
+          disableDepthTestDistance: Number.POSITIVE_INFINITY,
+          show: true
         }
       });
 
@@ -1401,9 +1671,24 @@
       swoopPending = true;
       sampleGround(performance.now(), true);
       syncEntities(performance.now());
-      diag("뚠빵이 3D 캐릭터 생성 성공 · 부품 " + pigParts.length +
-        "개 (몸통·머리·코·귀·눈·다리 4개·말린 꼬리·그림자·위치 링·이름표) · viewer=" +
-        viewerSource + " · 몸길이 약 7m 스케일");
+      diag("뚠빵이 캐릭터 생성 성공 · 부품 " + pigParts.length +
+        "개 (몸통·머리·코·귀·눈·다리 4개·말린 꼬리·빛줄기·그림자·분홍 위치 링·이름표" +
+        (billboardReady ? "·billboard 스프라이트" : "") + ")" +
+        " · billboard 생성: " + (billboardReady
+          ? "예 (캔버스 아기돼지 스프라이트, 화면 고정 190×154px, depthTest 비활성화)"
+          : "아니오") +
+        " · 몸길이 약 20m (스케일 " + PIG_SCALE + "배)" +
+        " · 지면 고도 약 " + groundH.toFixed(1) + "m" +
+        (groundSampled ? " (샘플링됨)" : " (샘플링 전 기본값)") +
+        " · 캐릭터 발 고도 약 " + (groundH + PIG_LIFT).toFixed(1) +
+        "m (지면보다 " + PIG_LIFT + "m 위)" +
+        " · 몸통 중심 고도 약 " + (groundH + PIG_LIFT + 3.5 * PIG_SCALE).toFixed(1) + "m" +
+        " · 이름표 고도 약 " + (groundH + PIG_LIFT + 24).toFixed(1) + "m (머리 위)" +
+        " · 핵심 부품 depthTest 비활성화(disableDepthTestDistance=∞) 적용" +
+        " · 두정동 중심 마커: 노란 점 → 분홍 링으로 교체" +
+        " · viewer=" + viewerSource);
+      applyQuality(isMovingNow, true);
+      fetchSupplemental(true);
       if (pigRetryCount > 0){
         toast("<b>뚠빵이</b>가 지도 위에 나타났어요. 화면 가운데 분홍 아기돼지를 움직여 보세요!", 4600);
       }
@@ -1439,10 +1724,10 @@
 
     var bounce = reducedMotion ? 0
       : moveBlend > 0.02
-        ? Math.abs(Math.sin(movePhase)) * 0.55 * moveBlend
-        : Math.sin(nowMs * 0.0021) * 0.07;     // idle breathing
-    var headNod = reducedMotion ? 0 : Math.sin(movePhase * 2) * 0.14 * moveBlend;
-    var earFlop = reducedMotion ? 0 : Math.sin(movePhase * 2 - 0.7) * 0.2 * moveBlend;
+        ? Math.abs(Math.sin(movePhase)) * 0.55 * PIG_SCALE * moveBlend
+        : Math.sin(nowMs * 0.0021) * 0.07 * PIG_SCALE;     // idle breathing
+    var headNod = reducedMotion ? 0 : Math.sin(movePhase * 2) * 0.14 * PIG_SCALE * moveBlend;
+    var earFlop = reducedMotion ? 0 : Math.sin(movePhase * 2 - 0.7) * 0.2 * PIG_SCALE * moveBlend;
 
     // ENU basis in ECEF, computed once per frame at the player position
     var centerPos = C.Cartesian3.fromDegrees(player.lon, player.lat, groundH);
@@ -1477,8 +1762,8 @@
       if (part.legPhase !== undefined){
         var ph = movePhase + part.legPhase;
         swingAngle = Math.sin(ph) * 0.5 * moveBlend;
-        f += Math.sin(ph) * 0.85 * moveBlend;
-        u += Math.max(0, Math.cos(ph)) * 0.42 * moveBlend;
+        f += Math.sin(ph) * 0.85 * PIG_SCALE * moveBlend;
+        u += Math.max(0, Math.cos(ph)) * 0.42 * PIG_SCALE * moveBlend;
       }
       if (part.headPart){
         f += headNod;
@@ -1486,14 +1771,16 @@
       }
       if (part.earSide !== undefined) u += earFlop;
       if (part.tailIndex !== undefined && !reducedMotion){
-        r += Math.sin(nowMs * 0.006 + part.tailIndex * 0.9) * 0.16 * (0.35 + moveBlend);
-        u += Math.cos(nowMs * 0.006 + part.tailIndex * 0.9) * 0.07 * (0.35 + moveBlend);
+        r += Math.sin(nowMs * 0.006 + part.tailIndex * 0.9) * 0.16 * PIG_SCALE * (0.35 + moveBlend);
+        u += Math.cos(nowMs * 0.006 + part.tailIndex * 0.9) * 0.07 * PIG_SCALE * (0.35 + moveBlend);
       }
       var northM = cosT * f - sinT * r;
       var eastM = sinT * f + cosT * r;
       var lat = player.lat + northM / 111320;
       var lon = player.lon + eastM / (111320 * Math.cos(player.lat * Math.PI / 180));
-      var height = groundH + 0.15 + (part.fixed ? 0 : player.alt) + u + bounce * part.bounceK;
+      // Feet float PIG_LIFT metres above sampled ground so the body can
+      // never sink into terrain or a building volume.
+      var height = groundH + PIG_LIFT + 0.15 + (part.fixed ? 0 : player.alt) + u + bounce * part.bounceK;
       part.entity.position = C.Cartesian3.fromDegrees(lon, lat, height);
 
       if (part.orient === "body"){
@@ -1525,6 +1812,7 @@
 
   function flyCameraTo(lat, lon, height, pitchDeg){
     if (!viewer || !window.Cesium) return false;
+    if (!insideCheonan(lat, lon)){ boundaryNotice(); return false; }
     var C = window.Cesium;
     viewer.camera.flyTo({
       destination: C.Cartesian3.fromDegrees(lon, lat, height),
@@ -1541,8 +1829,8 @@
   function updateFollowCamera(dt){
     if (!mapReady || !viewer || !window.Cesium || !follow) return;
     var C = window.Cesium;
-    var back = 62;                       // close enough that the pig fills the center
-    var targetH = groundH + 36 + player.alt * 0.5;
+    var back = 92;                       // far enough that the ~20m pig + sprite fit the center
+    var targetH = groundH + 56 + player.alt * 0.5;
     var rad = camHeading * Math.PI / 180;
     var camLat = player.lat - Math.cos(rad) * back / 111320;
     var camLon = player.lon - Math.sin(rad) * back / (111320 * Math.cos(player.lat * Math.PI / 180));
@@ -1560,12 +1848,306 @@
         destination: C.Cartesian3.fromDegrees(camState.lon, camState.lat, camState.h),
         orientation: {
           heading: C.Math.toRadians(camHeading),
-          pitch: C.Math.toRadians(-31),  // pig sits just above screen center
+          pitch: C.Math.toRadians(-30),  // pig sits just above screen center
           roll: 0
         }
       });
     }catch(e){ /* camera not ready yet */ }
   }
+
+  /* ---------------- map quality (sharpness vs performance) ----------------
+     Lower maximumScreenSpaceError = sharper tiles. While moving we relax
+     it for smooth motion; once stopped we tighten it so high-resolution
+     tiles stream in and the blurry look clears up. */
+  var QUALITY = {
+    sharp:    { label: "선명", tileSSE: [6, 13],  globeSSE: [1.0, 1.7], cache: 1200, resCap: 2,   foveated: [false, true] },
+    balanced: { label: "균형", tileSSE: [10, 16], globeSSE: [1.5, 2.2], cache: 800,  resCap: 1.5, foveated: [true, true] },
+    fast:     { label: "빠름", tileSSE: [18, 28], globeSSE: [2.5, 3.5], cache: 400,  resCap: 1,   foveated: [true, true] }
+  };
+  function applyQuality(moving, logIt){
+    if (!viewer || !window.Cesium) return 0;
+    var q = QUALITY[qualityPreset] || QUALITY.balanced;
+    var idx = moving ? 1 : 0;
+    var tilesets = 0;
+    try {
+      var prims = viewer.scene.primitives;
+      for (var i = 0; i < prims.length; i++){
+        var p = prims.get(i);
+        if (!p || p.maximumScreenSpaceError === undefined) continue;
+        tilesets++;
+        try { p.maximumScreenSpaceError = q.tileSSE[idx]; } catch (e) { /* read-only */ }
+        try { p.tileCacheSize = q.cache; } catch (e) { /* newer Cesium */ }
+        try { p.cacheBytes = q.cache * 512 * 1024; } catch (e) { /* older Cesium */ }
+        try { p.maximumMemoryUsage = Math.round(q.cache * 0.5); } catch (e) { /* older Cesium */ }
+        try { p.preloadAncestors = true; } catch (e) { /* optional */ }
+        try { p.preloadSiblings = true; } catch (e) { /* optional */ }
+        try { p.foveatedScreenSpaceError = q.foveated[idx]; } catch (e) { /* optional */ }
+        try { p.foveatedConeSize = 0.1; } catch (e) { /* optional */ }
+        try { p.foveatedMinimumScreenSpaceErrorRelaxation = moving ? 0.0 : 0.0; } catch (e) { /* optional */ }
+        try { p.dynamicScreenSpaceError = false; } catch (e) { /* optional */ }
+      }
+    } catch (e) { /* primitives not ready */ }
+    try {
+      viewer.scene.globe.maximumScreenSpaceError = q.globeSSE[idx];
+      viewer.scene.globe.tileCacheSize = q.cache;
+      viewer.scene.globe.preloadAncestors = true;
+      viewer.scene.globe.preloadSiblings = true;
+    } catch (e) { /* globe not ready */ }
+    try {
+      viewer.resolutionScale = Math.min(window.devicePixelRatio || 1, q.resCap);
+    } catch (e) { /* optional */ }
+    try {
+      if (viewer.scene.postProcessStages && viewer.scene.postProcessStages.fxaa){
+        viewer.scene.postProcessStages.fxaa.enabled = qualityPreset !== "fast";
+      }
+    } catch (e) { /* optional */ }
+    qualityMoving = moving;
+    qualityTilesetCount = tilesets;
+    if (logIt){
+      diag("지도 품질 적용: " + q.label + " · 상태 " + (moving ? "이동 중(성능 우선)" : "정지(선명 우선)") +
+        " · 3D타일 maximumScreenSpaceError=" + q.tileSSE[idx] +
+        " · 지구본 maximumScreenSpaceError=" + q.globeSSE[idx] +
+        " · tileCacheSize=" + q.cache +
+        " · preloadAncestors/preloadSiblings=켜짐" +
+        " · foveatedScreenSpaceError=" + (q.foveated[idx] ? "켜짐" : "꺼짐") +
+        " · 해상도 스케일=" + (viewer.resolutionScale ? viewer.resolutionScale.toFixed(2) : "?") +
+        " · 적용된 3D타일셋 " + tilesets + "개");
+    }
+    return tilesets;
+  }
+  function setQuality(preset, silent){
+    if (!QUALITY[preset]) return;
+    qualityPreset = preset;
+    var btns = document.querySelectorAll("[data-quality]");
+    for (var i = 0; i < btns.length; i++){
+      btns[i].setAttribute("aria-pressed",
+        btns[i].getAttribute("data-quality") === preset ? "true" : "false");
+    }
+    if (mapReady && viewer) applyQuality(isMovingNow, true);
+    else diag("지도 품질 선택: " + QUALITY[preset].label + " (지도가 열리면 적용돼요)");
+    if (!silent){
+      toast("지도 품질을 <b>" + QUALITY[preset].label + "</b>으로 바꿨어요." +
+        (preset === "sharp" ? " 멈추면 더 선명해져요." : ""));
+    }
+  }
+  (function bindQuality(){
+    var btns = document.querySelectorAll("[data-quality]");
+    for (var i = 0; i < btns.length; i++){
+      (function(btn){
+        btn.addEventListener("click", function(){
+          setQuality(btn.getAttribute("data-quality"));
+        });
+      })(btns[i]);
+    }
+  })();
+
+  /* ---------------- supplemental buildings (LT_C_SPBD) ----------------
+     Where the photoreal 3D has no building, stand up a translucent mass
+     from the VWorld 2D data API: footprint outline + ground floors
+     (gro_flo_co) x 3m. Any failure is logged (key masked) and the game
+     keeps running. */
+  function clearSupplemental(){
+    if (viewer){
+      for (var i = 0; i < suppEntities.length; i++){
+        try { viewer.entities.remove(suppEntities[i]); } catch (e) { /* already gone */ }
+      }
+    }
+    suppEntities = [];
+  }
+  function suppRingPositions(ring){
+    var flat = [];
+    var step = ring.length > 160 ? Math.ceil(ring.length / 160) : 1;
+    for (var i = 0; i < ring.length; i += step){
+      var pt = ring[i];
+      if (!pt || pt.length < 2) continue;
+      flat.push(pt[0], pt[1]);
+    }
+    return flat;
+  }
+  function renderSupplemental(features, centerLat, centerLon){
+    var C = window.Cesium;
+    var masses = [];
+    var defaultedFloors = 0;
+    features.forEach(function(f){
+      if (!f || !f.geometry) return;
+      var props = f.properties || {};
+      var floors = parseInt(props.gro_flo_co || props.GRO_FLO_CO || props.groFloCo, 10);
+      if (!isFinite(floors) || floors < 1){ floors = 2; defaultedFloors++; }
+      if (floors > 40) floors = 40;
+      var polys = f.geometry.type === "Polygon" ? [f.geometry.coordinates]
+        : f.geometry.type === "MultiPolygon" ? f.geometry.coordinates : [];
+      polys.forEach(function(poly){
+        if (!poly || !poly[0] || poly[0].length < 4) return;
+        var ring = poly[0];
+        var flat = suppRingPositions(ring);
+        if (flat.length < 8) return;
+        var cLat = 0, cLon = 0, n = 0;
+        for (var i = 0; i < ring.length; i++){
+          if (ring[i] && ring[i].length >= 2){ cLon += ring[i][0]; cLat += ring[i][1]; n++; }
+        }
+        if (!n) return;
+        masses.push({
+          flat: flat, floors: floors,
+          dist: distM(centerLat, centerLon, cLat / n, cLon / n),
+          name: props.buld_nm || props.BULD_NM || ""
+        });
+      });
+    });
+    masses.sort(function(a, b){ return a.dist - b.dist; });
+    if (masses.length > 350) masses = masses.slice(0, 350);
+    clearSupplemental();
+    var base = groundH - 2;
+    masses.forEach(function(m){
+      try {
+        var entity = viewer.entities.add({
+          name: "보완 건물" + (m.name ? " · " + m.name : "") + " (" + m.floors + "층)",
+          polygon: {
+            hierarchy: new C.PolygonHierarchy(C.Cartesian3.fromDegreesArray(m.flat)),
+            height: base,
+            extrudedHeight: base + m.floors * 3,
+            material: C.Color.fromCssColorString("#8fb8d8").withAlpha(0.45),
+            outline: true,
+            outlineColor: C.Color.fromCssColorString("#eaf6ff").withAlpha(0.85),
+            outlineWidth: 1,
+            closeTop: true, closeBottom: true, show: true
+          }
+        });
+        suppEntities.push(entity);
+      } catch (e) { /* skip one bad footprint, keep the rest */ }
+    });
+    suppCenter = { lat: centerLat, lon: centerLon };
+    diag("보완 건물 생성 완료: 건물 " + features.length + "건 중 매스 " +
+      suppEntities.length + "개 (지상층수×3m, 반투명) · 층수 정보 없어 2층으로 처리 " +
+      defaultedFloors + "건 · 기준 고도 약 " + base.toFixed(1) + "m");
+  }
+  function suppFail(reason){
+    suppFetching = false;
+    diag("보완 건물 불러오기 실패: " + sanitize(reason) +
+      " · 게임은 그대로 계속돼요. (키 " + maskKey(currentKey) + ", domain=utaegram.github.io)");
+  }
+  function fetchSupplemental(force){
+    if (!suppEnabled || !mapReady || !viewer || !window.Cesium || suppFetching) return;
+    var key = currentKey || cleanKey(els.apiKey.value);
+    if (!key){
+      diag("보완 건물: 인증키가 없어 건너뜁니다.");
+      return;
+    }
+    var now = Date.now();
+    if (!force && now - suppLastTry < (suppCenter ? 8000 : 60000)) return;
+    suppLastTry = now;
+    suppFetching = true;
+    var centerLat = player.lat, centerLon = player.lon;
+    var radiusM = 400;
+    var dLat = radiusM / 111320;
+    var dLon = radiusM / (111320 * Math.cos(centerLat * Math.PI / 180));
+    var box = "BOX(" + (centerLon - dLon).toFixed(6) + "," + (centerLat - dLat).toFixed(6) +
+      "," + (centerLon + dLon).toFixed(6) + "," + (centerLat + dLat).toFixed(6) + ")";
+    var url = "https://api.vworld.kr/req/data?service=data&request=GetFeature" +
+      "&data=LT_C_SPBD&key=" + encodeURIComponent(key) +
+      "&domain=utaegram.github.io&format=json&geometry=true&attribute=true" +
+      "&crs=EPSG:4326&size=500&page=1&geomFilter=" + encodeURIComponent(box);
+    diag("보완 건물 요청: LT_C_SPBD · 중심 " + centerLat.toFixed(5) + ", " +
+      centerLon.toFixed(5) + " · 반경 " + radiusM + "m · domain=utaegram.github.io · 키 " +
+      maskKey(key));
+    function handleData(data, via){
+      suppFetching = false;
+      var features = null;
+      var status = data && data.response && data.response.status;
+      if (data && data.response && data.response.result &&
+          data.response.result.featureCollection){
+        features = data.response.result.featureCollection.features;
+      } else if (data && data.features){
+        features = data.features;
+      }
+      if (!features){
+        var errText = "";
+        try {
+          errText = (data.response.error && (data.response.error.text || data.response.error.code)) || "";
+        } catch (e) { /* shape differs */ }
+        suppFail("응답에 건물 데이터가 없어요" +
+          (status ? " (status=" + status + ")" : "") +
+          (errText ? " · 브이월드 오류: " + errText : "") + " · via=" + via);
+        return;
+      }
+      diag("보완 건물 응답 수신 (" + via + "): 건물 " + features.length + "건");
+      try {
+        renderSupplemental(features, centerLat, centerLon);
+      } catch (e) {
+        suppFail("건물 매스 생성 중 오류: " + (e && e.message ? e.message : String(e)));
+      }
+    }
+    function tryJsonp(){
+      var cbName = "__vworldSupp" + Math.floor(Math.random() * 1e9);
+      var script = document.createElement("script");
+      var done = false;
+      var timer = setTimeout(function(){
+        finish();
+        suppFail("JSONP 응답이 12초 안에 오지 않았어요 (CORS·네트워크·키·도메인 확인 필요)");
+      }, 12000);
+      function finish(){
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+        if (script.parentNode) script.parentNode.removeChild(script);
+      }
+      window[cbName] = function(data){ finish(); handleData(data, "JSONP"); };
+      script.src = url + "&callback=" + cbName;
+      script.referrerPolicy = "unsafe-url";
+      script.onerror = function(){
+        finish();
+        suppFail("JSONP 스크립트 로드 실패 (네트워크·차단·키·도메인 확인 필요)");
+      };
+      document.head.appendChild(script);
+      diag("보완 건물: fetch가 막혀 JSONP로 다시 요청합니다.");
+    }
+    if (!window.fetch){ tryJsonp(); return; }
+    var abortTimer = null;
+    var options = { method: "GET", cache: "no-store", credentials: "omit", referrerPolicy: "unsafe-url" };
+    if (window.AbortController){
+      var controller = new AbortController();
+      options.signal = controller.signal;
+      abortTimer = setTimeout(function(){ try { controller.abort(); } catch (e) { /* ignore */ } }, 12000);
+    }
+    fetch(url, options).then(function(res){
+      return res.text().then(function(text){
+        if (abortTimer) clearTimeout(abortTimer);
+        if (!res.ok){
+          suppFail("HTTP " + res.status + " " + (res.statusText || "") +
+            " · 응답 첫 200자: " + text.slice(0, 200));
+          return;
+        }
+        var data;
+        try { data = JSON.parse(text); }
+        catch (e) {
+          suppFail("응답이 JSON이 아니에요 · 첫 200자: " + text.slice(0, 200));
+          return;
+        }
+        handleData(data, "fetch");
+      });
+    }).catch(function(e){
+      if (abortTimer) clearTimeout(abortTimer);
+      diag("보완 건물 fetch 실패 (" + sanitize(e && e.message ? e.message : String(e)) +
+        ") · JSONP로 재시도합니다.");
+      tryJsonp();
+    });
+  }
+  $("suppBtn").addEventListener("click", function(){
+    suppEnabled = !suppEnabled;
+    this.setAttribute("aria-pressed", suppEnabled ? "true" : "false");
+    this.textContent = suppEnabled
+      ? "보완 건물 켜짐 · 실사 3D 없는 건물 채우기"
+      : "보완 건물 꺼짐 · 눌러서 켜기";
+    diag("보완 건물 토글: " + (suppEnabled ? "켜짐" : "꺼짐"));
+    if (suppEnabled){
+      if (mapReady) fetchSupplemental(true);
+      else toast("보완 건물을 켰어요. 실사 지도가 열리면 주변 건물을 채워요.");
+    } else {
+      clearSupplemental();
+      suppCenter = null;
+      toast("보완 건물을 껐어요.");
+    }
+  });
 
   /* ---------------- controls ---------------- */
   var keys = {};
@@ -1778,6 +2360,30 @@
     ctx.beginPath(); ctx.moveTo(0, -15); ctx.lineTo(10, 11); ctx.lineTo(0, 5); ctx.lineTo(-10, 11); ctx.closePath(); ctx.fill();
     ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.stroke();
     ctx.restore();
+    // Cheonan-si range inset: whole-city polygon with the player inside,
+    // so the play boundary is always visible next to the local view.
+    var ix = 8, iy = 8, iw = 92, ih = 76;
+    ctx.fillStyle = "rgba(8,16,27,.88)";
+    ctx.fillRect(ix, iy, iw, ih);
+    ctx.strokeStyle = "rgba(148,184,220,.5)"; ctx.lineWidth = 2;
+    ctx.strokeRect(ix, iy, iw, ih);
+    function BX(lon){ return ix + 6 + (lon - CHEONAN_BOX.minLon) / (CHEONAN_BOX.maxLon - CHEONAN_BOX.minLon) * (iw - 12); }
+    function BY(lat){ return iy + ih - 16 - (lat - CHEONAN_BOX.minLat) / (CHEONAN_BOX.maxLat - CHEONAN_BOX.minLat) * (ih - 24); }
+    ctx.beginPath();
+    CHEONAN_POLY.forEach(function(pt, idx){
+      if (idx === 0) ctx.moveTo(BX(pt[0]), BY(pt[1]));
+      else ctx.lineTo(BX(pt[0]), BY(pt[1]));
+    });
+    ctx.closePath();
+    ctx.fillStyle = "rgba(55,213,232,.16)"; ctx.fill();
+    ctx.strokeStyle = "#37d5e8"; ctx.lineWidth = 2.5; ctx.stroke();
+    ctx.fillStyle = "#ffc857";
+    ctx.beginPath(); ctx.arc(BX(CENTER.lon), BY(CENTER.lat), 3.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#ff7d9c";
+    ctx.beginPath(); ctx.arc(BX(player.lon), BY(player.lat), 5, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = "#e8f1fa"; ctx.font = "bold 17px sans-serif"; ctx.textAlign = "left";
+    ctx.fillText("천안시 범위", ix + 7, iy + ih - 5);
   }
 
   /* ---------------- shell pig (pre-map) ---------------- */
@@ -1841,7 +2447,42 @@
 
       syncEntities(now);
       updateFollowCamera(dt);
+      enforceCameraBounds();
       updateShellPig(now);
+
+      if (mapReady && viewer){
+        // Dynamic quality: performance while moving, sharpness once
+        // stopped for a moment so high-resolution tiles stream in.
+        var movingNow = isMovingNow || !!rotHeld;
+        if (movingNow) stoppedSince = 0;
+        else if (!stoppedSince) stoppedSince = now;
+        var wantMoving = movingNow || (now - stoppedSince < 800);
+        if (now - lastQualityCheck > 1500){
+          lastQualityCheck = now;
+          var tileCount = 0;
+          try {
+            var prims = viewer.scene.primitives;
+            for (var pi = 0; pi < prims.length; pi++){
+              var pp = prims.get(pi);
+              if (pp && pp.maximumScreenSpaceError !== undefined) tileCount++;
+            }
+          } catch (e) { /* primitives not ready */ }
+          if (tileCount !== qualityTilesetCount){
+            applyQuality(wantMoving, qualityTilesetCount < 0);
+          } else if (wantMoving !== qualityMoving){
+            applyQuality(wantMoving, false);
+          }
+        } else if (!wantMoving && qualityMoving){
+          applyQuality(false, false);
+        }
+        // Supplemental buildings follow the player in 180m steps.
+        if (suppEnabled && !suppFetching){
+          if (!suppCenter) fetchSupplemental(false);
+          else if (distM(player.lat, player.lon, suppCenter.lat, suppCenter.lon) > 180){
+            fetchSupplemental(false);
+          }
+        }
+      }
 
       hudTick += dt;
       if (hudTick > 0.12){
