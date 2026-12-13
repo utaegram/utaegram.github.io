@@ -736,6 +736,20 @@ Builder.prototype.quad=function(a,b,c,d,uvs,color){ /* a-b-c-d around */
   this.tri(a,b,c,uvs?[uvs[0],uvs[1],uvs[2]]:null,color);
   this.tri(a,c,d,uvs?[uvs[0],uvs[2],uvs[3]]:null,color);
 };
+/* quad with per-vertex normals: a sloped deck ribbon shaded with one flat
+   normal per segment bands like a staircase; smooth vertex normals make
+   the ramp read (and light) as one continuous slope */
+Builder.prototype.quadN=function(a,b,c,d,uvs,color,na,nb,nc,nd){
+  var pts=[a,b,c,a,c,d],nors=[na,nb,nc,na,nc,nd];
+  var uvIdx=[0,1,2,0,2,3];
+  for(var i=0;i<6;i++){
+    this.pos.push(pts[i][0],pts[i][1],pts[i][2]);
+    this.nor.push(nors[i][0],nors[i][1],nors[i][2]);
+    this.uv.push(uvs?uvs[uvIdx[i]][0]:0,uvs?uvs[uvIdx[i]][1]:0);
+    this.col.push(color.r,color.g,color.b);
+  }
+  this.idx.push(this.n,this.n+1,this.n+2,this.n+3,this.n+4,this.n+5);this.n+=6;
+};
 /* rotated box: centre, size, yaw around Y */
 Builder.prototype.box=function(cx,cy,cz,sx,sy,sz,color,rotY){
   var c=Math.cos(rotY||0),s=Math.sin(rotY||0);
@@ -1476,17 +1490,26 @@ function nearestOnLine(x,z,pts){
   }
   return best;
 }
-/* ribbon through samples that already carry .h heights */
+/* ribbon through samples that already carry .h heights. Vertex normals
+   come from the profile slope at each sample (central difference), so a
+   ramp shades as one smooth slope instead of flat 4m steps. */
 function ribbonSamples(builder,samples,width,color,uvScale,flip){
   var s=uvScale||8;
+  var nors=samples.map(function(sm,i){
+    var p=samples[Math.max(0,i-1)],q=samples[Math.min(samples.length-1,i+1)];
+    var slope=(q.d>p.d)?(q.h-p.h)/(q.d-p.d):0;
+    var nx=-sm.dx*slope,ny=1,nz=-sm.dz*slope;
+    var l=Math.hypot(nx,ny,nz)||1,sgn=flip?-1:1;
+    return [nx/l*sgn,ny/l*sgn,nz/l*sgn];
+  });
   for(var i=0;i<samples.length-1;i++){
     var a=samples[i],b=samples[i+1];
     var anx=-a.dz*width/2,anz=a.dx*width/2,bnx=-b.dz*width/2,bnz=b.dx*width/2;
     var A=[a.x-anx,a.h,a.z-anz],B=[a.x+anx,a.h,a.z+anz],
         C=[b.x+bnx,b.h,b.z+bnz],D=[b.x-bnx,b.h,b.z-bnz];
     var uvs=[[0,a.d/s],[width/s,a.d/s],[width/s,b.d/s],[0,b.d/s]];
-    if(!flip)builder.quad(A,B,C,D,uvs,color);
-    else builder.quad(B,A,D,C,[uvs[1],uvs[0],uvs[3],uvs[2]],color);
+    if(!flip)builder.quadN(A,B,C,D,uvs,color,nors[i],nors[i],nors[i+1],nors[i+1]);
+    else builder.quadN(B,A,D,C,[uvs[1],uvs[0],uvs[3],uvs[2]],color,nors[i],nors[i],nors[i+1],nors[i+1]);
   }
 }
 function ribbonProfile(builder,samples,width,heightFn,color,uvScale,flip){
@@ -1753,7 +1776,9 @@ function ribbonProfile(builder,samples,width,heightFn,color,uvScale,flip){
     var foot=r.k===0;
     var hFn=deckProfile(r);
     r._hFn=hFn;
-    var samples=sampleLine(simplifyLine(r.p,0.35),foot?3.5:4);
+    /* dense samples: at 4m the piecewise-linear deck read as stairs and
+       the height/pitch kinked at every joint while driving */
+    var samples=sampleLine(simplifyLine(r.p,0.35),foot?1.5:1.8);
     samples.forEach(function(sm){sm.h=hFn(sm.d);});
     var topW=foot?r.w+0.7:(r._dujeong?17.6:roadEffW(r));
     var deckW=topW+(foot?0.5:0.8),girder=foot?0.72:1.15;
@@ -1765,6 +1790,12 @@ function ribbonProfile(builder,samples,width,heightFn,color,uvScale,flip){
           return {x:sm.x+(-sm.dz)*off,z:sm.z+sm.dx*off,d:sm.d,dx:sm.dx,dz:sm.dz,h:sm.h+0.13};
         });
         ribbonSamples(deckWalkB,ws,2.1,new THREE.Color(0xc4a58c),2.6,false);
+        /* 보도 띠도 설 수 있는 면이다 (차도보다 0.13 높음) */
+        for(var wk=0;wk<ws.length-1;wk++){
+          bridgeSegs.push({ax:ws[wk].x,az:ws[wk].z,bx:ws[wk+1].x,bz:ws[wk+1].z,
+            w:2.1,hA:ws[wk].h,hB:ws[wk+1].h,hFn:hFn,dA:ws[wk].d,dB:ws[wk+1].d,hOff:0.13,
+            nw:Math.abs((ws[wk].x+ws[wk+1].x)/2)<32});
+        }
       });
     }else{
       ribbonSamples(foot?deckWalkB:roadB,samples,topW,foot?PATH:ASPH,foot?2.6:9,false);
@@ -1839,8 +1870,10 @@ function ribbonProfile(builder,samples,width,heightFn,color,uvScale,flip){
       }
     }
     for(var k=0;k<samples.length-1;k++){
+      /* hFn+dA/dB: ground height evaluates the exact continuous ramp
+         profile, not a per-segment constant/linear step */
       bridgeSegs.push({ax:samples[k].x,az:samples[k].z,bx:samples[k+1].x,bz:samples[k+1].z,
-        w:topW,hA:samples[k].h,hB:samples[k+1].h,
+        w:topW,hA:samples[k].h,hB:samples[k+1].h,hFn:hFn,dA:samples[k].d,dB:samples[k+1].d,
         nw:!!(r._dujeong&&Math.abs((samples[k].x+samples[k+1].x)/2)<32)});
     }
     if(r._dujeong){
@@ -1888,16 +1921,19 @@ function ribbonProfile(builder,samples,width,heightFn,color,uvScale,flip){
   function buildWalkOnDeck(r){
     var veh=r._onDeck;
     if(!veh._hFn)veh._hFn=deckProfile(veh);
-    var samples=sampleLine(simplifyLine(r.p,0.35),4);
+    var samples=sampleLine(simplifyLine(r.p,0.35),1.8);
     samples.forEach(function(sm){
-      sm.h=veh._hFn(nearestOnLine(sm.x,sm.z,veh.p).d)+0.14;
+      sm.vd=nearestOnLine(sm.x,sm.z,veh.p).d;
+      sm.h=veh._hFn(sm.vd)+0.14;
     });
     r._hFn=function(d){
       var i=0;
       while(i<samples.length-2&&samples[i+1].d<d)i++;
       var a=samples[i],b=samples[Math.min(i+1,samples.length-1)];
       var t=b.d>a.d?clamp((d-a.d)/(b.d-a.d),0,1):0;
-      return lerp(a.h,b.h,t);
+      /* interpolate the position along the vehicle deck, then evaluate
+         its continuous profile -- not a linear blend of endpoint heights */
+      return veh._hFn(lerp(a.vd,b.vd,t))+0.14;
     };
     ribbonSamples(deckWalkB,samples,2.5,PATH,2.6,false);
     var under=samples.map(function(sm){
@@ -1918,7 +1954,8 @@ function ribbonProfile(builder,samples,width,heightFn,color,uvScale,flip){
     railing(samples,r._outer||1,1.32,1.05);
     for(var k=0;k<samples.length-1;k++){
       bridgeSegs.push({ax:samples[k].x,az:samples[k].z,bx:samples[k+1].x,bz:samples[k+1].z,
-        w:2.5,hA:samples[k].h,hB:samples[k+1].h});
+        w:2.5,hA:samples[k].h,hB:samples[k+1].h,
+        hFn:veh._hFn,dA:samples[k].vd,dB:samples[k+1].vd,hOff:0.14});
     }
   }
 
@@ -3126,7 +3163,14 @@ function updateCars(dt){
     var deckY=car.route.hFn?car.route.hFn(car.d):0;
     car.x=pt.x+rx*car.lane;car.z=pt.z+rz*car.lane;car.dx=dx;car.dz=dz;
     _cv.set(car.x,car.route.hFn?deckY+0.02:0.12,car.z);
-    _ce.set(0,Math.atan2(dx,dz)+Math.PI,0);_cq.setFromEuler(_ce);
+    /* ambient traffic tilts with the ramp too, smoothly */
+    var pitchT=0;
+    if(car.route.hFn){
+      var hAhead=car.route.hFn(car.d+2.2*car.dir),hBehind=car.route.hFn(car.d-2.2*car.dir);
+      pitchT=clamp(Math.atan2(hAhead-hBehind,4.4),-0.38,0.38);
+    }
+    car.pitch=damp(car.pitch||0,pitchT,8,dt);
+    _ce.set(car.pitch,Math.atan2(dx,dz)+Math.PI,0,'YXZ');_cq.setFromEuler(_ce);
     _cs.set(car.sx||1,car.sy||1,car.sz||1);
     _cm.compose(_cv,_cq,_cs);cars.mesh.setMatrixAt(i,_cm);
   });
@@ -3564,6 +3608,31 @@ function tryJump(){
   jumpBuffer=0.16; /* buffered: works while walking, running, or just landing */
 }
 
+/* deck height at parameter t along a segment: evaluate the deck's exact
+   continuous ramp profile (ramp01 curve) at the interpolated distance,
+   so height and slope change smoothly with no per-segment steps */
+function segHeight(s,t){
+  return s.hFn?s.hFn(lerp(s.dA,s.dB,t))+(s.hOff||0):lerp(s.hA,s.hB,t);
+}
+/* spatial index over bridgeSegs (built lazily, once decks exist): dense
+   1.8m segments would make every ground/collision query scan thousands */
+var bridgeGrid=null;
+function bridgeSegsNear(x,z){
+  if(!bridgeGrid){
+    bridgeGrid={};
+    bridgeSegs.forEach(function(s){
+      var half=s.w/2+1.2;
+      var x0=Math.floor((Math.min(s.ax,s.bx)-half)/40),x1=Math.floor((Math.max(s.ax,s.bx)+half)/40);
+      var z0=Math.floor((Math.min(s.az,s.bz)-half)/40),z1=Math.floor((Math.max(s.az,s.bz)+half)/40);
+      for(var cx=x0;cx<=x1;cx++)for(var cz=z0;cz<=z1;cz++){
+        var key=cx+','+cz;
+        (bridgeGrid[key]=bridgeGrid[key]||[]).push(s);
+      }
+    });
+  }
+  return bridgeGrid[Math.floor(x/40)+','+Math.floor(z/40)]||[];
+}
+
 /* ================= collision ================= */
 function collide(px,pz,py){
   for(var iter=0;iter<2;iter++){
@@ -3629,15 +3698,16 @@ function collideOnce(px,pz,py){
      crash. So: collect pushes, and drop them all if any segment under the
      probe point is at (about) the probe's own height = its surface. */
   var deckPush=null,onDeckSurface=false;
-  for(var di=0;di<bridgeSegs.length;di++){
-    var sg=bridgeSegs[di],half=sg.w/2;
+  var nearSegs=bridgeSegsNear(px,pz);
+  for(var di=0;di<nearSegs.length;di++){
+    var sg=nearSegs[di],half=sg.w/2;
     if(px<Math.min(sg.ax,sg.bx)-half-1||px>Math.max(sg.ax,sg.bx)+half+1||
        pz<Math.min(sg.az,sg.bz)-half-1||pz>Math.max(sg.az,sg.bz)+half+1)continue;
     var ddx=sg.bx-sg.ax,ddz=sg.bz-sg.az,LL=ddx*ddx+ddz*ddz||1;
     var tt=clamp(((px-sg.ax)*ddx+(pz-sg.az)*ddz)/LL,0,1);
     var qx=sg.ax+ddx*tt,qz=sg.az+ddz*tt;
     var dist=Math.hypot(px-qx,pz-qz);
-    var hh=lerp(sg.hA,sg.hB,tt);
+    var hh=segHeight(sg,tt);
     if(dist<half+R&&Math.abs(hh-py)<=0.68)onDeckSurface=true;
     if(dist<half+R&&hh>py+0.62&&hh<py+2.7&&!deckPush){
       var ox2=px-qx,oz2=pz-qz,ol2=Math.hypot(ox2,oz2);
@@ -3653,14 +3723,15 @@ function collideOnce(px,pz,py){
    walking UNDER an overpass does not snap the player on top of it. */
 function groundHeightAt(x,z,curY){
   var best=0;
-  for(var i=0;i<bridgeSegs.length;i++){
-    var s=bridgeSegs[i],half=s.w/2+0.3;
+  var segs=bridgeSegsNear(x,z);
+  for(var i=0;i<segs.length;i++){
+    var s=segs[i],half=s.w/2+0.3;
     if(x<Math.min(s.ax,s.bx)-half||x>Math.max(s.ax,s.bx)+half||
        z<Math.min(s.az,s.bz)-half||z>Math.max(s.az,s.bz)+half)continue;
     var dx=s.bx-s.ax,dz=s.bz-s.az,L=dx*dx+dz*dz||1;
     var t=clamp(((x-s.ax)*dx+(z-s.az)*dz)/L,0,1);
     if(Math.hypot(x-(s.ax+dx*t),z-(s.az+dz*t))>half)continue;
-    var h=lerp(s.hA,s.hB,t);
+    var h=segHeight(s,t);
     if(h<=curY+0.62&&h>best)best=h; /* step onto a ramp, never teleport up its side */
   }
   if(0.95<=curY+1.15){
@@ -3700,14 +3771,15 @@ function cameraBlocked(x,z,y){
     if(x>cb.x0&&x<cb.x1&&z>cb.z0&&z<cb.z1&&y>cb.y0&&y<cb.y1)return true;
   }
   /* deck slab + railing volume */
-  for(var k=0;k<bridgeSegs.length;k++){
-    var sg=bridgeSegs[k],half=sg.w/2+0.3;
+  var segs2=bridgeSegsNear(x,z);
+  for(var k=0;k<segs2.length;k++){
+    var sg=segs2[k],half=sg.w/2+0.3;
     if(x<Math.min(sg.ax,sg.bx)-half||x>Math.max(sg.ax,sg.bx)+half||
        z<Math.min(sg.az,sg.bz)-half||z>Math.max(sg.az,sg.bz)+half)continue;
     var dx=sg.bx-sg.ax,dz=sg.bz-sg.az,L=dx*dx+dz*dz||1;
     var t=clamp(((x-sg.ax)*dx+(z-sg.az)*dz)/L,0,1);
     if(Math.hypot(x-(sg.ax+dx*t),z-(sg.az+dz*t))>half)continue;
-    var h=lerp(sg.hA,sg.hB,t);
+    var h=segHeight(sg,t);
     /* The noise wall stands only at the deck EDGES. Treating the whole deck
        width as solid up to h+2.55 put the driver's own head "inside a wall",
        so the camera sweep stopped ~1m away and the character filled the
@@ -4610,6 +4682,7 @@ function enterVehicle(v){
   v.ai=null;
   if(v.driver)v.driver.visible=false;
   v.speed=clamp(v.speed*0.4,0,3);
+  v._gyPrev=undefined; /* fresh surface follow, no stale feedforward */
   player.grounded=true;player.vy=0;player.vx=0;player.vz=0;crouch=0;airBlend=0;
   player.x=v.x;player.z=v.z;player.y=v.y;player.heading=v.heading;
   camYaw=v.heading;camShake=0;
@@ -4768,13 +4841,19 @@ function driveStep(dt,f,r){
   if(gy<v.y-0.55){ /* drove off a deck edge: fall, don't float down */
     v.vy=(v.vy||0)-22*dt;v.y+=v.vy*dt;
     if(v.y<=gy){v.y=gy;v.vy=0;}
+    v._gyPrev=gy;
   }else{
     v.vy=0;
-    v.y=damp(v.y,gy,20,dt);               /* hug the deck/ramp surface */
-    if(Math.abs(gy-v.y)<0.015)v.y=gy;
+    /* Follow the (now continuous) surface: feed the surface's own rise/
+       fall straight through so the car neither sinks into an uphill nor
+       floats off a downhill, then exponentially settle any residual --
+       frame-rate independent, and no snap-to-ground 덜그럭 at joints. */
+    if(v._gyPrev!==undefined&&Math.abs(gy-v._gyPrev)<0.5)v.y+=gy-v._gyPrev;
+    v._gyPrev=gy;
+    v.y=damp(v.y,gy,16,dt);
   }
   var pitchTarget=clamp(Math.atan2(gyF-gyB,def.len*0.76),-0.38,0.38);
-  v.pitch=damp(v.pitch||0,pitchTarget,10,dt);
+  v.pitch=damp(v.pitch||0,pitchTarget,8,dt);
   v.roll=damp(v.roll||0,-v.steer*clamp(Math.abs(v.speed)/def.max,0,1)*(def.open?0.42:0.07),7,dt);
   vehTransform(v);
   v.wheels.forEach(function(w){
@@ -5079,7 +5158,8 @@ function updateWorld(dt){
         }
       }
     }
-    npc.y=groundHeightAt(npc.x,npc.z,npc.y+0.5);
+    var npcGy=groundHeightAt(npc.x,npc.z,npc.y+0.5);
+    npc.y=Math.abs(npcGy-npc.y)>0.5?npcGy:damp(npc.y,npcGy,14,dt);
     /* distance culling */
     var vis=distP<175;
     npc.mesh.group.visible=vis;
@@ -5229,7 +5309,10 @@ function step(dt){
       player.grounded=false;player.vy=0; /* walked off a deck edge */
     }else{
       if(player.groundY-player.y>0.45)landTimer=Math.max(landTimer,0.14);
-      player.y=player.groundY;
+      /* smooth height follow on ramps (frame-rate independent); only a
+         real step (platform, curb) snaps, small slope changes glide */
+      var dyG=player.groundY-player.y;
+      player.y=Math.abs(dyG)>0.4?player.groundY:damp(player.y,player.groundY,18,dt);
     }
   }else{
     coyote-=dt;
