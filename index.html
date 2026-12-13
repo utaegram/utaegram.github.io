@@ -242,6 +242,27 @@ var GOALS=[
   {x:-641,z:56,name:'두정동 중심',text:'미션 2 · 두정동 중심까지 이동하세요'}
 ];
 var BOUND_R=1150;
+/* Dual carriageways are mapped as two centrelines ~11m apart; the stored
+   width is the whole-road class width, so each carriageway ribbon must
+   be lane-width or the two ribbons overlap into one huge slab. */
+function roadEffW(r){
+  if(r._dujeong)return r.w;
+  if(r.n==='천안대로'&&r.w===16)return 11;      /* 3 lanes each way */
+  if(r.n==='두정로'&&r.w===12)return 7.4;       /* 2 lanes each way */
+  return r.w;
+}
+function distToSeg(x,z,ax,az,bx,bz){
+  var dx=bx-ax,dz=bz-az,L=dx*dx+dz*dz||1;
+  var t=clamp(((x-ax)*dx+(z-az)*dz)/L,0,1);
+  return Math.hypot(x-(ax+dx*t),z-(az+dz*t));
+}
+/* keep props out of the station plaza and from under 두정육교 */
+function inClearZone(x,z){
+  if(x>-58&&x<18&&z>112&&z<152)return true;                 /* 역 광장 */
+  if(x>-80&&x<12&&z>-138&&z<-110)return true;               /* 북부 광장 */
+  if(distToSeg(x,z,-92,136,92,183)<14.5)return true;        /* 두정육교 아래 */
+  return false;
+}
 
 function clamp(v,a,b){return v<a?a:(v>b?b:v);}
 function lerp(a,b,t){return a+(b-a)*t;}
@@ -680,9 +701,15 @@ function pointInPoly(x,z,pts){
     /* 로드뷰 실측: 본 역사(1번 출구) / 북부역사(2번 출구) / 동쪽 푸르지오 */
     var isMainSt=(b.n==='두정역'),isNorthSt=(b.n==='두정역 북부역사');
     var isPrugio=(b.c===0&&h>=57&&cx>25&&cz>-120&&cz<200);
+    /* 로드뷰 실측 구간: 메가박스(센트하임프라자) / 이안(서쪽) / 포레나(동쪽) */
+    var isMegabox=(b.n==='센트하임프라자');
+    var isIaan=(b.c===0&&h>=36&&cx>60&&cx<262&&cz>330&&cz<622);
+    var isForena=(b.c===0&&h>=36&&cx>288&&cx<512&&cz>258&&cz<482);
     /* facade variant by use + height */
     var variant;
-    if(isMainSt)variant=7;
+    if(isMegabox)variant=7;            /* 틸 유리 */
+    else if(isIaan||isForena)variant=0; /* 흰벽 발코니 */
+    else if(isMainSt)variant=7;
     else if(isNorthSt)variant=9;
     else if(isPrugio)variant=0;
     else if(b.c===3)variant=2;
@@ -695,13 +722,19 @@ function pointInPoly(x,z,pts){
     col.multiplyScalar(0.92+rnd()*0.15);
     if(isMainSt||isNorthSt)col=new THREE.Color(0xffffff); /* textures carry the real colours */
     if(isPrugio)col=new THREE.Color(rnd()<0.6?0xf5f4f0:0xe7eaeb); /* 흰/연회색 */
+    if(isMegabox)col=new THREE.Color(0xffffff);
+    if(isIaan||isForena)col=new THREE.Color(0xf6f5f1); /* 흰벽 */
     var accent=new THREE.Color(ACCENTS[(rnd()*ACCENTS.length)|0]);
     if(isPrugio)accent=new THREE.Color(0x1f7a78); /* 청록 */
+    if(isMegabox)accent=new THREE.Color(0x6e1423); /* 버건디 프레임 */
+    if(isIaan)accent=new THREE.Color(0x647d94);    /* 청회색 수직띠 */
+    if(isForena)accent=new THREE.Color(0x33383e);  /* 차콜 수직띠 */
     var roofCol=new THREE.Color(ROOFS[(rnd()*ROOFS.length)|0]);
     if(isMainSt)roofCol=new THREE.Color(0xd9b3ac);
     if(isNorthSt)roofCol=new THREE.Color(0x3a4046);
-    var shop=!isMainSt&&!isNorthSt&&((b.c===1)||(b.c===4&&h<=19.5&&rnd()<0.6)||(b.c===0&&h<=15&&rnd()<0.3));
+    var shop=!isMainSt&&!isNorthSt&&!isMegabox&&((b.c===1)||(b.c===4&&h<=19.5&&rnd()<0.6)||(b.c===0&&h<=15&&rnd()<0.3));
     var baseH=shop?3.3:((b.c===0&&h>=24)?6.0:0);
+    if(isMegabox)baseH=6.0; /* 회백 포디움 */
     if(h<5.5)baseH=0;
     var wallB=wallBs[variant];
     var edges=[],u=0;
@@ -731,7 +764,10 @@ function pointInPoly(x,z,pts){
         wallQuad(shopB,a,c,0,h,u0,u1,flip,WHITE);
       }else if(baseH>0){
         if(shop)wallQuad(shopB,a,c,0,baseH,u0,u1,flip,WHITE);
-        else wallQuad(wallBs[4],a,c,0,baseH,u0,u1,flip,new THREE.Color(0x646b72));
+        else wallQuad(wallBs[4],a,c,0,baseH,u0,u1,flip,
+          isMegabox?new THREE.Color(0xd8d4cc):   /* 회백 포디움 */
+          isForena?new THREE.Color(0x7a5a44):    /* 갈색 저층 */
+          isIaan?new THREE.Color(0x5d7183):new THREE.Color(0x646b72));
         wallQuad(edgeB,a,c,baseH,h,u0,u1,flip,col);
       }else{
         wallQuad(edgeB,a,c,0,h,u0,u1,flip,col);
@@ -778,8 +814,24 @@ function pointInPoly(x,z,pts){
       });
     }
     /* real building name sign on the longest facade */
-    if(b.n&&b.c!==3&&edges.length&&edges[0].len>=7)
+    if(b.n&&b.c!==3&&!isMegabox&&edges.length&&edges[0].len>=7)
       nameSigns.push({name:b.n,e:edges[0],h:h,c:b.c});
+    if(isIaan&&cx>190&&((cz>388&&cz<422)||(cz>503&&cz<538))&&edges.length)
+      nameSigns.push({name:'iaan',e:edges[0],h:h,c:b.c,style:['#f4f6f8','#4d6a86']});
+    if(isForena&&cx<335&&((cz>318&&cz<348)||(cz>388&&cz<418))&&edges.length)
+      nameSigns.push({name:'FORENA 포레나',e:edges[0],h:h,c:b.c,style:['#2e3339','#ffffff']});
+    /* 메가박스 버건디 프레임 핀 (북쪽 긴 정면) */
+    if(isMegabox&&edges.length){
+      var em=edges[0];
+      for(var fi=0;fi<=10;fi++){
+        var ft=fi/10,fw=0.55/em.len;
+        var fA=[em.a[0]+(em.c[0]-em.a[0])*(ft-fw/2)+em.onx*0.18,baseH,em.a[1]+(em.c[1]-em.a[1])*(ft-fw/2)+em.onz*0.18];
+        var fB=[em.a[0]+(em.c[0]-em.a[0])*(ft+fw/2)+em.onx*0.18,baseH,em.a[1]+(em.c[1]-em.a[1])*(ft+fw/2)+em.onz*0.18];
+        var fC=[fB[0],h,fB[2]],fD=[fA[0],h,fA[2]];
+        if(!em.flip)accentB.quad(fA,fB,fC,fD,null,accent);else accentB.quad(fB,fA,fD,fC,null,accent);
+      }
+      b._accent=accent;
+    }
     /* apartment accent stripe down the longest facade */
     if(b.c===0&&h>=27&&edges.length&&edges[0].len>=12){
       var e0=edges[0];
@@ -795,6 +847,16 @@ function pointInPoly(x,z,pts){
           var qC=along2(stp+swp/2,0.16,h),qD=along2(stp-swp/2,0.16,h);
           if(!e0.flip)accentB.quad(qA,qB,qC,qD,null,stripeCols[si]);
           else accentB.quad(qB,qA,qD,qC,null,stripeCols[si]);
+        }
+      }else if(isIaan||isForena){
+        /* 이안 청회색 / 포레나 차콜 수직띠가 일정 간격으로 내려옴 */
+        var nS=e0.len>=34?4:3;
+        for(var sj=0;sj<nS;sj++){
+          var sp2=(sj+0.5)/nS,sw2=2.4/e0.len;
+          var rA=along2(sp2-sw2/2,0.16,baseH),rB=along2(sp2+sw2/2,0.16,baseH);
+          var rC=along2(sp2+sw2/2,0.16,h),rD=along2(sp2-sw2/2,0.16,h);
+          if(!e0.flip)accentB.quad(rA,rB,rC,rD,null,accent);
+          else accentB.quad(rB,rA,rD,rC,null,accent);
         }
       }else{
         var st=0.3+0.3*rnd(),sw=2.3/e0.len;
@@ -895,7 +957,7 @@ function pointInPoly(x,z,pts){
     return ['#20303e','#ffffff'];
   }
   nameSigns.forEach(function(ns){
-    var e=ns.e,st=signStyle(ns.name,ns.c);
+    var e=ns.e,st=ns.style||signStyle(ns.name,ns.c);
     var c=document.createElement('canvas');c.width=1024;c.height=168;
     var g=c.getContext('2d');
     g.fillStyle=st[0];g.fillRect(0,0,c.width,c.height);
@@ -921,6 +983,7 @@ function pointInPoly(x,z,pts){
 })();
 /* ================= roads / elevated roads / rail ================= */
 var bridgeSegs=[];      /* deck segments the player can stand on */
+var pierColliders=[];   /* {x,z,r,top} bridge piers the player bumps into */
 var platformPolys=[];   /* station platforms the player can stand on */
 var extraLamps=[];      /* [x,z,angle,y] lamps on decks */
 /* Ramp easing with trapezoidal slope: constant grade through the middle
@@ -1025,10 +1088,48 @@ function ribbonProfile(builder,samples,width,heightFn,color,uvScale,flip){
       concB=new Builder(),darkB=new Builder(),steelB=new Builder(),
       balB=new Builder(),platB=new Builder();
   var CONC=new THREE.Color(0xb4b8ba),CONC_D=new THREE.Color(0x8d9296),
-      UNDER=new THREE.Color(0x5c6660),GIRDER=new THREE.Color(0x7d9b84), /* 두정육교 세이지그린 거더 */
+      UNDER=new THREE.Color(0x878f8a),GIRDER=new THREE.Color(0x93a198), /* 연회녹 거더, 밑면은 검게 죽지 않게 */
       ASPH=new THREE.Color(0xffffff),WALK=new THREE.Color(0xffffff),
       PATH=new THREE.Color(0xd8cdb2),
       YELLOW=new THREE.Color(0xf0c93e),WHITE_M=new THREE.Color(0xf2f4f4);
+
+  /* ============ route cleanup (로드뷰 실측) ============
+     - 역 광장·북부 광장의 보행로는 지면 보행로다. bridge 태그 때문에
+       초록 경사로가 광장을 가로질러 솟아 있던 것을 지면으로 내린다.
+     - 두정육교는 왕복 4차로 한 덩어리 다리다. 두 차로 중심선과 양쪽
+       보도선을 따로 세우면 겹친 경사로·교각이 역 앞을 뒤덮으므로
+       하나의 덱(차도+양쪽 보도)으로 합친다. */
+  (function(){
+    function cenOf(r){var x=0,z=0;r.p.forEach(function(q){x+=q[0];z+=q[1];});
+      return [x/r.p.length,z/r.p.length];}
+    DATA.roads.forEach(function(r){
+      if(r.k!==0||!r.b)return;
+      var c=cenOf(r),len=lineLen(r.p);
+      var inPlaza=(c[0]>-55&&c[0]<15&&c[1]>110&&c[1]<152)||
+                  (c[0]>-80&&c[0]<10&&c[1]>-135&&c[1]<-110);
+      if(inPlaza&&len<85){r.b=0;r.w=2.8;} /* 지면 보행로 */
+    });
+    var dj=DATA.roads.filter(function(r){return r.b&&r.k===1&&r.n==='두정로';});
+    if(dj.length===2){
+      var ends=dj.map(function(r){
+        var a=r.p[0],b=r.p[r.p.length-1];
+        return a[0]<b[0]?[a,b]:[b,a];
+      });
+      var merged={p:[[(ends[0][0][0]+ends[1][0][0])/2,(ends[0][0][1]+ends[1][0][1])/2],
+                     [(ends[0][1][0]+ends[1][1][0])/2,(ends[0][1][1]+ends[1][1][1])/2]],
+                  w:17.6,k:1,n:'두정로',b:1,tun:0,_dujeong:true};
+      DATA.roads.splice(DATA.roads.indexOf(dj[0]),1,merged);
+      DATA.roads.splice(DATA.roads.indexOf(dj[1]),1);
+      /* 양쪽 보도선은 덱 위 보도 띠로 대체 */
+      for(var i=DATA.roads.length-1;i>=0;i--){
+        var r=DATA.roads[i];
+        if(r.k===0&&r.b&&lineLen(r.p)>120){
+          var c=cenOf(r);
+          if(c[0]>-25&&c[0]<25&&c[1]>132&&c[1]<182)DATA.roads.splice(i,1);
+        }
+      }
+    }
+  })();
 
   /* ============ bridge network analysis ============
      OSM splits one elevated road into many ways. Height must be a
@@ -1146,7 +1247,7 @@ function ribbonProfile(builder,samples,width,heightFn,color,uvScale,flip){
   function deckProfile(r){
     var total=r._len,foot=r.k===0;
     var midZ=0;r.p.forEach(function(p){midZ+=p[1];});midZ/=r.p.length;
-    var H=foot?5.2:((r.n==='동서고가교'||midZ>900)?8.2:5.6);
+    var H=foot?5.2:(r._dujeong?5.8:((r.n==='동서고가교'||midZ>900)?8.2:5.6));
     var base=foot?0.17:0.11;
     var fn;
     if(r._stair){
@@ -1167,7 +1268,7 @@ function ribbonProfile(builder,samples,width,heightFn,color,uvScale,flip){
            grade stays sane instead of a roller-coaster hump */
         if(rampS&&rampE&&total<120)H=Math.min(H,Math.max(0.7,total*0.065));
       }
-      var rampLen=foot?clamp(H/0.18,14,30):clamp(H/0.08,26,110);
+      var rampLen=r._dujeong?60:(foot?clamp(H/0.18,14,30):clamp(H/0.08,26,110));
       rampLen=Math.min(rampLen,(rampS&&rampE)?total*0.48:total*0.62);
       rampLen=Math.max(rampLen,Math.min(9,total*0.44));
       fn=function(d){
@@ -1243,9 +1344,20 @@ function ribbonProfile(builder,samples,width,heightFn,color,uvScale,flip){
     r._hFn=hFn;
     var samples=sampleLine(simplifyLine(r.p,0.35),foot?3.5:4);
     samples.forEach(function(sm){sm.h=hFn(sm.d);});
-    var topW=foot?r.w+0.7:Math.min(r.w,r.w>=20?17:(r.w>=15?13:r.w));
+    var topW=foot?r.w+0.7:(r._dujeong?17.6:Math.min(r.w,r.w>=20?17:(r.w>=15?13:r.w)));
     var deckW=topW+(foot?0.5:0.8),girder=foot?0.72:1.15;
-    ribbonSamples(foot?deckWalkB:roadB,samples,topW,foot?PATH:ASPH,foot?2.6:9,false);
+    if(r._dujeong){
+      /* 왕복 4차로 차도 + 양쪽 보도 띠 */
+      ribbonSamples(roadB,samples,13.6,ASPH,9,false);
+      [-7.85,7.85].forEach(function(off){
+        var ws=samples.map(function(sm){
+          return {x:sm.x+(-sm.dz)*off,z:sm.z+sm.dx*off,d:sm.d,dx:sm.dx,dz:sm.dz,h:sm.h+0.13};
+        });
+        ribbonSamples(deckWalkB,ws,2.1,new THREE.Color(0xc4a58c),2.6,false);
+      });
+    }else{
+      ribbonSamples(foot?deckWalkB:roadB,samples,topW,foot?PATH:ASPH,foot?2.6:9,false);
+    }
     var under=samples.map(function(sm){
       return {x:sm.x,z:sm.z,d:sm.d,dx:sm.dx,dz:sm.dz,h:sm.h-girder};
     });
@@ -1261,7 +1373,7 @@ function ribbonProfile(builder,samples,width,heightFn,color,uvScale,flip){
         var skirtCol=GIRDER; /* 육교·고가 모두 세이지그린 거더 */
         if(side>0)concB.quad(At,Bt,Bb,Ab,null,skirtCol);
         else concB.quad(Bt,At,Ab,Bb,null,skirtCol);
-        if(!foot&&!walkSide){
+        if(!foot&&!walkSide&&!r._dujeong){
           /* low concrete curb, tapering out where the ramp lands */
           var ca=0.42*clamp((a.h-0.11)/1.4,0,1),cb=0.42*clamp((b.h-0.11)/1.4,0,1);
           var pA=[a.x+anx*0.96,a.h,a.z+anz*0.96],pB=[b.x+bnx*0.96,b.h,b.z+bnz*0.96];
@@ -1271,6 +1383,7 @@ function ribbonProfile(builder,samples,width,heightFn,color,uvScale,flip){
         }
       }
       if(foot)railing(samples,side,deckW/2*0.94,1.05);
+      else if(r._dujeong)railing(samples,side,deckW/2*0.97,1.05);
       else if(!walkSide)railing(samples,side,deckW/2*0.96,1.08);
     });
     /* piers */
@@ -1280,15 +1393,23 @@ function ribbonProfile(builder,samples,width,heightFn,color,uvScale,flip){
       for(var i2=0;i2<samples.length;i2++)if(samples[i2].d>=d){s=samples[i2];break;}
       if(!s)break;
       if(s.h<2.4)continue;
+      if(r._dujeong&&Math.abs(s.x)<19)continue; /* 철도·광장 위는 긴 경간 */
       var nx=-s.dz,nz=s.dx,ang=Math.atan2(s.dx,s.dz);
-      if(foot||topW<11){
+      if(r._dujeong){
+        concB.cylinder(s.x,s.z,0.78,0,s.h-girder-0.7,CONC,12);
+        concB.box(s.x,0.35,s.z,2.6,0.7,2.6,CONC_D,ang);
+        concB.box(s.x,s.h-girder-0.38,s.z,topW*0.92,0.78,1.6,CONC,ang);
+        pierColliders.push({x:s.x,z:s.z,r:1.05,top:s.h-girder});
+      }else if(foot||topW<11){
         concB.cylinder(s.x,s.z,foot?0.36:0.9,0,s.h-girder,CONC,12);
         concB.box(s.x,0.35,s.z,2.3,0.7,2.3,CONC_D,ang);
+        pierColliders.push({x:s.x,z:s.z,r:foot?0.55:1.15,top:s.h-girder});
       }else{
         [-1,1].forEach(function(side){
           var off=topW*0.27*side;
           concB.cylinder(s.x+nx*off,s.z+nz*off,0.85,0,s.h-girder-0.75,CONC,12);
           concB.box(s.x+nx*off,0.35,s.z+nz*off,2.6,0.7,2.6,CONC_D,ang);
+          pierColliders.push({x:s.x+nx*off,z:s.z+nz*off,r:1.1,top:s.h-girder});
         });
         concB.box(s.x,s.h-girder-0.4,s.z,topW*0.94,0.85,1.7,CONC,ang);
       }
@@ -1308,9 +1429,38 @@ function ribbonProfile(builder,samples,width,heightFn,color,uvScale,flip){
     }
     for(var k=0;k<samples.length-1;k++){
       bridgeSegs.push({ax:samples[k].x,az:samples[k].z,bx:samples[k+1].x,bz:samples[k+1].z,
-        w:topW,hA:samples[k].h,hB:samples[k+1].h});
+        w:topW,hA:samples[k].h,hB:samples[k+1].h,
+        nw:!!(r._dujeong&&Math.abs((samples[k].x+samples[k+1].x)/2)<32)});
     }
-    if(!foot&&topW>=8.5){
+    if(r._dujeong){
+      /* 차선: 흰 점선 + 길가장자리선. 중앙은 노랑·검정 중앙분리대 */
+      markSamples(samples,3.4,WHITE_M,true,0.15);
+      markSamples(samples,-3.4,WHITE_M,true,0.15);
+      markSamples(samples,6.45,WHITE_M,false,0.16);
+      markSamples(samples,-6.45,WHITE_M,false,0.16);
+      var yel=new THREE.Color(0xf0c93e),blk=new THREE.Color(0x22262b);
+      for(var md=4;md<hFn.total-4;md+=4.05){
+        var ms=null;
+        for(var mi=0;mi<samples.length;mi++)if(samples[mi].d>=md){ms=samples[mi];break;}
+        if(!ms)break;
+        if(ms.h<0.9)continue;
+        concB.box(ms.x,ms.h+0.42,ms.z,0.55,0.84,3.9,((md/4.05)|0)%2?blk:yel,Math.atan2(ms.dx,ms.dz));
+      }
+      /* 갈색 방음벽: 철도 위 구간 양쪽 */
+      var brown=new THREE.Color(0x7a5a44),brownD=new THREE.Color(0x5d4433);
+      [-1,1].forEach(function(side){
+        for(var ni=0;ni<samples.length-1;ni++){
+          var na=samples[ni],nb=samples[ni+1];
+          if(Math.abs(na.x)>30||Math.abs(nb.x)>30)continue;
+          var nax=na.x+(-na.dz)*(deckW/2-0.25)*side,naz=na.z+na.dx*(deckW/2-0.25)*side;
+          var nbx=nb.x+(-nb.dz)*(deckW/2-0.25)*side,nbz=nb.z+nb.dx*(deckW/2-0.25)*side;
+          concB.quad([nax,na.h+0.25,naz],[nbx,nb.h+0.25,nbz],
+                     [nbx,nb.h+2.35,nbz],[nax,na.h+2.35,naz],null,ni%2?brown:brownD);
+          concB.quad([nbx,nb.h+0.25,nbz],[nax,na.h+0.25,naz],
+                     [nax,na.h+2.35,naz],[nbx,nb.h+2.35,nbz],null,ni%2?brownD:brown);
+        }
+      });
+    }else if(!foot&&topW>=8.5){
       markSamples(samples,0,YELLOW,true,0.18);
       markSamples(samples,topW/2-0.55,WHITE_M,false,0.15);
       markSamples(samples,-(topW/2-0.55),WHITE_M,false,0.15);
@@ -1383,24 +1533,43 @@ function ribbonProfile(builder,samples,width,heightFn,color,uvScale,flip){
       return;
     }
     if(r.k===0){ribbon(deckWalkB,r.p,r.w,0.17,PATH,2.6);return;}
-    var roadY=0.10+Math.min(r.w,24)*0.0011;
-    ribbon(walkB,r.p,r.w+2.9,0.045,WALK,2.6);
-    ribbon(roadB,r.p,r.w,roadY,ASPH,9);
+    var ew=roadEffW(r);
+    var roadY=0.10+Math.min(ew,24)*0.0011;
+    /* 천안대로 붉은 보도, 두정로 황토빛 보도 */
+    var walkCol=r.n==='천안대로'?new THREE.Color(0xc08a6e):
+                r.n==='두정로'?new THREE.Color(0xbf9f83):WALK;
+    ribbon(walkB,r.p,ew+3.1,0.045,walkCol,2.6);
+    ribbon(roadB,r.p,ew,roadY,ASPH,9);
+    if(r.n==='천안대로'&&r.w===16){
+      /* 편도 3차로: 흰 차선 점선 + 길가장자리선 (중앙분리대는 별도) */
+      markLine(r.p,1.83,roadY+0.055,WHITE_M,true,0.15);
+      markLine(r.p,-1.83,roadY+0.055,WHITE_M,true,0.15);
+      markLine(r.p,5.05,roadY+0.05,WHITE_M,false,0.16);
+      markLine(r.p,-5.05,roadY+0.05,WHITE_M,false,0.16);
+      return;
+    }
+    if(r.n==='두정로'&&r.w===12){
+      /* 편도 2차로 */
+      markLine(r.p,0,roadY+0.055,WHITE_M,true,0.15);
+      markLine(r.p,3.25,roadY+0.05,WHITE_M,false,0.15);
+      markLine(r.p,-3.25,roadY+0.05,WHITE_M,false,0.15);
+      return;
+    }
     /* 역 동쪽 측도(왕복 2차로): 노란 실선 중앙선 + 흰 길가장자리선 */
     var eastSide=(r.n==='두정역동1길')||(r.w===7&&r.p[0][0]>0&&r.p[0][1]<-100);
     if(eastSide){
       markLine(r.p,0,roadY+0.055,YELLOW,false,0.18);
-      markLine(r.p,r.w/2-0.45,roadY+0.05,WHITE_M,false,0.14);
-      markLine(r.p,-(r.w/2-0.45),roadY+0.05,WHITE_M,false,0.14);
-    }else if(r.w>=9){
+      markLine(r.p,ew/2-0.45,roadY+0.05,WHITE_M,false,0.14);
+      markLine(r.p,-(ew/2-0.45),roadY+0.05,WHITE_M,false,0.14);
+    }else if(ew>=9){
       markLine(r.p,0,roadY+0.055,YELLOW,true,0.18);
-      markLine(r.p,r.w/2-0.5,roadY+0.05,WHITE_M,false,0.15);
-      markLine(r.p,-(r.w/2-0.5),roadY+0.05,WHITE_M,false,0.15);
-      if(r.w>=15){
-        markLine(r.p,r.w/4,roadY+0.055,WHITE_M,true,0.14);
-        markLine(r.p,-r.w/4,roadY+0.055,WHITE_M,true,0.14);
+      markLine(r.p,ew/2-0.5,roadY+0.05,WHITE_M,false,0.15);
+      markLine(r.p,-(ew/2-0.5),roadY+0.05,WHITE_M,false,0.15);
+      if(ew>=15){
+        markLine(r.p,ew/4,roadY+0.055,WHITE_M,true,0.14);
+        markLine(r.p,-ew/4,roadY+0.055,WHITE_M,true,0.14);
       }
-    }else if(r.w>=6){
+    }else if(ew>=6){
       markLine(r.p,0,roadY+0.055,WHITE_M,true,0.13);
     }
   });
@@ -1553,20 +1722,22 @@ function nearBuilding(x,z,pad){
   /* roadside trees along wider roads */
   DATA.roads.forEach(function(r){
     if(r.k===0||r.w<9||r.b||r.tun)return;
+    if(r.n==='천안대로'||r.n==='두정로')return; /* 구간 가로수는 보도 따라 별도 배치 */
     var dist=rnd()*26;
     for(var i=0;i<r.p.length-1;i++){
       var a=r.p[i],b=r.p[i+1],dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz);
       if(len<1)continue;
       var ux=dx/len,uz=dz/len,nx=-uz,nz=ux;
       for(var d=dist;d<len;d+=26){
-        var side=((d/26)|0)%2?1:-1,off=(r.w/2+2.4)*side;
+        var side=((d/26)|0)%2?1:-1,off=(roadEffW(r)/2+2.4)*side;
         var x=a[0]+ux*d+nx*off,z=a[1]+uz*d+nz*off;
-        if(Math.hypot(x,z)<1120&&Math.hypot(x-START.x,z-START.z)>17&&!nearBuilding(x,z,1.5)&&rnd()<0.72)spots.push([x,z,0.75+rnd()*0.5]);
+        if(Math.hypot(x,z)<1120&&Math.hypot(x-START.x,z-START.z)>17&&!nearBuilding(x,z,1.5)&&!inClearZone(x,z)&&rnd()<0.72)spots.push([x,z,0.75+rnd()*0.5]);
       }
       dist=(dist+len)%26;
     }
   });
   spots=spots.filter(function(s){
+    if(inClearZone(s[0],s[1]))return false;
     for(var ri=0;ri<DATA.roads.length;ri++){
       var r=DATA.roads[ri];if(r.k===0||r.w<7)continue;
       for(var i=0;i<r.p.length-1;i++){
@@ -1574,7 +1745,7 @@ function nearBuilding(x,z,pad){
         if(s[0]<Math.min(a[0],b[0])-r.w||s[0]>Math.max(a[0],b[0])+r.w||s[1]<Math.min(a[1],b[1])-r.w||s[1]>Math.max(a[1],b[1])+r.w)continue;
         var dx=b[0]-a[0],dz=b[1]-a[1],L=dx*dx+dz*dz||1;
         var t=clamp(((s[0]-a[0])*dx+(s[1]-a[1])*dz)/L,0,1);
-        if(Math.hypot(s[0]-(a[0]+dx*t),s[1]-(a[1]+dz*t))<r.w/2+0.6)return false;
+        if(Math.hypot(s[0]-(a[0]+dx*t),s[1]-(a[1]+dz*t))<roadEffW(r)/2+0.6)return false;
       }
     }
     return true;
@@ -1641,10 +1812,10 @@ function nearBuilding(x,z,pad){
       if(len<1)continue;
       var ux=dx/len,uz=dz/len,nx=-uz,nz=ux;
       for(var d=dist;d<len;d+=spacing){
-        var side=((d/spacing)|0)%2?1:-1,off=(r.w/2+0.9)*side;
+        var side=((d/spacing)|0)%2?1:-1,off=(roadEffW(r)/2+0.9)*side;
         var x=a[0]+ux*d+nx*off,z=a[1]+uz*d+nz*off;
         /* arm (local -Z) must point back over the road */
-        if(Math.hypot(x,z)<1120&&!nearBuilding(x,z,1))lampSpots.push([x,z,Math.atan2(nx*side,nz*side),0]);
+        if(Math.hypot(x,z)<1120&&!nearBuilding(x,z,1)&&!inClearZone(x,z))lampSpots.push([x,z,Math.atan2(nx*side,nz*side),0]);
       }
       dist=(dist+len)%spacing;
     }
@@ -1767,12 +1938,13 @@ function nearBuilding(x,z,pad){
   var rnd=mulberry(777),stops=0;
   DATA.roads.forEach(function(r){
     if(r.k!==1||r.b||r.tun||r.w<15||stops>=14)return;
+    if(r.n==='천안대로'||r.n==='두정로')return;
     var samples=sampleLine(r.p,95);
     samples.forEach(function(s){
       if(stops>=14||rnd()<0.45)return;
       var side=rnd()<0.5?1:-1,nx=-s.dz*side,nz=s.dx*side;
-      var x=s.x+nx*(r.w/2+2.3),z=s.z+nz*(r.w/2+2.3);
-      if(Math.hypot(x,z)>1040||Math.hypot(x-START.x,z-START.z)<26||nearBuilding(x,z,1.2))return;
+      var x=s.x+nx*(roadEffW(r)/2+2.3),z=s.z+nz*(roadEffW(r)/2+2.3);
+      if(Math.hypot(x,z)>1040||Math.hypot(x-START.x,z-START.z)<26||nearBuilding(x,z,1.2)||inClearZone(x,z))return;
       stops++;
       var ang=Math.atan2(s.dx,s.dz);
       var roofCol=new THREE.Color(0x3e6e8e);
@@ -1793,12 +1965,13 @@ function nearBuilding(x,z,pad){
   var util=0;
   DATA.roads.forEach(function(r){
     if(r.k!==1||r.b||r.tun||r.w<6.5||r.w>12||util>=170)return;
+    if(r.n==='두정로'||r.n==='천안대로')return;
     var samples=sampleLine(r.p,40);
     samples.forEach(function(s,i){
       if(util>=170||i%1!==0)return;
       var side=1,nx=-s.dz*side,nz=s.dx*side;
-      var x=s.x+nx*(r.w/2+1.7),z=s.z+nz*(r.w/2+1.7);
-      if(Math.hypot(x,z)>1080||nearBuilding(x,z,0.7))return;
+      var x=s.x+nx*(roadEffW(r)/2+1.7),z=s.z+nz*(roadEffW(r)/2+1.7);
+      if(Math.hypot(x,z)>1080||nearBuilding(x,z,0.7)||inClearZone(x,z))return;
       util++;
       var ang=Math.atan2(s.dx,s.dz);
       poleB.cylinder(x,z,0.14,0,8.2,new THREE.Color(0x6a625a),7);
@@ -1836,7 +2009,7 @@ function textSprite(text,scale,bg,fg){
   var wanted={'롯데마트':1,'신라스테이':1,'센트하임프라자':1,'천안성정중학교':1,'계룡타워':1,'현대자동차':1,'두정119안전센터':1,'천안두정동성당':1,'선경한아름마트':1,'스타벅스':1};
   DATA.buildings.forEach(function(b){
     if(!b.n||!wanted[b.n])return;
-    var sp=textSprite(b.n,4.2,'rgba(10,24,40,0.82)','#ffffff');
+    var sp=textSprite(b.n==='센트하임프라자'?'메가박스':b.n,4.2,'rgba(10,24,40,0.82)','#ffffff');
     sp.position.set(b.cx,b.h+5.5,b.cz);scene.add(sp);
   });
   DATA.parks.forEach(function(pk){
@@ -1963,24 +2136,24 @@ function textSprite(text,scale,bg,fg){
     g.strokeRect(0,0,128,128);
     g.beginPath();g.moveTo(64,0);g.lineTo(64,128);g.moveTo(0,64);g.lineTo(128,64);g.stroke();
   });
-  checkerTex.repeat.set(15,4);
-  var plaza=new THREE.Mesh(new THREE.PlaneGeometry(54,13.8),
+  checkerTex.repeat.set(38,10); /* 한 칸 약 0.66m 실제 타일 크기 */
+  var plaza=new THREE.Mesh(new THREE.PlaneGeometry(50,12.6),
     new THREE.MeshStandardMaterial({map:checkerTex,roughness:0.95,
       polygonOffset:true,polygonOffsetFactor:-8,polygonOffsetUnits:-8}));
-  plaza.rotation.x=-Math.PI/2;plaza.position.set(-17.5,0.21,132.9);
+  plaza.rotation.x=-Math.PI/2;plaza.position.set(-17.5,0.21,132.4);
   plaza.receiveShadow=true;scene.add(plaza);
   /* 광장 화단·벤치 */
   [-38,3].forEach(function(x){
-    solidB.box(x,0.45,137.6,7,0.9,1.6,new THREE.Color(0x8d9296),0);
+    solidB.box(x,0.45,136.9,7,0.9,1.6,new THREE.Color(0x8d9296),0);
     for(var bx=-2.6;bx<=2.6;bx+=1.3){
       var shrub=new THREE.Mesh(new THREE.IcosahedronGeometry(0.62,0),
         new THREE.MeshStandardMaterial({color:0x4e7d3c,roughness:0.95,flatShading:true}));
-      shrub.position.set(x+bx,1.25,137.6);shrub.scale.y=0.8;scene.add(shrub);
+      shrub.position.set(x+bx,1.25,136.9);shrub.scale.y=0.8;scene.add(shrub);
     }
   });
   [-27,-7].forEach(function(x){
-    solidB.box(x,0.62,136.8,3.2,0.14,0.62,new THREE.Color(0x8a6a4a),0);
-    solidB.box(x,0.3,136.8,2.8,0.5,0.5,new THREE.Color(0x6a7076),0);
+    solidB.box(x,0.62,136.1,3.2,0.14,0.62,new THREE.Color(0x8a6a4a),0);
+    solidB.box(x,0.3,136.1,2.8,0.5,0.5,new THREE.Color(0x6a7076),0);
   });
 
   /* ---- 북부역사(2번 출구) ---- */
@@ -2010,8 +2183,9 @@ function textSprite(text,scale,bg,fg){
     metalB.cylinder(x,-123.0,0.15,0,3.95,STEEL,10);
   });
   /* 북부 광장 포장 */
+  var plazaNTex=sidewalkTex.clone();plazaNTex.needsUpdate=true;plazaNTex.repeat.set(24,4.5);
   var plazaN=new THREE.Mesh(new THREE.PlaneGeometry(44,7.6),
-    new THREE.MeshStandardMaterial({map:sidewalkTex,roughness:1,
+    new THREE.MeshStandardMaterial({map:plazaNTex,roughness:1,
       polygonOffset:true,polygonOffsetFactor:-8,polygonOffsetUnits:-8}));
   plazaN.rotation.x=-Math.PI/2;plazaN.position.set(NX,0.2,-122.2);
   plazaN.receiveShadow=true;scene.add(plazaN);
@@ -2059,6 +2233,198 @@ function textSprite(text,scale,bg,fg){
 
   /* ---- 푸르지오 표지 (동쪽 단지 서쪽 동) ---- */
   place(signPlane('PRUGIO 푸르지오',11,1.9,'#1f7a78','#ffffff'),44.65,73.5,54,-Math.PI/2);
+
+  /* ============ 메가박스 → 두정육교 → 천안대로 → 포레나 구간 ============ */
+  var routeB=new Builder();
+  var BURG=new THREE.Color(0x6e1423),GREEN_RAIL=new THREE.Color(0x2e6b4f),
+      SILVER2=new THREE.Color(0xc9ced4),CHAR2=new THREE.Color(0x33383e),
+      BROWN2=new THREE.Color(0x7a5a44),YEL2=new THREE.Color(0xf0c93e),
+      BLK2=new THREE.Color(0x22262b);
+  function beam(a,b,r,color){
+    var dir=new THREE.Vector3(b[0]-a[0],b[1]-a[1],b[2]-a[2]);
+    var len=dir.length();
+    var mesh=new THREE.Mesh(new THREE.CylinderGeometry(r,r,len,10),
+      new THREE.MeshStandardMaterial({color:color,roughness:0.5,metalness:0.4}));
+    mesh.position.set((a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2);
+    mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir.normalize());
+    mesh.castShadow=true;scene.add(mesh);return mesh;
+  }
+  /* 메가박스 옥상 간판: 버건디 프레임 + 흰 MEGABOX */
+  solidB.box(-121,17.1,161.3,27.5,3.9,0.45,BURG,3.02);
+  place(signPlane('MEGABOX',25,3.1,'#6e1423','#ffffff'),-121,17.1,160.75,3.02);
+  [-132,-121,-110].forEach(function(x){
+    metalB.cylinder(x,161.6-(x+121)*0.12,0.14,15,15.4,STEEL,8);
+  });
+  /* 메가박스 입구 유리 */
+  place(signPlane('',19,3.6,'#1f3038','#1f3038'),-121,1.85,160.55,3.02);
+  place(signPlane('MEGABOX 메가박스',12,1.15,'#6e1423','#ffffff'),-121,4.35,160.5,3.02);
+
+  /* 두정로 지면 구간 중앙분리대 (노랑·검정) */
+  [[[-176,116.5],[-140,123.6],[-104,133.6],[-88,137.8]],
+   [[88,181.8],[120,190.3],[152,198.6],[184,206]]].forEach(function(line){
+    for(var li=0;li<line.length-1;li++){
+      var a=line[li],b=line[li+1];
+      var segLen=Math.hypot(b[0]-a[0],b[1]-a[1]),ang=Math.atan2(b[0]-a[0],b[1]-a[1]);
+      for(var d=2;d<segLen-1;d+=4.05){
+        var t=d/segLen;
+        routeB.box(a[0]+(b[0]-a[0])*t,0.42,a[1]+(b[1]-a[1])*t,0.55,0.84,3.9,
+          ((d/4.05)|0)%2?BLK2:YEL2,ang);
+      }
+    }
+  });
+
+  /* 천안대로 중앙선 (두 차로 사이) */
+  var median=[[223.6,26],[225.4,90],[229.4,140],[235.7,185],[240,222],[245.1,255],
+              [251.8,320],[261.3,385],[267.1,450],[275.5,515],[285.9,575],[294.6,628]];
+  function offsetLine(line,off){
+    return line.map(function(p,i){
+      var q=line[Math.min(i+1,line.length-1)],a=line[Math.max(i-1,0)];
+      var dx=q[0]-a[0],dz=q[1]-a[1],len=Math.hypot(dx,dz)||1;
+      return [p[0]+(-dz/len)*off,p[1]+(dx/len)*off];
+    });
+  }
+  /* 녹색 가드레일 중앙분리대 + 중앙 녹지 */
+  (function(){
+   [median.slice(0,4),median.slice(5)].forEach(function(mline){ /* 두정로 교차로에서 끊김 */
+    for(var i=0;i<mline.length-1;i++){
+      var a=mline[i],b=mline[i+1];
+      var dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz),ang=Math.atan2(dx,dz);
+      var nx=-dz/len,nz=dx/len;
+      [-0.22,0.22].forEach(function(off){
+        routeB.quad([a[0]+nx*off,0.42,a[1]+nz*off],[b[0]+nx*off,0.42,b[1]+nz*off],
+                    [b[0]+nx*off,0.74,b[1]+nz*off],[a[0]+nx*off,0.74,a[1]+nz*off],null,GREEN_RAIL);
+        routeB.quad([b[0]+nx*off,0.42,b[1]+nz*off],[a[0]+nx*off,0.42,a[1]+nz*off],
+                    [a[0]+nx*off,0.74,a[1]+nz*off],[b[0]+nx*off,0.74,b[1]+nz*off],null,GREEN_RAIL);
+      });
+      for(var d=2;d<len;d+=6){
+        var t=d/len,x=a[0]+dx*t,z=a[1]+dz*t;
+        routeB.box(x,0.38,z,0.14,0.76,0.14,new THREE.Color(0x4c565e),ang);
+        if(((d/6)|0)%2===0) /* 중앙 관목 */
+          routeB.cylinder(x+nx*0.55,z+nz*0.55,0.52,0.05,0.72,new THREE.Color(0x3f6b3a),7);
+        else
+          routeB.cylinder(x-nx*0.55,z-nz*0.55,0.52,0.05,0.72,new THREE.Color(0x47703a),7);
+      }
+    }
+   });
+  })();
+  /* 은색 패턴 난간: 양쪽 보도 바깥, 정문 구간은 비움 */
+  [-11.9,11.9].forEach(function(off){
+    var line=offsetLine(median.slice(5),off); /* +off=서쪽, -off=동쪽 */
+    for(var i=0;i<line.length-1;i++){
+      var a=line[i],b=line[i+1];
+      var dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz),ang=Math.atan2(dx,dz);
+      for(var d=0;d<len;d+=3){
+        var t=d/len,x=a[0]+dx*t,z=a[1]+dz*t;
+        if(off<0&&z>346&&z<386)continue;   /* 포레나 정문 (동쪽) */
+        if(off>0&&z>446&&z<482)continue;   /* 이안 정문 (서쪽) */
+        routeB.box(x,0.52,z,0.09,1.04,0.09,SILVER2,ang);
+      }
+      /* 가로 레일 2줄 (정문 구간 제외하고 토막으로) */
+      for(var d2=1.5;d2<len;d2+=3){
+        var t2=d2/len,x2=a[0]+dx*t2,z2=a[1]+dz*t2;
+        if(off<0&&z2>346&&z2<386)continue;
+        if(off>0&&z2>446&&z2<482)continue;
+        routeB.box(x2,1.02,z2,0.07,0.09,3.05,SILVER2,ang);
+        routeB.box(x2,0.56,z2,0.06,0.07,3.05,SILVER2,ang);
+      }
+    }
+  });
+  /* 보도 가로수 */
+  (function(){
+    var spots=[];
+    [-13.4,13.4].forEach(function(off){
+      var line=offsetLine(median.slice(5),off);
+      for(var i=0;i<line.length-1;i++){
+        var a=line[i],b=line[i+1];
+        var dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz);
+        for(var d=9;d<len;d+=19){
+          var t=d/len,x=a[0]+dx*t,z=a[1]+dz*t;
+          if(z<238)continue;
+          if(off<0&&z>340&&z<392)continue;
+          if(off>0&&z>440&&z<488)continue;
+          if(nearBuilding(x,z,1.2))continue;
+          spots.push([x,z]);
+        }
+      }
+    });
+    var trunkGeo=new THREE.CylinderGeometry(0.14,0.2,2.6,6);trunkGeo.translate(0,1.3,0);
+    var leafGeo=new THREE.IcosahedronGeometry(1.65,0);leafGeo.translate(0,3.9,0);leafGeo.scale(1,1.15,1);
+    var trunks=new THREE.InstancedMesh(trunkGeo,
+      new THREE.MeshStandardMaterial({color:0x5d4632,roughness:1}),spots.length);
+    var leaves=new THREE.InstancedMesh(leafGeo,
+      new THREE.MeshStandardMaterial({roughness:0.95,flatShading:true}),spots.length);
+    var m4=new THREE.Matrix4(),q4=new THREE.Quaternion(),e4=new THREE.Euler(),
+        v4=new THREE.Vector3(),sc4=new THREE.Vector3();
+    var greens=[0x4e7d3c,0x5d8c44,0x47703a,0x6b9a4a];
+    spots.forEach(function(sp,i){
+      var sc=0.9+((i*37)%10)/22;
+      e4.set(0,i*1.7,0);q4.setFromEuler(e4);v4.set(sp[0],0,sp[1]);sc4.set(sc,sc,sc);
+      m4.compose(v4,q4,sc4);trunks.setMatrixAt(i,m4);leaves.setMatrixAt(i,m4);
+      leaves.setColorAt(i,new THREE.Color(greens[i%greens.length]));
+    });
+    trunks.castShadow=true;leaves.castShadow=true;
+    scene.add(trunks);scene.add(leaves);
+  })();
+  /* 버스정류장 쉘터 (동쪽 z≈300, 서쪽 z≈420) */
+  [[270.5,300,1],[244.5,420,-1]].forEach(function(cfg){
+    var x=cfg[0],z=cfg[1],side=cfg[2];
+    routeB.box(x,2.66,z,2.0,0.14,5.2,new THREE.Color(0x3e6e8e),0);
+    [-2.3,2.3].forEach(function(dz){
+      routeB.cylinder(x+side*0.8,z+dz,0.07,0,2.62,new THREE.Color(0x4c565e),7);
+      routeB.cylinder(x-side*0.8,z+dz,0.07,0,2.62,new THREE.Color(0x4c565e),7);
+    });
+    routeB.box(x+side*0.85,1.35,z,0.07,2.1,4.8,new THREE.Color(0x9fc0cc),0);
+    routeB.box(x+side*0.45,0.62,z,0.5,0.1,3.8,BROWN2,0);
+    place(signPlane('버스정류장',2.6,0.62,'#1f6fb2','#ffffff'),
+      x-side*0.95,2.95,z,side>0?-Math.PI/2:Math.PI/2);
+  });
+  /* 포레나 정문: Y기둥 캐노피 + 소나무 조경 */
+  (function(){
+    var gx=276,gz=366;
+    [gz-8,gz+8].forEach(function(z){
+      beam([gx,0,z],[gx,3.1,z],0.24,0x8a9298);
+      beam([gx,3.1,z],[gx-2.6,5.35,z],0.17,0x8a9298);
+      beam([gx,3.1,z],[gx+2.6,5.35,z],0.17,0x8a9298);
+    });
+    solidB.box(gx,5.62,gz,8.6,0.38,21,CHAR2,0);
+    solidB.box(gx,5.32,gz,8.9,0.22,21.3,BROWN2,0);
+    place(signPlane('포레나 FORENA',11,1.5,'#2e3339','#ffffff'),gx-4.45,4.55,gz,-Math.PI/2);
+    /* 진입 포장 */
+    var drive=new THREE.Mesh(new THREE.PlaneGeometry(16,15),
+      new THREE.MeshStandardMaterial({color:0xb9b3a8,roughness:1,
+        polygonOffset:true,polygonOffsetFactor:-5,polygonOffsetUnits:-5}));
+    drive.rotation.x=-Math.PI/2;drive.position.set(gx-2,0.16,gz);drive.receiveShadow=true;
+    scene.add(drive);
+    /* 소나무 */
+    [[284,344],[286,352],[284,388],[287,396],[280,402]].forEach(function(p,i){
+      routeB.cylinder(p[0],p[1],0.17,0,2.0,new THREE.Color(0x5d4632),7);
+      var pine=new THREE.Mesh(new THREE.ConeGeometry(1.7,4.6,9),
+        new THREE.MeshStandardMaterial({color:i%2?0x33543a:0x3c6242,roughness:0.95,flatShading:true}));
+      pine.position.set(p[0],4.1,p[1]);pine.castShadow=true;scene.add(pine);
+      routeB.cylinder(p[0]+1.6,p[1]+1.2,0.62,0.05,0.8,new THREE.Color(0x47703a),7);
+    });
+    /* 갈색 저층 담장 */
+    routeB.box(281,0.55,gz-16,0.35,1.1,12,BROWN2,0);
+    routeB.box(281,0.55,gz+16,0.35,1.1,12,BROWN2,0);
+  })();
+  /* 이안 정문 캐노피 */
+  (function(){
+    var gx=247,gz=464;
+    [gz-7,gz+7].forEach(function(z){
+      beam([gx,0,z],[gx,3.0,z],0.22,0x647d94);
+      beam([gx,3.0,z],[gx-2.4,5.1,z],0.15,0x647d94);
+      beam([gx,3.0,z],[gx+2.4,5.1,z],0.15,0x647d94);
+    });
+    solidB.box(gx,5.36,gz,8.2,0.36,19,new THREE.Color(0x647d94),0);
+    place(signPlane('iaan 이안',9,1.35,'#f4f6f8','#4d6a86'),gx+4.25,4.4,gz,Math.PI/2);
+    var drive=new THREE.Mesh(new THREE.PlaneGeometry(15,14),
+      new THREE.MeshStandardMaterial({color:0xb9b3a8,roughness:1,
+        polygonOffset:true,polygonOffsetFactor:-5,polygonOffsetUnits:-5}));
+    drive.rotation.x=-Math.PI/2;drive.position.set(gx+2,0.16,gz);drive.receiveShadow=true;
+    scene.add(drive);
+  })();
+  scene.add(routeB.buildChunked(new THREE.MeshStandardMaterial({vertexColors:true,
+    roughness:0.75,metalness:0.25,side:THREE.DoubleSide}),true));
 
   var vaultTex=canvasTex(128,128,function(g){
     g.fillStyle='#ecc9c2';g.fillRect(0,0,128,128);
@@ -2112,7 +2478,7 @@ var cars=[];
   DATA.roads.forEach(function(r){
     if(r.k===0||r.w<9||r.tun||r._drop)return;
     var len=0;for(var i=0;i<r.p.length-1;i++)len+=Math.hypot(r.p[i+1][0]-r.p[i][0],r.p[i+1][1]-r.p[i][1]);
-    if(len>70)routes.push({p:r.p,len:len,w:r.w,hFn:r._hFn||null});
+    if(len>70)routes.push({p:r.p,len:len,w:r.w,r:r,hFn:r._hFn||null});
   });
   if(!routes.length)return;
   /* car geometry with vertex colors: body + cabin + wheels + lights (front = -Z) */
@@ -2154,7 +2520,7 @@ var cars=[];
     var route=routes[(rnd()*routes.length)|0];
     var cs=carScale();
     cars.push({route:route,d:rnd()*route.len,speed:7+rnd()*5,dir:rnd()<0.5?1:-1,
-               lane:Math.min(3.2,route.w/4),sx:cs[0],sy:cs[1],sz:cs[2]});
+               lane:Math.min(3.2,roadEffW(route.r||route)*0.30),sx:cs[0],sy:cs[1],sz:cs[2]});
     mesh.setColorAt(i,new THREE.Color(palette[(rnd()*palette.length)|0]));
   }
   cars.mesh=mesh;
@@ -2162,12 +2528,13 @@ var cars=[];
   var parked=[];
   DATA.roads.forEach(function(r){
     if(r.k!==1||r.b||r.tun||r.w<11)return;
+    if(r.n==='천안대로'||r.n==='두정로')return; /* 간선도로 주차 금지 */
     var samples=sampleLine(r.p,17);
     samples.forEach(function(s){
       if(parked.length>=95||rnd()<0.62)return;
       var side=rnd()<0.5?1:-1,nx=-s.dz*side,nz=s.dx*side;
-      var x=s.x+nx*(r.w/2-1.15),z=s.z+nz*(r.w/2-1.15);
-      if(Math.hypot(x,z)>1060||Math.hypot(x-START.x,z-START.z)<22||nearBuilding(x,z,0.6))return;
+      var x=s.x+nx*(roadEffW(r)/2-1.15),z=s.z+nz*(roadEffW(r)/2-1.15);
+      if(Math.hypot(x,z)>1060||Math.hypot(x-START.x,z-START.z)<22||nearBuilding(x,z,0.6)||inClearZone(x,z))return;
       parked.push({x:x,z:z,ang:Math.atan2(s.dx*side,s.dz*side)+Math.PI});
     });
   });
@@ -2642,6 +3009,12 @@ function tryJump(){
 
 /* ================= collision ================= */
 function collide(px,pz,py){
+  for(var iter=0;iter<2;iter++){
+    var res=collideOnce(px,pz,py);px=res[0];pz=res[1];
+  }
+  return [px,pz];
+}
+function collideOnce(px,pz,py){
   var list=buildingGrid[gridKey(Math.floor(px/60),Math.floor(pz/60))]||[];
   var R=0.42;
   for(var li=0;li<list.length;li++){
@@ -2667,6 +3040,30 @@ function collide(px,pz,py){
       px+=ox/ol*push;pz+=oz/ol*push;
     }
   }
+  /* bridge piers */
+  for(var pi=0;pi<pierColliders.length;pi++){
+    var pc=pierColliders[pi];
+    if(py!==undefined&&py>pc.top-0.4)continue;
+    var pdx=px-pc.x,pdz=pz-pc.z,pd=Math.hypot(pdx,pdz),pr=pc.r+R;
+    if(pd<pr&&pd>0.001){px=pc.x+pdx/pd*pr;pz=pc.z+pdz/pd*pr;}
+  }
+  /* deck side walls: a ramp skirt at body height blocks, a high deck
+     overhead does not, and the low start of a ramp can be stepped onto */
+  for(var di=0;di<bridgeSegs.length;di++){
+    var sg=bridgeSegs[di],half=sg.w/2;
+    if(px<Math.min(sg.ax,sg.bx)-half-1||px>Math.max(sg.ax,sg.bx)+half+1||
+       pz<Math.min(sg.az,sg.bz)-half-1||pz>Math.max(sg.az,sg.bz)+half+1)continue;
+    var ddx=sg.bx-sg.ax,ddz=sg.bz-sg.az,LL=ddx*ddx+ddz*ddz||1;
+    var tt=clamp(((px-sg.ax)*ddx+(pz-sg.az)*ddz)/LL,0,1);
+    var qx=sg.ax+ddx*tt,qz=sg.az+ddz*tt;
+    var dist=Math.hypot(px-qx,pz-qz);
+    var hh=lerp(sg.hA,sg.hB,tt);
+    if(dist<half+R&&hh>py+0.62&&hh<py+2.7){
+      var ox2=px-qx,oz2=pz-qz,ol2=Math.hypot(ox2,oz2);
+      if(ol2<0.05){ox2=-ddz;oz2=ddx;ol2=Math.hypot(ox2,oz2)||1;}
+      px=qx+ox2/ol2*(half+R);pz=qz+oz2/ol2*(half+R);
+    }
+  }
   return [px,pz];
 }
 /* ground surface height at a point: street 0, elevated decks, platforms.
@@ -2682,7 +3079,7 @@ function groundHeightAt(x,z,curY){
     var t=clamp(((x-s.ax)*dx+(z-s.az)*dz)/L,0,1);
     if(Math.hypot(x-(s.ax+dx*t),z-(s.az+dz*t))>half)continue;
     var h=lerp(s.hA,s.hB,t);
-    if(h<=curY+1.15&&h>best)best=h;
+    if(h<=curY+0.62&&h>best)best=h; /* step onto a ramp, never teleport up its side */
   }
   if(0.95<=curY+1.15){
     for(var j=0;j<platformPolys.length;j++){
@@ -2691,11 +3088,32 @@ function groundHeightAt(x,z,curY){
   }
   return best;
 }
+var CAM_BOXES=[ /* station vault + canopies the camera must not enter */
+  {x0:-31,x1:-3,z0:89,z1:129,y0:4.6,y1:19},
+  {x0:-33,x1:-1,z0:125,z1:135.5,y0:4.4,y1:5.8},
+  {x0:-42,x1:-20,z0:-124.5,z1:-117,y0:3.4,y1:5.8}
+];
 function cameraBlocked(x,z,y){
   var list=buildingGrid[gridKey(Math.floor(x/60),Math.floor(z/60))]||[];
   for(var i=0;i<list.length;i++){
     var b=DATA.buildings[list[i]];
-    if(y<b.h&&x>b.bbox[0]&&x<b.bbox[2]&&z>b.bbox[1]&&z<b.bbox[3]&&pointInPoly(x,z,b.p))return true;
+    if(y<b.h+0.3&&x>b.bbox[0]-0.35&&x<b.bbox[2]+0.35&&z>b.bbox[1]-0.35&&z<b.bbox[3]+0.35&&
+       pointInPoly(x,z,b.p))return true;
+  }
+  for(var j=0;j<CAM_BOXES.length;j++){
+    var cb=CAM_BOXES[j];
+    if(x>cb.x0&&x<cb.x1&&z>cb.z0&&z<cb.z1&&y>cb.y0&&y<cb.y1)return true;
+  }
+  /* deck slab + railing volume */
+  for(var k=0;k<bridgeSegs.length;k++){
+    var sg=bridgeSegs[k],half=sg.w/2+0.3;
+    if(x<Math.min(sg.ax,sg.bx)-half||x>Math.max(sg.ax,sg.bx)+half||
+       z<Math.min(sg.az,sg.bz)-half||z>Math.max(sg.az,sg.bz)+half)continue;
+    var dx=sg.bx-sg.ax,dz=sg.bz-sg.az,L=dx*dx+dz*dz||1;
+    var t=clamp(((x-sg.ax)*dx+(z-sg.az)*dz)/L,0,1);
+    if(Math.hypot(x-(sg.ax+dx*t),z-(sg.az+dz*t))>half)continue;
+    var h=lerp(sg.hA,sg.hB,t);
+    if(y>h-1.35&&y<h+(sg.nw?2.55:1.2))return true; /* 방음벽 높이까지 */
   }
   return false;
 }
@@ -2861,11 +3279,12 @@ function step(dt){
     crouch=damp(crouch,0,12,dt);
   }
   if(!player.grounded&&jumpQueued<=0){
+    var prevY=player.y;
     player.vy-=13.2*dt;
     player.y+=player.vy*dt;
     airBlend=damp(airBlend,1,10,dt);
-    var gy=groundHeightAt(player.x,player.z,player.y+0.4);
-    if(player.vy<=0&&player.y<=gy){
+    var gy=groundHeightAt(player.x,player.z,Math.max(player.y,prevY)+0.4);
+    if(player.vy<=0&&player.y<=gy&&prevY>=gy-0.4){
       landTimer=clamp(-player.vy*0.04,0.15,0.3);
       player.y=gy;player.groundY=gy;player.vy=0;player.grounded=true;
     }
@@ -2920,17 +3339,26 @@ function step(dt){
       player.x-back.x*horiz,
       player.y+1.45+Math.sin(camPitch)*distEff,
       player.z-back.z*horiz);
-    /* pull camera in if a building is in the way */
+    /* sweep head->camera and stop before the first wall/deck, so the
+       camera never ends up inside a structure (black screen) */
     var head=new THREE.Vector3(player.x,player.y+1.55,player.z);
-    for(var t=1;t>0.22;t-=0.09){
-      var cx=lerp(head.x,want.x,t),cy=lerp(head.y,want.y,t),cz=lerp(head.z,want.z,t);
-      if(!cameraBlocked(cx,cz,cy)){want.set(cx,cy,cz);break;}
-      if(t<=0.31)want.set(cx,Math.max(cy,player.y+2.2),cz);
+    var segLen=head.distanceTo(want),hitT=1;
+    var nSteps=Math.max(4,Math.ceil(segLen/0.32));
+    for(var si=1;si<=nSteps;si++){
+      var tt=si/nSteps;
+      var cx=lerp(head.x,want.x,tt),cy=lerp(head.y,want.y,tt),cz=lerp(head.z,want.z,tt);
+      if(cameraBlocked(cx,cz,cy)){hitT=Math.max(0.14,(si-1.6)/nSteps);break;}
+    }
+    if(hitT<1){
+      want.set(lerp(head.x,want.x,hitT),
+               Math.max(lerp(head.y,want.y,hitT),player.y+1.7),
+               lerp(head.z,want.z,hitT));
     }
     want.y=Math.max(want.y,0.55);
-    camPosSm.x=damp(camPosSm.x,want.x,10,dt);
-    camPosSm.y=damp(camPosSm.y,want.y,10,dt);
-    camPosSm.z=damp(camPosSm.z,want.z,10,dt);
+    camPosSm.x=damp(camPosSm.x,want.x,11,dt);
+    camPosSm.y=damp(camPosSm.y,want.y,11,dt);
+    camPosSm.z=damp(camPosSm.z,want.z,11,dt);
+    if(cameraBlocked(camPosSm.x,camPosSm.z,camPosSm.y))camPosSm.copy(want);
     camera.position.copy(camPosSm);
     camera.lookAt(player.x,player.y+1.42,player.z);
   }
