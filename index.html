@@ -3622,8 +3622,13 @@ function collideOnce(px,pz,py){
       px=wqx+wox/wol*(R+0.12);pz=wqz+woz/wol*(R+0.12);
     }
   }
-  /* deck side walls: a ramp skirt at body height blocks, a high deck
-     overhead does not, and the low start of a ramp can be stepped onto */
+  /* deck side walls: a ramp skirt at body height blocks from the street,
+     but the deck/ramp surface you are already on is NEVER a wall. Overlapping
+     deck segments at junctions (a crossing or parallel deck 0.7-2.7m higher in
+     plan view) used to shove a car driving flat on its own deck and report a
+     crash. So: collect pushes, and drop them all if any segment under the
+     probe point is at (about) the probe's own height = its surface. */
+  var deckPush=null,onDeckSurface=false;
   for(var di=0;di<bridgeSegs.length;di++){
     var sg=bridgeSegs[di],half=sg.w/2;
     if(px<Math.min(sg.ax,sg.bx)-half-1||px>Math.max(sg.ax,sg.bx)+half+1||
@@ -3633,12 +3638,14 @@ function collideOnce(px,pz,py){
     var qx=sg.ax+ddx*tt,qz=sg.az+ddz*tt;
     var dist=Math.hypot(px-qx,pz-qz);
     var hh=lerp(sg.hA,sg.hB,tt);
-    if(dist<half+R&&hh>py+0.62&&hh<py+2.7){
+    if(dist<half+R&&Math.abs(hh-py)<=0.68)onDeckSurface=true;
+    if(dist<half+R&&hh>py+0.62&&hh<py+2.7&&!deckPush){
       var ox2=px-qx,oz2=pz-qz,ol2=Math.hypot(ox2,oz2);
       if(ol2<0.05){ox2=-ddz;oz2=ddx;ol2=Math.hypot(ox2,oz2)||1;}
-      px=qx+ox2/ol2*(half+R);pz=qz+oz2/ol2*(half+R);
+      deckPush=[qx+ox2/ol2*(half+R),qz+oz2/ol2*(half+R)];
     }
   }
+  if(deckPush&&!onDeckSurface&&!(py>0.55)){px=deckPush[0];pz=deckPush[1];}
   return [px,pz];
 }
 /* ground surface height at a point: street 0, elevated decks, platforms.
@@ -3701,7 +3708,14 @@ function cameraBlocked(x,z,y){
     var t=clamp(((x-sg.ax)*dx+(z-sg.az)*dz)/L,0,1);
     if(Math.hypot(x-(sg.ax+dx*t),z-(sg.az+dz*t))>half)continue;
     var h=lerp(sg.hA,sg.hB,t);
-    if(y>h-1.35&&y<h+(sg.nw?2.55:1.2))return true; /* 방음벽 높이까지 */
+    /* The noise wall stands only at the deck EDGES. Treating the whole deck
+       width as solid up to h+2.55 put the driver's own head "inside a wall",
+       so the camera sweep stopped ~1m away and the character filled the
+       screen. On the deck itself the camera is free above the slab+curb. */
+    if(sg.nw){
+      var edgeDist=Math.hypot(x-(sg.ax+dx*t),z-(sg.az+dz*t));
+      if(edgeDist>half-1.15&&y>h-1.35&&y<h+2.45)return true;
+    }else if(y>h-1.35&&y<h+0.55)return true;
   }
   return false;
 }
@@ -4007,6 +4021,7 @@ function buildVehicleMesh(type,color){
 /* ---------- vehicle spawning ---------- */
 var vehicles=[],riding=null;
 function vehTransform(v){
+  v.group.scale.set(1,1,1);v.body.scale.set(1,1,1);
   v.group.position.set(v.x,v.y,v.z);
   v.group.rotation.y=-v.heading;
   v.body.rotation.z=v.roll||0;
@@ -4567,10 +4582,12 @@ function nearestInteract(){
   if(riding)return {kind:'exit',label:'내리기 (F)'};
   var best=null,bd=1e9;
   npcs.forEach(function(n){
+    if(Math.abs(n.y-player.y)>2.4)return;
     var d=Math.hypot(n.x-player.x,n.z-player.z);
     if(d<3.4&&d<bd){bd=d;best={kind:'npc',npc:n,label:n.name+'에게 말 걸기 (F)'};}
   });
   vehicles.forEach(function(v){
+    if(Math.abs(v.y-player.y)>2.4)return; /* not the car passing under the deck */
     var d=Math.hypot(v.x-player.x,v.z-player.z);
     var range=v.def.radius+3.1;
     if(d<range&&d<bd+0.6){bd=d;best={kind:'veh',veh:v,label:v.def.name+' 타기 (F)'};}
@@ -4595,7 +4612,12 @@ function enterVehicle(v){
   v.speed=clamp(v.speed*0.4,0,3);
   player.grounded=true;player.vy=0;player.vx=0;player.vz=0;crouch=0;airBlend=0;
   player.x=v.x;player.z=v.z;player.y=v.y;player.heading=v.heading;
-  camYaw=v.heading;
+  camYaw=v.heading;camShake=0;
+  camDist=clamp(camDist,3.6,11);camPitch=clamp(camPitch,0.04,1.15);
+  stick.root.scale.set(1,1,1);stick.root.rotation.order='YXZ';
+  /* park the camera at a sane driving distance right away (no zoom carry-over) */
+  var bk=headingVec(camYaw);
+  camPosSm.set(v.x-bk.x*v.def.cam*0.85,v.y+2.6,v.z-bk.z*v.def.cam*0.85);
   $('runLabel').textContent='경적';
   $('jumpLabel').textContent='브레이크';
   joyBase.querySelector('#joyLabel').textContent='운전';
@@ -4619,7 +4641,9 @@ function exitVehicle(silent){
   var res=collide(ex,ez,v.y);
   player.x=res[0];player.z=res[1];player.y=groundHeightAt(player.x,player.z,v.y+0.4);
   player.vx=0;player.vz=0;player.vy=0;player.speed=0;player.grounded=true;
-  player.heading=v.heading;
+  player.heading=v.heading;player.pitch=0;camShake=0;
+  stick.root.scale.set(1,1,1);stick.root.rotation.x=0;
+  camDist=clamp(camDist,3.6,11);
   $('runLabel').textContent=runToggle?'걷기':'달리기';
   $('jumpLabel').textContent='점프';
   joyBase.querySelector('#joyLabel').textContent='이동';
@@ -4671,7 +4695,7 @@ function driveStep(dt,f,r){
   }
   /* move with collision substeps */
   var steps=Math.max(1,Math.ceil(Math.abs(v.speed)*dt/0.35));
-  var crashed=0;
+  var crashed=0,impact=0; /* impact = correction opposing travel (a real hit) */
   for(var s=0;s<steps;s++){
     var fv=headingVec(v.heading),rv=headingVec(v.heading+Math.PI/2);
     var nx=v.x+fv.x*v.speed*dt/steps,nz=v.z+fv.z*v.speed*dt/steps;
@@ -4682,30 +4706,40 @@ function driveStep(dt,f,r){
     for(var ci=0;ci<corners.length;ci++){
       var cx=nx+fv.x*corners[ci][0]+rv.x*corners[ci][1];
       var cz=nz+fv.z*corners[ci][0]+rv.z*corners[ci][1];
-      var res=collideOnce(cx,cz,v.y);
+      /* probe at the corner's own height on the slope, not the centre height */
+      var cy=v.y+Math.sin(v.pitch||0)*corners[ci][0];
+      var res=collideOnce(cx,cz,cy);
       var ox=res[0]-cx,oz=res[1]-cz,om=Math.hypot(ox,oz);
       if(om>0.02){corrX+=ox;corrZ+=oz;if(om>maxCorr)maxCorr=om;}
     }
     if(maxCorr>0.03){
       nx+=corrX*0.55;nz+=corrZ*0.55;
       crashed=Math.max(crashed,maxCorr);
+      impact=Math.max(impact,-(corrX*fv.x+corrZ*fv.z)*Math.sign(v.speed||1));
     }
     /* other vehicles */
     for(var vi=0;vi<vehicles.length;vi++){
       var o=vehicles[vi];if(o===v)continue;
+      if(Math.abs(o.y-v.y)>1.7)continue; /* traffic under/over the deck is not a crash */
       var dx=nx-o.x,dz=nz-o.z,d=Math.hypot(dx,dz),minD=(def.radius+o.def.radius)*0.72;
       if(d<minD&&d>0.01){
         nx=o.x+dx/d*minD;nz=o.z+dz/d*minD;
-        crashed=Math.max(crashed,0.3);
+        var overlap=minD-d;
+        crashed=Math.max(crashed,overlap);
+        impact=Math.max(impact,overlap*((dx*fv.x+dz*fv.z)/d<0?1:0.35));
         if(o.ai)o.speed*=0.4;
       }
     }
     v.x=nx;v.z=nz;
   }
-  if(crashed>0.16&&Math.abs(v.speed)>2.6){
+  /* A crash is a head-on correction at speed. Lateral scraping, deck
+     surfaces and traffic on another level never reach this branch. */
+  if(crashed>0.2&&impact>0.1&&Math.abs(v.speed)>3.2&&elapsed-(v._impactAt||-9)>0.9){
+    v._impactAt=elapsed;
     camShake=Math.min(0.5,Math.abs(v.speed)*0.03);
     thud(clamp(Math.abs(v.speed)*0.02,0.06,0.3));
     v.speed*=0.32;
+    stick.root.scale.set(1,1,1); /* a crash must never leave a giant character */
     if(elapsed-crashToastAt>5){
       crashToastAt=elapsed;
       toast('쾅! 부딪혔어요. 천천히 가세요.',2200);
@@ -4715,18 +4749,32 @@ function driveStep(dt,f,r){
         }
       });
     }
-  }else if(crashed>0.03){
+  }else if(crashed>0.05&&impact>0.04){
     v.speed*=Math.exp(-6*dt);
   }
   var dc=Math.hypot(v.x,v.z);
   if(dc>BOUND_R){v.x*=BOUND_R/dc;v.z*=BOUND_R/dc;v.speed*=0.5;}
-  /* ground height + pitch from the surface (decks, ramps) */
+  /* ground height + pitch from the surface (decks, ramps). Front of the
+     vehicle is -Z, so nose-up on a climb is rotation.x>0, i.e.
+     atan2(front-back) -- the old atan2(back-front) pitched the car (and
+     rider) INTO the ramp. Samples that fall off a deck edge or land on a
+     crossing deck are discarded so the pitch can never snap vertical. */
   var fv2=headingVec(v.heading);
-  var gy=groundHeightAt(v.x,v.z,v.y+0.7);
-  var gyF=groundHeightAt(v.x+fv2.x*def.len*0.38,v.z+fv2.z*def.len*0.38,v.y+0.7);
-  var gyB=groundHeightAt(v.x-fv2.x*def.len*0.38,v.z-fv2.z*def.len*0.38,v.y+0.7);
-  v.y=damp(v.y,gy,14,dt);
-  v.pitch=damp(v.pitch||0,Math.atan2(gyB-gyF,def.len*0.76),8,dt);
+  var gy=groundHeightAt(v.x,v.z,v.y+0.25);
+  var gyF=groundHeightAt(v.x+fv2.x*def.len*0.38,v.z+fv2.z*def.len*0.38,v.y+0.45);
+  var gyB=groundHeightAt(v.x-fv2.x*def.len*0.38,v.z-fv2.z*def.len*0.38,v.y+0.45);
+  if(Math.abs(gyF-gy)>1.5)gyF=gy;
+  if(Math.abs(gyB-gy)>1.5)gyB=gy;
+  if(gy<v.y-0.55){ /* drove off a deck edge: fall, don't float down */
+    v.vy=(v.vy||0)-22*dt;v.y+=v.vy*dt;
+    if(v.y<=gy){v.y=gy;v.vy=0;}
+  }else{
+    v.vy=0;
+    v.y=damp(v.y,gy,20,dt);               /* hug the deck/ramp surface */
+    if(Math.abs(gy-v.y)<0.015)v.y=gy;
+  }
+  var pitchTarget=clamp(Math.atan2(gyF-gyB,def.len*0.76),-0.38,0.38);
+  v.pitch=damp(v.pitch||0,pitchTarget,10,dt);
   v.roll=damp(v.roll||0,-v.steer*clamp(Math.abs(v.speed)/def.max,0,1)*(def.open?0.42:0.07),7,dt);
   vehTransform(v);
   v.wheels.forEach(function(w){
@@ -4744,9 +4792,12 @@ function driveStep(dt,f,r){
   var seat=def.seat,rv2=headingVec(v.heading+Math.PI/2);
   stick.root.position.set(
     v.x+rv2.x*seat.x-fv2.x*seat.z,
-    v.y+seat.y,
+    v.y+seat.y-Math.sin(v.pitch||0)*seat.z, /* seat rises/falls with the slope */
     v.z+rv2.z*seat.x-fv2.z*seat.z);
+  stick.root.rotation.order='YXZ';
   stick.root.rotation.y=-v.heading;
+  stick.root.rotation.x=v.pitch||0;          /* rider tilts with the ramp */
+  stick.root.scale.set(1,1,1);
   poseRiding(dt,v);
   if(startedAt===null&&Math.abs(v.speed)>1&&stage<GOALS.length)startedAt=elapsed;
   /* engine / motor sound */
@@ -4797,19 +4848,20 @@ function updateAiVehicle(v,dt){
   /* obstacle ahead: player, residents, other vehicles */
   var fv=headingVec(v.heading);
   var target=ai.cruise;
-  function checkObstacle(ox,oz,rad){
+  function checkObstacle(ox,oz,rad,oy){
+    if(oy!==undefined&&Math.abs(oy-v.y)>1.7)return; /* other level: ignore */
     var dx=ox-v.x,dz=oz-v.z,d=Math.hypot(dx,dz);
     if(d>13||d<0.1)return;
     var ahead=(dx*fv.x+dz*fv.z)/d;
     var lateral=Math.abs(dx*fv.z-dz*fv.x);
     if(ahead>0.82&&lateral<rad+1.1)target=Math.min(target,clamp((d-rad-3.4)*0.9,0,ai.cruise));
   }
-  checkObstacle(player.x,player.z,riding?riding.def.radius:0.5);
+  checkObstacle(player.x,player.z,riding?riding.def.radius:0.5,player.y);
   npcs.forEach(function(n){
-    if(Math.abs(n.x-v.x)<16&&Math.abs(n.z-v.z)<16)checkObstacle(n.x,n.z,0.5);
+    if(Math.abs(n.x-v.x)<16&&Math.abs(n.z-v.z)<16)checkObstacle(n.x,n.z,0.5,n.y);
   });
   vehicles.forEach(function(o){
-    if(o!==v&&Math.abs(o.x-v.x)<18&&Math.abs(o.z-v.z)<18)checkObstacle(o.x,o.z,o.def.radius*0.7);
+    if(o!==v&&Math.abs(o.x-v.x)<18&&Math.abs(o.z-v.z)<18)checkObstacle(o.x,o.z,o.def.radius*0.7,o.y);
   });
   /* someone standing right beside us probably wants a ride: stop */
   if(!riding&&Math.hypot(player.x-v.x,player.z-v.z)<v.def.radius+3.2)target=0;
@@ -4823,7 +4875,11 @@ function updateAiVehicle(v,dt){
   v.x=pt.x+rx*ai.lane;v.z=pt.z+rz*ai.lane;
   v.y=ai.route.hFn?ai.route.hFn(ai.d)+0.02:0;
   v.heading=angLerp(v.heading,Math.atan2(dx,-dz),1-Math.exp(-6*dt));
-  v.roll=0;v.pitch=0;
+  v.roll=0;
+  if(ai.route.hFn){ /* AI cars tilt on ramps too */
+    var hF=ai.route.hFn(ai.d+2.2*ai.dir),hB=ai.route.hFn(ai.d-2.2*ai.dir);
+    v.pitch=damp(v.pitch||0,clamp(Math.atan2(hF-hB,4.4),-0.38,0.38),8,dt);
+  }else v.pitch=damp(v.pitch||0,0,8,dt);
   vehTransform(v);
   v.wheels.forEach(function(w){w.spin.rotation.x-=v.speed*dt/w.r;if(w.front)w.steer.rotation.y=0;});
   if(v.type==='police'&&v.extra.lightR){
@@ -4910,14 +4966,14 @@ function updateWorld(dt){
   /* threats for dodging: fast vehicles near the player */
   var threats=[];
   if(riding&&Math.abs(riding.speed)>3.2)
-    threats.push({x:riding.x,z:riding.z,heading:riding.heading,speed:Math.abs(riding.speed),mine:true});
+    threats.push({x:riding.x,z:riding.z,y:riding.y,heading:riding.heading,speed:Math.abs(riding.speed),mine:true});
   vehicles.forEach(function(v){
     if(v.ai&&v.speed>3&&Math.hypot(v.x-player.x,v.z-player.z)<90)
-      threats.push({x:v.x,z:v.z,heading:v.heading,speed:v.speed});
+      threats.push({x:v.x,z:v.z,y:v.y,heading:v.heading,speed:v.speed});
   });
   cars.forEach(function(c){
     if(c.x!==undefined&&Math.hypot(c.x-player.x,c.z-player.z)<90)
-      threats.push({x:c.x,z:c.z,heading:Math.atan2(c.dx,-c.dz),speed:c.speed});
+      threats.push({x:c.x,z:c.z,y:0,heading:Math.atan2(c.dx,-c.dz),speed:c.speed});
   });
   var hour=gameMin/60;
   npcs.forEach(function(npc){
@@ -4942,6 +4998,7 @@ function updateWorld(dt){
     }else if(distP<75&&npc.state!=='talk'){
       for(var ti=0;ti<threats.length;ti++){
         var th=threats[ti];
+        if(Math.abs((th.y||0)-npc.y)>1.8)continue;
         var dx=npc.x-th.x,dz=npc.z-th.z,d=Math.hypot(dx,dz);
         if(d>10.5||d<0.1)continue;
         var fv=headingVec(th.heading);
@@ -5211,9 +5268,19 @@ function step(dt){
     airBlend=damp(airBlend,0,12,dt);
   }
 
-  /* stick figure transform + pose */
+  /* stick figure transform + pose: body tilts to the ramp/deck slope */
   stick.root.position.set(player.x,player.y,player.z);
+  stick.root.rotation.order='YXZ';
   stick.root.rotation.y=-player.heading;
+  var pfv=headingVec(player.heading);
+  var pgF=groundHeightAt(player.x+pfv.x*0.9,player.z+pfv.z*0.9,player.y+0.3);
+  var pgB=groundHeightAt(player.x-pfv.x*0.9,player.z-pfv.z*0.9,player.y+0.3);
+  if(Math.abs(pgF-player.y)>1.2)pgF=player.y;
+  if(Math.abs(pgB-player.y)>1.2)pgB=player.y;
+  var pPitch=player.grounded?clamp(Math.atan2(pgF-pgB,1.8),-0.32,0.32):0;
+  player.pitch=damp(player.pitch||0,pPitch,9,dt);
+  stick.root.rotation.x=player.pitch;
+  stick.root.scale.set(1,1,1);
   poseStick(dt,player.speed,airBlend>0.02?{vy:player.vy,blend:airBlend}:null);
   } /* end on-foot movement */
 
@@ -5261,14 +5328,20 @@ function step(dt){
       player.y+1.45+Math.sin(camPitch)*distEff,
       player.z-back.z*horiz);
     /* sweep head->camera and stop before the first wall/deck, so the
-       camera never ends up inside a structure (black screen) */
+       camera never ends up inside a structure (black screen). Two guards
+       against the "giant character" zoom: the sweep ignores the volume
+       right around the head, and the camera is NEVER allowed closer than
+       minCam to the player -- it slides up/back instead of into the face. */
+    camDist=clamp(camDist,3.6,11);camPitch=clamp(camPitch,0.04,1.15);
     var head=new THREE.Vector3(player.x,player.y+1.55,player.z);
+    var minCam=riding?Math.max(3.4,riding.def.cam*0.45):3.0;
     var segLen=head.distanceTo(want),hitT=1;
     var nSteps=Math.max(4,Math.ceil(segLen/0.32));
     for(var si=1;si<=nSteps;si++){
       var tt=si/nSteps;
+      if(tt*segLen<0.95)continue; /* head's own volume is not a wall */
       var cx=lerp(head.x,want.x,tt),cy=lerp(head.y,want.y,tt),cz=lerp(head.z,want.z,tt);
-      if(cameraBlocked(cx,cz,cy)){hitT=Math.max(0.14,(si-1.6)/nSteps);break;}
+      if(cameraBlocked(cx,cz,cy)){hitT=Math.max(minCam/segLen,(si-1.6)/nSteps);break;}
     }
     if(hitT<1){
       want.set(lerp(head.x,want.x,hitT),
@@ -5276,10 +5349,21 @@ function step(dt){
                lerp(head.z,want.z,hitT));
     }
     want.y=Math.max(want.y,0.55);
+    var wantDist=head.distanceTo(want);
+    if(wantDist<minCam){ /* push back out along the view ray, lifting if needed */
+      var dirv=want.clone().sub(head);
+      if(dirv.lengthSq()<0.01)dirv.set(-back.x,0.45,-back.z);
+      dirv.normalize();
+      want.copy(head).add(dirv.multiplyScalar(minCam));
+      want.y=Math.max(want.y,player.y+1.8);
+      for(var lift=0;lift<3&&cameraBlocked(want.x,want.z,want.y);lift++)want.y+=1.3;
+    }
+    if(!isFinite(camPosSm.x+camPosSm.y+camPosSm.z))camPosSm.copy(want);
     camPosSm.x=damp(camPosSm.x,want.x,11,dt);
     camPosSm.y=damp(camPosSm.y,want.y,11,dt);
     camPosSm.z=damp(camPosSm.z,want.z,11,dt);
-    if(cameraBlocked(camPosSm.x,camPosSm.z,camPosSm.y))camPosSm.copy(want);
+    if(camPosSm.distanceTo(head)<minCam*0.92)camPosSm.copy(want);
+    if(cameraBlocked(camPosSm.x,camPosSm.z,camPosSm.y)&&camPosSm.distanceTo(head)>=minCam*0.92)camPosSm.copy(want);
     camera.position.copy(camPosSm);
     camera.lookAt(player.x,player.y+(riding?riding.def.look:1.42),player.z);
   }
