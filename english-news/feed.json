@@ -2,6 +2,390 @@
  "v": 1,
  "articles": [
   {
+   "id": "2026-12-25-1",
+   "date": "2026-12-25",
+   "n": 1,
+   "section": "Weather",
+   "title": "Christmas Snow and Bitter Cold Head for Korea",
+   "deck": "Snow is expected in the southwest today, and the coldest air of the winter will follow.",
+   "body": [
+    {
+     "en": "Some parts of Korea may have a white Christmas this year. Rain or snow is expected from this afternoon in the Chungcheong and Jeolla regions. Temperatures will also start to drop quickly across the country.",
+     "ko": "올해 한국의 일부 지역은 화이트 크리스마스를 맞을 수 있다. 오늘 오후부터 충청과 전라 지역에 비나 눈이 올 것으로 예상된다. 전국의 기온도 빠르게 떨어지기 시작할 것이다.",
+     "s": [
+      [
+       "Some parts of Korea may have a white Christmas this year.",
+       "올해 한국의 일부 지역은 화이트 크리스마스를 맞을 수 있다."
+      ],
+      [
+       "Rain or snow is expected from this afternoon in the Chungcheong and Jeolla regions.",
+       "오늘 오후부터 충청과 전라 지역에 비나 눈이 올 것으로 예상된다."
+      ],
+      [
+       "Temperatures will also start to drop quickly across the country.",
+       "전국의 기온도 빠르게 떨어지기 시작할 것이다."
+      ]
+     ]
+    },
+    {
+     "en": "Tomorrow will feel very different from today. In Seoul, the morning low will go down from minus 1 degree to minus 13. Forecasters say it will be the strongest cold of this winter so far.",
+     "ko": "내일은 오늘과 아주 다르게 느껴질 것이다. 서울의 아침 최저기온은 영하 1도에서 영하 13도로 내려갈 것이다. 예보관들은 이번 겨울 들어 가장 강한 추위가 될 것이라고 말한다.",
+     "s": [
+      [
+       "Tomorrow will feel very different from today.",
+       "내일은 오늘과 아주 다르게 느껴질 것이다."
+      ],
+      [
+       "In Seoul, the morning low will go down from minus 1 degree to minus 13.",
+       "서울의 아침 최저기온은 영하 1도에서 영하 13도로 내려갈 것이다."
+      ],
+      [
+       "Forecasters say it will be the strongest cold of this winter so far.",
+       "예보관들은 이번 겨울 들어 가장 강한 추위가 될 것이라고 말한다."
+      ]
+     ]
+    },
+    {
+     "en": "Snow may pile up on the west coast of Jeolla and on Jeju Island. Some places there could get more than 30 centimeters by Saturday. At times, 3 to 5 centimeters may fall in just one hour.",
+     "ko": "전라 서해안과 제주도에는 눈이 쌓일 수 있다. 그중 일부 지역에는 토요일까지 30센티미터가 넘는 눈이 올 수 있다. 때때로 한 시간 만에 3~5센티미터가 내릴 수도 있다.",
+     "s": [
+      [
+       "Snow may pile up on the west coast of Jeolla and on Jeju Island.",
+       "전라 서해안과 제주도에는 눈이 쌓일 수 있다."
+      ],
+      [
+       "Some places there could get more than 30 centimeters by Saturday.",
+       "그중 일부 지역에는 토요일까지 30센티미터가 넘는 눈이 올 수 있다."
+      ],
+      [
+       "At times, 3 to 5 centimeters may fall in just one hour.",
+       "때때로 한 시간 만에 3~5센티미터가 내릴 수도 있다."
+      ]
+     ]
+    },
+    {
+     "en": "On Sunday afternoon, snow is likely to reach the Seoul area as well. The cold can also freeze water pipes, so people should watch out for damage at home. If you have travel plans, check the latest forecast before you leave.",
+     "ko": "일요일 오후에는 서울 등 수도권에도 눈이 올 가능성이 크다. 추위로 수도관이 얼 수도 있으니 집에 피해가 없는지 조심해야 한다. 여행 계획이 있다면 출발하기 전에 최신 예보를 확인하자.",
+     "s": [
+      [
+       "On Sunday afternoon, snow is likely to reach the Seoul area as well.",
+       "일요일 오후에는 서울 등 수도권에도 눈이 올 가능성이 크다."
+      ],
+      [
+       "The cold can also freeze water pipes, so people should watch out for damage at home.",
+       "추위로 수도관이 얼 수도 있으니 집에 피해가 없는지 조심해야 한다."
+      ],
+      [
+       "If you have travel plans, check the latest forecast before you leave.",
+       "여행 계획이 있다면 출발하기 전에 최신 예보를 확인하자."
+      ]
+     ]
+    }
+   ],
+   "summary": [
+    "성탄절 오후부터 충청·전라 지역에 비나 눈이 오고 전국 기온이 빠르게 떨어진다.",
+    "26일 서울 아침 기온은 영하 13도로, 올겨울 가장 강한 추위가 예상된다.",
+    "전라 서해안과 제주 일부에는 30cm가 넘는 눈이, 일요일 오후에는 수도권에도 눈이 예보됐다."
+   ],
+   "expressions": [
+    {
+     "en": "go down",
+     "find": "go down",
+     "ko": "(기온·수치가) 내려가다",
+     "ex": "Prices usually go down after the holidays.",
+     "exko": "연휴가 지나면 보통 가격이 내려간다."
+    },
+    {
+     "en": "pile up",
+     "find": "pile up",
+     "ko": "쌓이다",
+     "ex": "Don't let the dishes pile up in the sink.",
+     "exko": "싱크대에 설거지가 쌓이게 두지 마."
+    },
+    {
+     "en": "watch out for",
+     "find": "watch out for",
+     "ko": "~을 조심하다, 주의하다",
+     "ex": "Watch out for cars when you cross the street.",
+     "exko": "길을 건널 때 차를 조심해."
+    },
+    {
+     "en": "be likely to",
+     "find": "is likely to",
+     "ko": "~할 가능성이 크다",
+     "ex": "The bus is likely to be late today.",
+     "exko": "오늘은 버스가 늦을 가능성이 커."
+    },
+    {
+     "en": "at times",
+     "find": "At times",
+     "ko": "때때로, 이따금",
+     "ex": "My job is hard at times, but I like it.",
+     "exko": "내 일은 때때로 힘들지만 나는 좋아한다."
+    }
+   ],
+   "source": {
+    "name": "경향신문",
+    "url": "https://www.khan.co.kr/article/202612241544001/"
+   }
+  },
+  {
+   "id": "2026-12-25-2",
+   "date": "2026-12-25",
+   "n": 2,
+   "section": "Economy",
+   "title": "Korean Shoppers Feel Less Hopeful for a Third Month",
+   "deck": "A central bank survey also shows that fewer people expect home prices to keep rising.",
+   "body": [
+    {
+     "en": "Korean consumers are feeling less hopeful about the economy. The Bank of Korea said Thursday that its consumer mood index fell to 102.0 in December. It was the third monthly drop in a row.",
+     "ko": "한국 소비자들은 경제에 대해 전보다 덜 희망적으로 느끼고 있다. 한국은행은 12월 소비자심리지수가 102.0으로 떨어졌다고 목요일에 밝혔다. 석 달 연속 하락이었다.",
+     "s": [
+      [
+       "Korean consumers are feeling less hopeful about the economy.",
+       "한국 소비자들은 경제에 대해 전보다 덜 희망적으로 느끼고 있다."
+      ],
+      [
+       "The Bank of Korea said Thursday that its consumer mood index fell to 102.0 in December.",
+       "한국은행은 12월 소비자심리지수가 102.0으로 떨어졌다고 목요일에 밝혔다."
+      ],
+      [
+       "It was the third monthly drop in a row.",
+       "석 달 연속 하락이었다."
+      ]
+     ]
+    },
+    {
+     "en": "The index was 103.1 in November. A number above 100 means that people are more positive than the long-term average. So the mood is still not bad, but it is getting weaker.",
+     "ko": "이 지수는 11월에 103.1이었다. 100보다 높은 수치는 사람들이 장기 평균보다 더 긍정적이라는 뜻이다. 그러니 분위기가 아직 나쁘지는 않지만 약해지고 있다.",
+     "s": [
+      [
+       "The index was 103.1 in November.",
+       "이 지수는 11월에 103.1이었다."
+      ],
+      [
+       "A number above 100 means that people are more positive than the long-term average.",
+       "100보다 높은 수치는 사람들이 장기 평균보다 더 긍정적이라는 뜻이다."
+      ],
+      [
+       "So the mood is still not bad, but it is getting weaker.",
+       "그러니 분위기가 아직 나쁘지는 않지만 약해지고 있다."
+      ]
+     ]
+    },
+    {
+     "en": "People were most worried about the economy right now. The bank pointed to falling stock prices and uncertainty in the chip industry. Views on finding a job also got worse.",
+     "ko": "사람들은 현재 경기를 가장 많이 걱정했다. 한국은행은 주가 하락과 반도체 산업의 불확실성을 이유로 들었다. 일자리를 구하는 일에 대한 전망도 나빠졌다.",
+     "s": [
+      [
+       "People were most worried about the economy right now.",
+       "사람들은 현재 경기를 가장 많이 걱정했다."
+      ],
+      [
+       "The bank pointed to falling stock prices and uncertainty in the chip industry.",
+       "한국은행은 주가 하락과 반도체 산업의 불확실성을 이유로 들었다."
+      ],
+      [
+       "Views on finding a job also got worse.",
+       "일자리를 구하는 일에 대한 전망도 나빠졌다."
+      ]
+     ]
+    },
+    {
+     "en": "The biggest change was in the housing market. The index for future home prices fell from 118 to 106, the largest drop in nine months. Higher loan rates and new government measures helped cool down people's hopes for higher prices.",
+     "ko": "가장 큰 변화는 주택 시장에서 나타났다. 앞으로의 집값에 대한 지수는 118에서 106으로 떨어져 9개월 만에 가장 크게 하락했다. 오른 대출 금리와 정부의 새 대책이 집값 상승에 대한 기대를 식히는 데 영향을 주었다.",
+     "s": [
+      [
+       "The biggest change was in the housing market.",
+       "가장 큰 변화는 주택 시장에서 나타났다."
+      ],
+      [
+       "The index for future home prices fell from 118 to 106, the largest drop in nine months.",
+       "앞으로의 집값에 대한 지수는 118에서 106으로 떨어져 9개월 만에 가장 크게 하락했다."
+      ],
+      [
+       "Higher loan rates and new government measures helped cool down people's hopes for higher prices.",
+       "오른 대출 금리와 정부의 새 대책이 집값 상승에 대한 기대를 식히는 데 영향을 주었다."
+      ]
+     ]
+    }
+   ],
+   "summary": [
+    "12월 소비자심리지수가 102.0으로 석 달 연속 떨어졌다.",
+    "한국은행은 주가 하락과 반도체 산업의 불확실성을 이유로 꼽았다.",
+    "주택가격전망지수는 118에서 106으로 내려 9개월 만에 가장 크게 하락했다."
+   ],
+   "expressions": [
+    {
+     "en": "in a row",
+     "find": "in a row",
+     "ko": "연속으로, 잇달아",
+     "ex": "It rained for three days in a row.",
+     "exko": "사흘 연속으로 비가 왔다."
+    },
+    {
+     "en": "point to",
+     "find": "pointed to",
+     "ko": "~을 이유로 들다, 지적하다",
+     "ex": "Doctors point to stress as one cause.",
+     "exko": "의사들은 스트레스를 한 원인으로 든다."
+    },
+    {
+     "en": "get worse",
+     "find": "got worse",
+     "ko": "나빠지다, 악화되다",
+     "ex": "My cold got worse last night.",
+     "exko": "어젯밤에 감기가 더 심해졌다."
+    },
+    {
+     "en": "cool down",
+     "find": "cool down",
+     "ko": "식히다, 가라앉히다",
+     "ex": "Open the window to cool down the room.",
+     "exko": "방을 식히게 창문을 열어."
+    },
+    {
+     "en": "right now",
+     "find": "right now",
+     "ko": "지금, 현재",
+     "ex": "I can't talk right now.",
+     "exko": "지금은 통화할 수 없어."
+    }
+   ],
+   "source": {
+    "name": "공감신문",
+    "url": "https://www.gokorea.kr/news/articleView.html?idxno=890382"
+   }
+  },
+  {
+   "id": "2026-12-25-3",
+   "date": "2026-12-25",
+   "n": 3,
+   "section": "Science",
+   "title": "KAIST Links Two Groups of Nerve Cells With a Chip",
+   "deck": "An artificial nerve cell helped two separate networks of living cells work together.",
+   "body": [
+    {
+     "en": "Researchers at KAIST have built a small electronic bridge between living nerve cells. They used an artificial nerve cell made from a silicon chip device. The school announced the results on Thursday.",
+     "ko": "KAIST 연구진이 살아 있는 신경세포 사이에 작은 전자 다리를 만들었다. 이들은 실리콘 반도체 소자로 만든 인공 신경세포를 사용했다. 학교 측은 이 결과를 목요일에 발표했다.",
+     "s": [
+      [
+       "Researchers at KAIST have built a small electronic bridge between living nerve cells.",
+       "KAIST 연구진이 살아 있는 신경세포 사이에 작은 전자 다리를 만들었다."
+      ],
+      [
+       "They used an artificial nerve cell made from a silicon chip device.",
+       "이들은 실리콘 반도체 소자로 만든 인공 신경세포를 사용했다."
+      ],
+      [
+       "The school announced the results on Thursday.",
+       "학교 측은 이 결과를 목요일에 발표했다."
+      ]
+     ]
+    },
+    {
+     "en": "Real nerve cells and electronic parts use different kinds of signals. In the past, scientists had to rely on an outside computer to connect them. The KAIST team came up with a circuit that changes the signals in both directions.",
+     "ko": "진짜 신경세포와 전자 부품은 서로 다른 종류의 신호를 쓴다. 과거에는 과학자들이 둘을 연결하려면 외부 컴퓨터에 의존해야 했다. KAIST 연구팀은 신호를 양쪽 방향으로 바꿔 주는 회로를 생각해 냈다.",
+     "s": [
+      [
+       "Real nerve cells and electronic parts use different kinds of signals.",
+       "진짜 신경세포와 전자 부품은 서로 다른 종류의 신호를 쓴다."
+      ],
+      [
+       "In the past, scientists had to rely on an outside computer to connect them.",
+       "과거에는 과학자들이 둘을 연결하려면 외부 컴퓨터에 의존해야 했다."
+      ],
+      [
+       "The KAIST team came up with a circuit that changes the signals in both directions.",
+       "KAIST 연구팀은 신호를 양쪽 방향으로 바꿔 주는 회로를 생각해 냈다."
+      ]
+     ]
+    },
+    {
+     "en": "The team then put the artificial cell between two separate networks of cells. The two networks then became active in the same rhythm. The researchers could also control how signals passed between them.",
+     "ko": "연구팀은 그다음 인공 세포를 떨어져 있는 두 세포 네트워크 사이에 놓았다. 그러자 두 네트워크는 같은 리듬으로 활동하게 되었다. 연구진은 둘 사이에 신호가 전달되는 방식도 조절할 수 있었다.",
+     "s": [
+      [
+       "The team then put the artificial cell between two separate networks of cells.",
+       "연구팀은 그다음 인공 세포를 떨어져 있는 두 세포 네트워크 사이에 놓았다."
+      ],
+      [
+       "The two networks then became active in the same rhythm.",
+       "그러자 두 네트워크는 같은 리듬으로 활동하게 되었다."
+      ],
+      [
+       "The researchers could also control how signals passed between them.",
+       "연구진은 둘 사이에 신호가 전달되는 방식도 조절할 수 있었다."
+      ]
+     ]
+    },
+    {
+     "en": "One day, this idea could help signals get around damaged nerves. However, the tests were carried out only on cells grown in a lab. More work is needed to show that it is safe and lasts a long time in the body.",
+     "ko": "언젠가 이 아이디어는 신호가 손상된 신경을 돌아서 가도록 도울 수 있을 것이다. 그러나 실험은 실험실에서 기른 세포로만 진행되었다. 몸속에서 안전하고 오래간다는 것을 보여 주려면 연구가 더 필요하다.",
+     "s": [
+      [
+       "One day, this idea could help signals get around damaged nerves.",
+       "언젠가 이 아이디어는 신호가 손상된 신경을 돌아서 가도록 도울 수 있을 것이다."
+      ],
+      [
+       "However, the tests were carried out only on cells grown in a lab.",
+       "그러나 실험은 실험실에서 기른 세포로만 진행되었다."
+      ],
+      [
+       "More work is needed to show that it is safe and lasts a long time in the body.",
+       "몸속에서 안전하고 오래간다는 것을 보여 주려면 연구가 더 필요하다."
+      ]
+     ]
+    }
+   ],
+   "summary": [
+    "KAIST 연구진이 반도체 인공 신경세포로 떨어진 두 신경망을 연결했다.",
+    "외부 컴퓨터 없이 신호를 양방향으로 바꾸는 회로를 써서 두 신경망이 같은 리듬으로 움직였다.",
+    "손상된 신경을 우회하는 데 쓰일 수 있지만, 아직 배양 세포로 한 기초 연구 단계다."
+   ],
+   "expressions": [
+    {
+     "en": "come up with",
+     "find": "came up with",
+     "ko": "~을 생각해 내다, 고안하다",
+     "ex": "She came up with a great idea for the party.",
+     "exko": "그녀는 파티에 쓸 멋진 아이디어를 생각해 냈다."
+    },
+    {
+     "en": "rely on",
+     "find": "rely on",
+     "ko": "~에 의존하다, 기대다",
+     "ex": "You can always rely on me.",
+     "exko": "언제든 나에게 기대도 돼."
+    },
+    {
+     "en": "get around",
+     "find": "get around",
+     "ko": "~을 돌아서 가다, 피해 가다",
+     "ex": "We took a side road to get around the traffic.",
+     "exko": "우리는 교통 체증을 피해 가려고 옆길로 갔다."
+    },
+    {
+     "en": "carry out",
+     "find": "carried out",
+     "ko": "(실험·계획을) 수행하다, 실시하다",
+     "ex": "We carried out the plan last week.",
+     "exko": "우리는 지난주에 그 계획을 실행했다."
+    },
+    {
+     "en": "one day",
+     "find": "One day",
+     "ko": "언젠가",
+     "ex": "One day, I want to live by the sea.",
+     "exko": "언젠가 나는 바닷가에 살고 싶다."
+    }
+   ],
+   "source": {
+    "name": "헬로티",
+    "url": "https://www.hellot.net/news/article.html?no=117393"
+   }
+  },
+  {
    "body": [
     {
      "en": "South Korea's Constitutional Court has struck down a Supreme Court ruling for the first time under a new system that lets people challenge final court decisions.",
