@@ -1,0 +1,215 @@
+{
+ "v": 1,
+ "articles": [
+  {
+   "body": [
+    {
+     "en": "South Korea's Constitutional Court has struck down a Supreme Court ruling for the first time under a new system that lets people challenge final court decisions.",
+     "ko": "헌법재판소가 확정 판결에 이의를 제기할 수 있게 한 새 제도 아래에서 처음으로 대법원 판결을 취소했다."
+    },
+    {
+     "en": "The case was brought by the drugmaker GC Biopharma, known in Korea as Green Cross. The company had been fined over claims of bid rigging in vaccine tenders. It sued to cancel the fine and lost, even though it was cleared of wrongdoing in a criminal trial over the same conduct.",
+     "ko": "이 사건은 국내에서 녹십자로 알려진 제약사 GC녹십자가 제기했다. 회사는 백신 입찰 담합을 이유로 과징금을 부과받았다. 과징금을 취소해 달라는 소송을 냈지만 패소했는데, 같은 행위를 다룬 형사재판에서는 무죄가 확정된 상태였다."
+    },
+    {
+     "en": "The Supreme Court had dismissed the company's appeal without examining it in detail. In a unanimous decision, the Constitutional Court said that step violated the company's right to a trial.",
+     "ko": "대법원은 회사의 상고를 자세히 심리하지 않고 기각했다. 헌재는 재판관 전원일치로 이 조치가 회사의 재판받을 권리를 침해했다고 밝혔다."
+    },
+    {
+     "en": "The ruling does not strike down the fast-track dismissal system itself. Still, some judges worry that the new process may favor large companies that can afford long legal battles.",
+     "ko": "이번 결정이 심리 없이 기각하는 제도 자체를 무효로 한 것은 아니다. 다만 법원 안에서는 새 절차가 긴 소송을 감당할 수 있는 대기업에 유리할 수 있다는 우려가 나온다."
+    }
+   ],
+   "date": "2026-12-23",
+   "deck": "The justices said the top court had turned away a drugmaker's appeal without a proper hearing.",
+   "expressions": [
+    {
+     "en": "strike down",
+     "ex": "The court struck down the law.",
+     "exko": "법원이 그 법을 무효로 했다.",
+     "find": "struck down",
+     "ko": "(법원이 판결·법률을) 무효로 하다, 취소하다"
+    },
+    {
+     "en": "bid rigging",
+     "ex": "The firms were accused of bid rigging.",
+     "exko": "그 회사들은 입찰 담합 혐의를 받았다.",
+     "ko": "입찰 담합"
+    },
+    {
+     "en": "be cleared of",
+     "ex": "She was cleared of all charges.",
+     "exko": "그는 모든 혐의를 벗었다.",
+     "find": "cleared of",
+     "ko": "~의 혐의를 벗다"
+    },
+    {
+     "en": "dismiss an appeal",
+     "ex": "The judge dismissed the appeal.",
+     "exko": "판사가 항소를 기각했다.",
+     "find": "dismissed the company's appeal",
+     "ko": "상소를 기각하다"
+    },
+    {
+     "en": "unanimous decision",
+     "ex": "It was a unanimous decision by the board.",
+     "exko": "이사회의 만장일치 결정이었다.",
+     "ko": "만장일치 결정"
+    }
+   ],
+   "n": 1,
+   "section": "Law",
+   "source": {
+    "name": "뉴스1",
+    "url": "https://www.news1.kr/society/court-prosecution/6396839"
+   },
+   "summary": [
+    "헌재가 재판소원 제도 시행 후 처음으로 대법원 판결을 취소했다.",
+    "녹십자의 상고를 자세히 심리하지 않고 기각한 것이 재판받을 권리를 침해했다고 봤다.",
+    "제도 자체를 없앤 것은 아니며, 대기업에 유리할 수 있다는 우려도 있다."
+   ],
+   "title": "In a First, Constitutional Court Overturns a Supreme Court Ruling",
+   "id": "2026-12-23-1"
+  },
+  {
+   "body": [
+    {
+     "en": "The government and the ruling party are pushing a bill that would merge Korea's two retirement systems into one. Traditional severance pay, usually paid as a lump sum when a worker leaves, would give way to retirement pensions.",
+     "ko": "정부와 여당이 둘로 나뉜 퇴직급여 제도를 하나로 합치는 법안을 추진하고 있다. 퇴사할 때 보통 일시금으로 받던 기존 퇴직금은 퇴직연금으로 바뀌게 된다."
+    },
+    {
+     "en": "Under the plan, companies would have to set aside retirement money outside the firm. The rule would be phased in: workplaces with 100 or more employees from 2028, those with 10 to 99 from 2029, and the smallest from 2030.",
+     "ko": "이 방안에 따르면 회사는 퇴직급여를 회사 밖에 따로 적립해야 한다. 규정은 단계적으로 시행된다: 100인 이상 사업장은 2028년, 10~99인은 2029년, 가장 작은 사업장은 2030년부터다."
+    },
+    {
+     "en": "The goal is to protect workers when a company runs into trouble. According to the Labor Ministry, severance pay made up 41.1 percent of all unpaid wages last year.",
+     "ko": "목표는 회사가 어려워졌을 때 노동자를 보호하는 것이다. 노동부에 따르면 지난해 전체 체불임금의 41.1%가 퇴직금이었다."
+    },
+    {
+     "en": "The bill still has to pass the National Assembly. Some also warn that very small businesses will need help to adapt to the new rules.",
+     "ko": "법안은 아직 국회를 통과해야 한다. 아주 작은 사업장이 새 규정에 적응하려면 도움이 필요하다는 지적도 있다."
+    }
+   ],
+   "date": "2026-12-23",
+   "deck": "A new bill would require every workplace to set retirement money aside, starting with larger firms in 2028.",
+   "expressions": [
+    {
+     "en": "lump sum",
+     "ex": "He took his bonus as a lump sum.",
+     "exko": "그는 보너스를 일시금으로 받았다.",
+     "ko": "일시금, 한 번에 받는 돈"
+    },
+    {
+     "en": "give way to",
+     "ex": "Cash is giving way to cards.",
+     "exko": "현금이 카드에 자리를 내주고 있다.",
+     "ko": "~로 바뀌다, ~에 자리를 내주다"
+    },
+    {
+     "en": "set aside",
+     "ex": "Set aside some money each month.",
+     "exko": "매달 돈을 조금씩 따로 떼어 두세요.",
+     "ko": "따로 떼어 두다, 적립하다"
+    },
+    {
+     "en": "phase in",
+     "ex": "The new system will be phased in.",
+     "exko": "새 시스템은 단계적으로 도입된다.",
+     "find": "phased in",
+     "ko": "단계적으로 도입하다"
+    },
+    {
+     "en": "make up",
+     "ex": "Women make up half of the team.",
+     "exko": "여성이 팀의 절반을 차지한다.",
+     "find": "made up",
+     "ko": "(비율을) 차지하다"
+    }
+   ],
+   "n": 2,
+   "section": "Economy",
+   "source": {
+    "name": "정책브리핑",
+    "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148974546"
+   },
+   "summary": [
+    "퇴직금과 퇴직연금을 퇴직연금 하나로 합치는 법안이 추진되고 있다.",
+    "회사 밖 적립 의무는 2028년 100인 이상 사업장부터 2030년까지 단계적으로 적용된다.",
+    "지난해 체불임금의 41.1%가 퇴직금이었고, 법안은 아직 국회 통과 전이다."
+   ],
+   "title": "Korea Moves to Replace Lump-Sum Severance With Pensions",
+   "id": "2026-12-23-2"
+  },
+  {
+   "body": [
+    {
+     "en": "The government on Wednesday designated three areas on Jeju Island as special disaster zones after a hailstorm battered farms in early December.",
+     "ko": "정부가 12월 초 우박이 농가를 강타한 제주도의 세 지역을 수요일 특별재난지역으로 선포했다."
+    },
+    {
+     "en": "The zones are Namwon, Seongsan and Pyoseon in the city of Seogwipo. The storm hit on Dec. 6, just as farmers were harvesting tangerines and growing winter radishes. Damage is estimated at about 11.4 billion won.",
+     "ko": "해당 지역은 서귀포시 남원읍, 성산읍, 표선면이다. 우박은 농민들이 감귤을 수확하고 겨울무를 기르던 12월 6일에 쏟아졌다. 피해액은 약 114억 원으로 추산된다."
+    },
+    {
+     "en": "The status means the central government will cover a larger share of the recovery costs. Residents will also be eligible for more types of support, up to 38 in total.",
+     "ko": "특별재난지역이 되면 중앙정부가 복구비를 더 많이 부담한다. 주민들도 최대 38가지까지 더 많은 지원을 받을 수 있다."
+    },
+    {
+     "en": "Jeju officials plan to pay out disaster relief money in January, ahead of schedule. They are also working to keep damaged fruit off the market.",
+     "ko": "제주도는 재난지원금을 예정보다 이른 1월에 지급할 계획이다. 상한 과일이 시장에 나오지 않도록 하는 방안도 추진하고 있다."
+    }
+   ],
+   "date": "2026-12-23",
+   "deck": "It is the first time in Korea that hail alone has led to the designation, reports say.",
+   "expressions": [
+    {
+     "en": "designate A as B",
+     "ex": "The park was designated as a heritage site.",
+     "exko": "그 공원은 유산으로 지정됐다.",
+     "find": "designated",
+     "ko": "A를 B로 지정하다"
+    },
+    {
+     "en": "batter",
+     "ex": "Strong winds battered the coast.",
+     "exko": "강풍이 해안을 강타했다.",
+     "find": "battered",
+     "ko": "(폭풍 등이) 강타하다"
+    },
+    {
+     "en": "be estimated at",
+     "ex": "The cost is estimated at $2 million.",
+     "exko": "비용은 200만 달러로 추산된다.",
+     "find": "estimated at",
+     "ko": "~로 추산되다"
+    },
+    {
+     "en": "be eligible for",
+     "ex": "Students are eligible for a discount.",
+     "exko": "학생은 할인을 받을 수 있다.",
+     "find": "eligible for",
+     "ko": "~의 자격이 있다"
+    },
+    {
+     "en": "ahead of schedule",
+     "ex": "We finished ahead of schedule.",
+     "exko": "우리는 예정보다 일찍 끝냈다.",
+     "ko": "예정보다 일찍"
+    }
+   ],
+   "n": 3,
+   "section": "National",
+   "source": {
+    "name": "경향신문",
+    "url": "https://www.khan.co.kr/article/202612231709001/"
+   },
+   "summary": [
+    "우박 피해를 본 제주 남원·성산·표선이 특별재난지역으로 선포됐다.",
+    "피해액은 약 114억 원이며, 우박으로 선포된 것은 전국에서 처음이다.",
+    "복구비 국비 지원이 늘고, 재난지원금은 1월 중 앞당겨 지급될 예정이다."
+   ],
+   "title": "Hail-Hit Jeju Towns Named Special Disaster Zones",
+   "id": "2026-12-23-3"
+  }
+ ]
+}
