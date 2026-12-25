@@ -2,6 +2,378 @@
  "v": 1,
  "articles": [
   {
+   "id": "2026-12-26-1",
+   "date": "2026-12-26",
+   "n": 1,
+   "section": "Society",
+   "title": "Newlyweds to Get 1 Million Won Under Korea's 2027 Plan",
+   "deck": "The government also plans larger payments for families with new babies.",
+   "body": [
+    {
+     "en": "Couples who get married in Korea next year may receive a cash gift from the government. The plan is part of new population policies announced this week.",
+     "ko": "내년에 한국에서 결혼하는 부부는 정부로부터 현금 지원을 받을 수 있다. 이 계획은 이번 주에 발표된 새 인구 정책의 일부다.",
+     "s": [
+      [
+       "Couples who get married in Korea next year may receive a cash gift from the government.",
+       "내년에 한국에서 결혼하는 부부는 정부로부터 현금 지원을 받을 수 있다."
+      ],
+      [
+       "The plan is part of new population policies announced this week.",
+       "이 계획은 이번 주에 발표된 새 인구 정책의 일부다."
+      ]
+     ]
+    },
+    {
+     "en": "Each person will get 500,000 won, or 1 million won per couple. To qualify for the money, couples must register their marriage in 2027 or later. Their income will not matter, but they will have to wait until the second half of the year to apply.",
+     "ko": "한 사람당 50만 원, 부부 기준으로 100만 원을 받게 된다. 이 돈을 받을 자격을 얻으려면 2027년 이후에 혼인신고를 해야 한다. 소득은 상관없지만, 신청하려면 하반기까지 기다려야 한다.",
+     "s": [
+      [
+       "Each person will get 500,000 won, or 1 million won per couple.",
+       "한 사람당 50만 원, 부부 기준으로 100만 원을 받게 된다."
+      ],
+      [
+       "To qualify for the money, couples must register their marriage in 2027 or later.",
+       "이 돈을 받을 자격을 얻으려면 2027년 이후에 혼인신고를 해야 한다."
+      ],
+      [
+       "Their income will not matter, but they will have to wait until the second half of the year to apply.",
+       "소득은 상관없지만, 신청하려면 하반기까지 기다려야 한다."
+      ]
+     ]
+    },
+    {
+     "en": "Families with new babies will also get help. They will receive between 10 million and 20 million won, depending on where they live and how many children they have. The money will be paid in four parts over one year.",
+     "ko": "아기가 태어난 가정도 도움을 받는다. 사는 지역과 자녀 수에 따라 1,000만 원에서 2,000만 원을 받는다. 이 돈은 1년에 걸쳐 네 번으로 나누어 지급된다.",
+     "s": [
+      [
+       "Families with new babies will also get help.",
+       "아기가 태어난 가정도 도움을 받는다."
+      ],
+      [
+       "They will receive between 10 million and 20 million won, depending on where they live and how many children they have.",
+       "사는 지역과 자녀 수에 따라 1,000만 원에서 2,000만 원을 받는다."
+      ],
+      [
+       "The money will be paid in four parts over one year.",
+       "이 돈은 1년에 걸쳐 네 번으로 나누어 지급된다."
+      ]
+     ]
+    },
+    {
+     "en": "Birth payments are set to start in July. However, babies born in the first half of 2027 will not miss out. The government still has to work out the detailed steps for the marriage payment.",
+     "ko": "출산 지원금은 7월에 시작될 예정이다. 하지만 2027년 상반기에 태어난 아기도 혜택을 놓치지 않는다. 정부는 결혼 지원금의 세부 절차를 아직 더 정해야 한다.",
+     "s": [
+      [
+       "Birth payments are set to start in July.",
+       "출산 지원금은 7월에 시작될 예정이다."
+      ],
+      [
+       "However, babies born in the first half of 2027 will not miss out.",
+       "하지만 2027년 상반기에 태어난 아기도 혜택을 놓치지 않는다."
+      ],
+      [
+       "The government still has to work out the detailed steps for the marriage payment.",
+       "정부는 결혼 지원금의 세부 절차를 아직 더 정해야 한다."
+      ]
+     ]
+    }
+   ],
+   "summary": [
+    "2027년부터 혼인신고를 하는 부부는 소득과 관계없이 100만 원을 받을 예정이다.",
+    "출산 가정은 지역과 출생 순서에 따라 1,000만~2,000만 원을 네 번에 나눠 받는다.",
+    "결혼 지원금 신청은 내년 하반기, 출산 지원금은 7월에 시작될 예정이다."
+   ],
+   "expressions": [
+    {
+     "en": "qualify for",
+     "find": "qualify for",
+     "ko": "~을 받을 자격이 되다",
+     "ex": "Do I qualify for a student discount?",
+     "exko": "제가 학생 할인을 받을 수 있나요?"
+    },
+    {
+     "en": "depending on",
+     "find": "depending on",
+     "ko": "~에 따라",
+     "ex": "The price changes depending on the season.",
+     "exko": "가격은 계절에 따라 달라져요."
+    },
+    {
+     "en": "be set to",
+     "find": "are set to",
+     "ko": "~할 예정이다",
+     "ex": "The movie is set to open next week.",
+     "exko": "그 영화는 다음 주에 개봉할 예정이에요."
+    },
+    {
+     "en": "miss out",
+     "find": "miss out",
+     "ko": "(좋은 기회나 혜택을) 놓치다",
+     "ex": "Come early, or you will miss out.",
+     "exko": "일찍 오세요, 안 그러면 놓칠 거예요."
+    },
+    {
+     "en": "work out",
+     "find": "work out",
+     "ko": "(방법이나 세부 내용을) 정하다, 마련하다",
+     "ex": "We need to work out a plan for the trip.",
+     "exko": "우리는 여행 계획을 세워야 해요."
+    }
+   ],
+   "source": {
+    "name": "서울신문",
+    "url": "https://www.seoul.co.kr/news/society/2026/12/24/20261224012008"
+   }
+  },
+  {
+   "id": "2026-12-26-2",
+   "date": "2026-12-26",
+   "n": 2,
+   "section": "Science",
+   "title": "Seeds Inspire a Tiny Sensor That Can Feel a Heartbeat",
+   "deck": "Researchers in Korea used very small cracks to make a flexible sensor far more sensitive.",
+   "body": [
+    {
+     "en": "A seed breaks its shell when it starts to grow. A team at Pukyong National University used this idea to come up with a new sensor.",
+     "ko": "씨앗은 자라기 시작할 때 껍질을 깬다. 국립부경대 연구팀은 이 아이디어를 이용해 새로운 센서를 생각해 냈다.",
+     "s": [
+      [
+       "A seed breaks its shell when it starts to grow.",
+       "씨앗은 자라기 시작할 때 껍질을 깬다."
+      ],
+      [
+       "A team at Pukyong National University used this idea to come up with a new sensor.",
+       "국립부경대 연구팀은 이 아이디어를 이용해 새로운 센서를 생각해 냈다."
+      ]
+     ]
+    },
+    {
+     "en": "The researchers put tiny particles into soft silicone rubber and covered it with thin gold. When they heated it, the particles grew and made small cracks in the gold. In the past, it was hard to control where such cracks would show up.",
+     "ko": "연구진은 부드러운 실리콘 고무에 아주 작은 입자를 넣고 그 위를 얇은 금으로 덮었다. 열을 가하자 입자가 커지면서 금에 작은 틈이 생겼다. 예전에는 이런 틈이 어디에 나타날지 조절하기가 어려웠다.",
+     "s": [
+      [
+       "The researchers put tiny particles into soft silicone rubber and covered it with thin gold.",
+       "연구진은 부드러운 실리콘 고무에 아주 작은 입자를 넣고 그 위를 얇은 금으로 덮었다."
+      ],
+      [
+       "When they heated it, the particles grew and made small cracks in the gold.",
+       "열을 가하자 입자가 커지면서 금에 작은 틈이 생겼다."
+      ],
+      [
+       "In the past, it was hard to control where such cracks would show up.",
+       "예전에는 이런 틈이 어디에 나타날지 조절하기가 어려웠다."
+      ]
+     ]
+    },
+    {
+     "en": "The cracks open when the sensor stretches, so even a small movement can set off a strong signal. In tests, it was about 96 times as sensitive as a normal sensor without cracks.",
+     "ko": "센서가 늘어나면 틈이 벌어지기 때문에 작은 움직임도 강한 신호를 일으킬 수 있다. 실험에서 이 센서는 틈이 없는 일반 센서보다 약 96배 민감했다.",
+     "s": [
+      [
+       "The cracks open when the sensor stretches, so even a small movement can set off a strong signal.",
+       "센서가 늘어나면 틈이 벌어지기 때문에 작은 움직임도 강한 신호를 일으킬 수 있다."
+      ],
+      [
+       "In tests, it was about 96 times as sensitive as a normal sensor without cracks.",
+       "실험에서 이 센서는 틈이 없는 일반 센서보다 약 96배 민감했다."
+      ]
+     ]
+    },
+    {
+     "en": "On a person's wrist, the sensor measured heartbeats. On the neck, it could tell five spoken words apart. The team hopes it will also help find damage in aircraft early on, but it still needs to be tested in real workplaces.",
+     "ko": "사람의 손목에서 이 센서는 심장 박동을 측정했다. 목에서는 말로 한 다섯 단어를 구별할 수 있었다. 연구팀은 항공기 손상을 초기에 찾는 데도 도움이 되기를 기대하지만, 실제 현장에서의 검증은 아직 필요하다.",
+     "s": [
+      [
+       "On a person's wrist, the sensor measured heartbeats.",
+       "사람의 손목에서 이 센서는 심장 박동을 측정했다."
+      ],
+      [
+       "On the neck, it could tell five spoken words apart.",
+       "목에서는 말로 한 다섯 단어를 구별할 수 있었다."
+      ],
+      [
+       "The team hopes it will also help find damage in aircraft early on, but it still needs to be tested in real workplaces.",
+       "연구팀은 항공기 손상을 초기에 찾는 데도 도움이 되기를 기대하지만, 실제 현장에서의 검증은 아직 필요하다."
+      ]
+     ]
+    }
+   ],
+   "summary": [
+    "국립부경대 연구팀이 씨앗이 껍질을 깨는 원리를 본떠 유연한 센서를 만들었다.",
+    "금 박막에 미세한 틈을 내어 틈이 없는 센서보다 약 96배 민감해졌다.",
+    "심장 박동 측정과 항공기 손상 탐지에 쓰일 수 있지만 현장 검증이 남아 있다."
+   ],
+   "expressions": [
+    {
+     "en": "come up with",
+     "find": "come up with",
+     "ko": "(아이디어나 방법을) 생각해 내다",
+     "ex": "She came up with a great idea.",
+     "exko": "그녀가 아주 좋은 아이디어를 생각해 냈어요."
+    },
+    {
+     "en": "show up",
+     "find": "show up",
+     "ko": "나타나다",
+     "ex": "He didn't show up for lunch.",
+     "exko": "그는 점심 약속에 나타나지 않았어요."
+    },
+    {
+     "en": "set off",
+     "find": "set off",
+     "ko": "(반응이나 신호를) 일으키다",
+     "ex": "The smoke set off the fire alarm.",
+     "exko": "연기 때문에 화재경보기가 울렸어요."
+    },
+    {
+     "en": "tell apart",
+     "find": "tell five spoken words apart",
+     "ko": "구별하다",
+     "ex": "I can't tell the twins apart.",
+     "exko": "저는 그 쌍둥이를 구별하지 못하겠어요."
+    },
+    {
+     "en": "early on",
+     "find": "early on",
+     "ko": "초기에, 일찍이",
+     "ex": "I knew early on that I liked this job.",
+     "exko": "저는 이 일이 마음에 든다는 걸 일찍 알았어요."
+    }
+   ],
+   "source": {
+    "name": "아시아경제",
+    "url": "https://view.asiae.co.kr/article/2026122415312899815"
+   }
+  },
+  {
+   "id": "2026-12-26-3",
+   "date": "2026-12-26",
+   "n": 3,
+   "section": "Culture",
+   "title": "Christmas Markets and Tall Trees Draw Crowds to Gangwon",
+   "deck": "Visitors enjoyed holiday events across the province at the start of a three-day weekend.",
+   "body": [
+    {
+     "en": "Many people headed to Gangwon Province for Christmas on Friday. The holiday kicked off a three-day weekend. Churches across the province also held special services.",
+     "ko": "금요일 성탄절에 많은 사람이 강원도로 향했다. 이 휴일로 사흘간의 연휴가 시작되었다. 도내 곳곳의 교회와 성당에서도 특별 예배와 미사가 열렸다.",
+     "s": [
+      [
+       "Many people headed to Gangwon Province for Christmas on Friday.",
+       "금요일 성탄절에 많은 사람이 강원도로 향했다."
+      ],
+      [
+       "The holiday kicked off a three-day weekend.",
+       "이 휴일로 사흘간의 연휴가 시작되었다."
+      ],
+      [
+       "Churches across the province also held special services.",
+       "도내 곳곳의 교회와 성당에서도 특별 예배와 미사가 열렸다."
+      ]
+     ]
+    },
+    {
+     "en": "In Gangneung, a winter Christmas festival was back for its sixth year. Visitors could look around a market with 16 sellers. It was one of several places in the province to celebrate the season.",
+     "ko": "강릉에서는 겨울 크리스마스 축제가 여섯 번째로 다시 열렸다. 방문객들은 판매자 16곳이 참여한 시장을 둘러볼 수 있었다. 강릉은 도내에서 성탄절을 기념한 여러 곳 가운데 하나였다.",
+     "s": [
+      [
+       "In Gangneung, a winter Christmas festival was back for its sixth year.",
+       "강릉에서는 겨울 크리스마스 축제가 여섯 번째로 다시 열렸다."
+      ],
+      [
+       "Visitors could look around a market with 16 sellers.",
+       "방문객들은 판매자 16곳이 참여한 시장을 둘러볼 수 있었다."
+      ],
+      [
+       "It was one of several places in the province to celebrate the season.",
+       "강릉은 도내에서 성탄절을 기념한 여러 곳 가운데 하나였다."
+      ]
+     ]
+    },
+    {
+     "en": "Yangyang put up a seven-meter tree at its Christmas market by the beach. Hoengseong had an even taller tree, at eight meters. Sokcho and Taebaek joined in with events of their own.",
+     "ko": "양양은 해변의 크리스마스 마켓에 7미터 높이의 트리를 세웠다. 횡성에는 8미터로 더 높은 트리가 있었다. 속초와 태백도 자체 행사를 열며 함께했다.",
+     "s": [
+      [
+       "Yangyang put up a seven-meter tree at its Christmas market by the beach.",
+       "양양은 해변의 크리스마스 마켓에 7미터 높이의 트리를 세웠다."
+      ],
+      [
+       "Hoengseong had an even taller tree, at eight meters.",
+       "횡성에는 8미터로 더 높은 트리가 있었다."
+      ],
+      [
+       "Sokcho and Taebaek joined in with events of their own.",
+       "속초와 태백도 자체 행사를 열며 함께했다."
+      ]
+     ]
+    },
+    {
+     "en": "Roads across the country were expected to be busy, too. The Korea Expressway Corporation expected about 5.12 million vehicles on Saturday, up from 4.94 million on Christmas Day. Travelers should bundle up, because some mountain areas could fall to around minus 20 degrees this weekend.",
+     "ko": "전국의 도로도 붐빌 것으로 예상되었다. 한국도로공사는 토요일 교통량이 성탄절의 494만 대보다 많은 약 512만 대일 것으로 내다봤다. 이번 주말 일부 산지는 영하 20도 안팎까지 떨어질 수 있으니 여행객은 옷을 따뜻하게 입어야 한다.",
+     "s": [
+      [
+       "Roads across the country were expected to be busy, too.",
+       "전국의 도로도 붐빌 것으로 예상되었다."
+      ],
+      [
+       "The Korea Expressway Corporation expected about 5.12 million vehicles on Saturday, up from 4.94 million on Christmas Day.",
+       "한국도로공사는 토요일 교통량이 성탄절의 494만 대보다 많은 약 512만 대일 것으로 내다봤다."
+      ],
+      [
+       "Travelers should bundle up, because some mountain areas could fall to around minus 20 degrees this weekend.",
+       "이번 주말 일부 산지는 영하 20도 안팎까지 떨어질 수 있으니 여행객은 옷을 따뜻하게 입어야 한다."
+      ]
+     ]
+    }
+   ],
+   "summary": [
+    "성탄절에 강원도 곳곳에서 축제와 크리스마스 마켓이 열려 나들이객이 모였다.",
+    "양양에는 7미터, 횡성에는 8미터 높이의 트리가 세워졌다.",
+    "토요일 고속도로 교통량은 약 512만 대로 예상되며, 산지는 영하 20도 안팎까지 추워질 수 있다."
+   ],
+   "expressions": [
+    {
+     "en": "head to",
+     "find": "headed to",
+     "ko": "~로 향하다, 가다",
+     "ex": "We are heading to the airport now.",
+     "exko": "우리는 지금 공항으로 가고 있어요."
+    },
+    {
+     "en": "kick off",
+     "find": "kicked off",
+     "ko": "시작하다, 시작을 열다",
+     "ex": "Let's kick off the meeting with some good news.",
+     "exko": "좋은 소식으로 회의를 시작합시다."
+    },
+    {
+     "en": "look around",
+     "find": "look around",
+     "ko": "둘러보다",
+     "ex": "Can I look around the store?",
+     "exko": "가게를 좀 둘러봐도 될까요?"
+    },
+    {
+     "en": "put up",
+     "find": "put up",
+     "ko": "세우다, 설치하다",
+     "ex": "We put up a tent near the lake.",
+     "exko": "우리는 호수 근처에 텐트를 쳤어요."
+    },
+    {
+     "en": "bundle up",
+     "find": "bundle up",
+     "ko": "옷을 따뜻하게 껴입다",
+     "ex": "Bundle up before you go outside.",
+     "exko": "밖에 나가기 전에 따뜻하게 입으세요."
+    }
+   ],
+   "source": {
+    "name": "강원일보",
+    "url": "https://www.kwnews.co.kr/article/20261225500076"
+   }
+  },
+  {
    "id": "2026-12-25-1",
    "date": "2026-12-25",
    "n": 1,
