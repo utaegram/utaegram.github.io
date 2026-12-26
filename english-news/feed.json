@@ -2,6 +2,382 @@
  "v": 1,
  "articles": [
   {
+   "id": "2026-12-27-1",
+   "date": "2026-12-27",
+   "n": 1,
+   "section": "Economy",
+   "title": "Korea's Last Big Economic Reports of 2026 Come Out This Week",
+   "deck": "New numbers will show if shopping and factory work picked up after a weak October.",
+   "body": [
+    {
+     "en": "Korea will get its last important economic reports of the year this week. People want to find out if the economy is getting stronger again.",
+     "ko": "한국은 이번 주에 올해의 마지막 주요 경제 보고서들을 받아 보게 된다. 사람들은 경제가 다시 살아나고 있는지 알고 싶어 한다.",
+     "s": [
+      [
+       "Korea will get its last important economic reports of the year this week.",
+       "한국은 이번 주에 올해의 마지막 주요 경제 보고서들을 받아 보게 된다."
+      ],
+      [
+       "People want to find out if the economy is getting stronger again.",
+       "사람들은 경제가 다시 살아나고 있는지 알고 싶어 한다."
+      ]
+     ]
+    },
+    {
+     "en": "On Wednesday, the government will release numbers on production, shopping and investment in November. October was a weak month. Retail sales went down by 4.2 percent from September, and total production fell by 2.1 percent.",
+     "ko": "수요일에 정부는 11월의 생산, 소비, 투자 수치를 발표한다. 10월은 부진한 달이었다. 소매 판매는 9월보다 4.2% 줄었고, 전체 생산은 2.1% 감소했다.",
+     "s": [
+      [
+       "On Wednesday, the government will release numbers on production, shopping and investment in November.",
+       "수요일에 정부는 11월의 생산, 소비, 투자 수치를 발표한다."
+      ],
+      [
+       "October was a weak month.",
+       "10월은 부진한 달이었다."
+      ],
+      [
+       "Retail sales went down by 4.2 percent from September, and total production fell by 2.1 percent.",
+       "소매 판매는 9월보다 4.2% 줄었고, 전체 생산은 2.1% 감소했다."
+      ]
+     ]
+    },
+    {
+     "en": "Prices will be in the news on Thursday. The government will report how much prices rose in December and in all of 2026. In November, prices were up 2.7 percent from a year earlier, and many people are keeping an eye on oil costs.",
+     "ko": "목요일에는 물가가 뉴스에 오를 것이다. 정부는 12월과 2026년 전체에 물가가 얼마나 올랐는지 발표한다. 11월 물가는 1년 전보다 2.7% 올랐고, 많은 사람이 기름값을 지켜보고 있다.",
+     "s": [
+      [
+       "Prices will be in the news on Thursday.",
+       "목요일에는 물가가 뉴스에 오를 것이다."
+      ],
+      [
+       "The government will report how much prices rose in December and in all of 2026.",
+       "정부는 12월과 2026년 전체에 물가가 얼마나 올랐는지 발표한다."
+      ],
+      [
+       "In November, prices were up 2.7 percent from a year earlier, and many people are keeping an eye on oil costs.",
+       "11월 물가는 1년 전보다 2.7% 올랐고, 많은 사람이 기름값을 지켜보고 있다."
+      ]
+     ]
+    },
+    {
+     "en": "On the same day, the government will also publish a guide to new rules for 2027. It will cover areas such as taxes, finance and welfare. Families may want to look through it before they plan their budgets for the new year.",
+     "ko": "같은 날 정부는 2027년의 새 제도를 알려 주는 안내 자료도 낸다. 이 자료는 세금, 금융, 복지 같은 분야를 다룬다. 가정에서는 새해 예산을 짜기 전에 이 자료를 훑어보는 것이 좋을 수 있다.",
+     "s": [
+      [
+       "On the same day, the government will also publish a guide to new rules for 2027.",
+       "같은 날 정부는 2027년의 새 제도를 알려 주는 안내 자료도 낸다."
+      ],
+      [
+       "It will cover areas such as taxes, finance and welfare.",
+       "이 자료는 세금, 금융, 복지 같은 분야를 다룬다."
+      ],
+      [
+       "Families may want to look through it before they plan their budgets for the new year.",
+       "가정에서는 새해 예산을 짜기 전에 이 자료를 훑어보는 것이 좋을 수 있다."
+      ]
+     ]
+    }
+   ],
+   "summary": [
+    "올해 마지막 주요 경제 지표가 이번 주에 잇따라 발표된다.",
+    "30일에는 11월 생산·소비·투자, 31일에는 12월과 올해 전체 물가가 나온다.",
+    "31일에는 세금·금융·복지 등 2027년에 달라지는 제도 안내도 공개된다."
+   ],
+   "expressions": [
+    {
+     "en": "find out",
+     "find": "find out",
+     "ko": "알아내다, 알게 되다",
+     "ex": "I want to find out what time the store opens.",
+     "exko": "그 가게가 몇 시에 여는지 알고 싶어요."
+    },
+    {
+     "en": "go down",
+     "find": "went down",
+     "ko": "(수치가) 줄다, 내려가다",
+     "ex": "The price of eggs went down last week.",
+     "exko": "지난주에 달걀값이 내려갔어요."
+    },
+    {
+     "en": "keep an eye on",
+     "find": "keeping an eye on",
+     "ko": "~을 계속 지켜보다",
+     "ex": "Can you keep an eye on my bag for a minute?",
+     "exko": "잠깐 제 가방 좀 봐 주실래요?"
+    },
+    {
+     "en": "such as",
+     "find": "such as",
+     "ko": "~ 같은, 예를 들면",
+     "ex": "I like warm drinks such as tea and cocoa.",
+     "exko": "저는 차와 코코아 같은 따뜻한 음료를 좋아해요."
+    },
+    {
+     "en": "look through",
+     "find": "look through",
+     "ko": "~을 훑어보다",
+     "ex": "Let's look through the menu first.",
+     "exko": "먼저 메뉴를 훑어봅시다."
+    }
+   ],
+   "source": {
+    "name": "산경투데이",
+    "url": "https://www.sankyungtoday.com/news/articleView.html?idxno=65062"
+   }
+  },
+  {
+   "id": "2026-12-27-2",
+   "date": "2026-12-27",
+   "n": 2,
+   "section": "Science",
+   "title": "Doctor Uses Robot to Remove Brain Clot From 200 Km Away",
+   "deck": "The company behind the robot also has a research center in Korea.",
+   "body": [
+    {
+     "en": "A doctor has used a robot to treat a stroke patient about 200 kilometers away. The operation took place in Panama in March, and a Korean newspaper reported the details on Saturday.",
+     "ko": "한 의사가 로봇을 이용해 약 200km 떨어진 뇌졸중 환자를 치료했다. 이 시술은 3월에 파나마에서 이루어졌고, 한국의 한 신문이 토요일에 자세한 내용을 보도했다.",
+     "s": [
+      [
+       "A doctor has used a robot to treat a stroke patient about 200 kilometers away.",
+       "한 의사가 로봇을 이용해 약 200km 떨어진 뇌졸중 환자를 치료했다."
+      ],
+      [
+       "The operation took place in Panama in March, and a Korean newspaper reported the details on Saturday.",
+       "이 시술은 3월에 파나마에서 이루어졌고, 한국의 한 신문이 토요일에 자세한 내용을 보도했다."
+      ]
+     ]
+    },
+    {
+     "en": "The patient was a man in his 60s with a blocked blood vessel in his brain. The doctor sat in a hospital in another city and watched live images of the brain. He used the robot to guide a thin tube to the clot and take it out.",
+     "ko": "환자는 뇌혈관이 막힌 60대 남성이었다. 의사는 다른 도시의 병원에 앉아 뇌의 실시간 영상을 보았다. 그는 로봇으로 가느다란 관을 혈전까지 이끌어 혈전을 꺼냈다.",
+     "s": [
+      [
+       "The patient was a man in his 60s with a blocked blood vessel in his brain.",
+       "환자는 뇌혈관이 막힌 60대 남성이었다."
+      ],
+      [
+       "The doctor sat in a hospital in another city and watched live images of the brain.",
+       "의사는 다른 도시의 병원에 앉아 뇌의 실시간 영상을 보았다."
+      ],
+      [
+       "He used the robot to guide a thin tube to the clot and take it out.",
+       "그는 로봇으로 가느다란 관을 혈전까지 이끌어 혈전을 꺼냈다."
+      ]
+     ]
+    },
+    {
+     "en": "The robot was made by XCath, a company based in the United States. Its chief says the clot came out on the first try and the patient got better. XCath also runs a research center in Pangyo, south of Seoul.",
+     "ko": "이 로봇은 미국에 본사를 둔 회사 엑스캐스가 만들었다. 이 회사 대표는 첫 시도에 혈전이 나왔고 환자가 회복했다고 말한다. 엑스캐스는 서울 남쪽 판교에서 연구 센터도 운영한다.",
+     "s": [
+      [
+       "The robot was made by XCath, a company based in the United States.",
+       "이 로봇은 미국에 본사를 둔 회사 엑스캐스가 만들었다."
+      ],
+      [
+       "Its chief says the clot came out on the first try and the patient got better.",
+       "이 회사 대표는 첫 시도에 혈전이 나왔고 환자가 회복했다고 말한다."
+      ],
+      [
+       "XCath also runs a research center in Pangyo, south of Seoul.",
+       "엑스캐스는 서울 남쪽 판교에서 연구 센터도 운영한다."
+      ]
+     ]
+    },
+    {
+     "en": "This technology could help people who live far from stroke experts. However, the report describes only one patient, and the newest robot is not yet approved for sale in the United States. The company plans to team up with more Korean hospitals.",
+     "ko": "이 기술은 뇌졸중 전문의와 멀리 떨어져 사는 사람들에게 도움이 될 수 있다. 하지만 이 보도는 환자 한 명의 사례만 다루며, 최신 로봇은 아직 미국에서 판매 허가를 받지 못했다. 이 회사는 더 많은 한국 병원과 협력할 계획이다.",
+     "s": [
+      [
+       "This technology could help people who live far from stroke experts.",
+       "이 기술은 뇌졸중 전문의와 멀리 떨어져 사는 사람들에게 도움이 될 수 있다."
+      ],
+      [
+       "However, the report describes only one patient, and the newest robot is not yet approved for sale in the United States.",
+       "하지만 이 보도는 환자 한 명의 사례만 다루며, 최신 로봇은 아직 미국에서 판매 허가를 받지 못했다."
+      ],
+      [
+       "The company plans to team up with more Korean hospitals.",
+       "이 회사는 더 많은 한국 병원과 협력할 계획이다."
+      ]
+     ]
+    }
+   ],
+   "summary": [
+    "파나마에서 의사가 약 200km 떨어진 뇌졸중 환자의 혈전을 로봇으로 제거했다.",
+    "로봇을 만든 엑스캐스는 판교에 연구 센터를 두고 있으며, 환자가 회복했다고 밝혔다.",
+    "환자 한 명의 사례이고, 최신 로봇은 아직 미국 판매 허가를 받지 않았다."
+   ],
+   "expressions": [
+    {
+     "en": "take place",
+     "find": "took place",
+     "ko": "일어나다, 진행되다",
+     "ex": "The meeting will take place on Monday.",
+     "exko": "회의는 월요일에 열릴 거예요."
+    },
+    {
+     "en": "take out",
+     "find": "take it out",
+     "ko": "꺼내다, 빼내다",
+     "ex": "Your phone is in the bag, so please take it out.",
+     "exko": "휴대폰이 가방 안에 있으니 꺼내 주세요."
+    },
+    {
+     "en": "on the first try",
+     "find": "on the first try",
+     "ko": "첫 시도에, 한 번에",
+     "ex": "She passed the driving test on the first try.",
+     "exko": "그녀는 운전면허 시험에 한 번에 붙었어요."
+    },
+    {
+     "en": "get better",
+     "find": "got better",
+     "ko": "(몸이) 회복되다, 나아지다",
+     "ex": "I hope you get better soon.",
+     "exko": "빨리 낫기를 바라요."
+    },
+    {
+     "en": "team up with",
+     "find": "team up with",
+     "ko": "~와 협력하다, 손잡다",
+     "ex": "I will team up with my sister for the game.",
+     "exko": "저는 그 게임에서 여동생과 한 팀이 될 거예요."
+    }
+   ],
+   "source": {
+    "name": "전자신문",
+    "url": "https://www.etnews.com/20261223000366"
+   }
+  },
+  {
+   "id": "2026-12-27-3",
+   "date": "2026-12-27",
+   "n": 3,
+   "section": "Culture",
+   "title": "Chewy Cookies to Rice Cakes: What Korea Lined Up For in 2026",
+   "deck": "From January to Christmas, food with a fun texture kept people waiting in line.",
+   "body": [
+    {
+     "en": "What did Koreans love to eat in 2026? A look back at the year shows that texture mattered a lot. Many of the popular foods were soft, chewy or crunchy.",
+     "ko": "2026년에 한국인들은 무엇을 즐겨 먹었을까? 한 해를 돌아보면 식감이 아주 중요했다는 것을 알 수 있다. 인기 음식 중 많은 것이 부드럽거나 쫄깃하거나 바삭했다.",
+     "s": [
+      [
+       "What did Koreans love to eat in 2026?",
+       "2026년에 한국인들은 무엇을 즐겨 먹었을까?"
+      ],
+      [
+       "A look back at the year shows that texture mattered a lot.",
+       "한 해를 돌아보면 식감이 아주 중요했다는 것을 알 수 있다."
+      ],
+      [
+       "Many of the popular foods were soft, chewy or crunchy.",
+       "인기 음식 중 많은 것이 부드럽거나 쫄깃하거나 바삭했다."
+      ]
+     ]
+    },
+    {
+     "en": "In January, people stood in line for Dubai chewy cookies. The sweet snack took off after Jang Wonyoung of the girl group Ive said she loved it. In February, many people turned to a simple bowl of rice with fresh spring cabbage.",
+     "ko": "1월에는 사람들이 두바이 쫀득쿠키를 사려고 줄을 섰다. 이 달콤한 간식은 걸그룹 아이브의 장원영이 아주 좋아한다고 말한 뒤 인기를 끌었다. 2월에는 많은 사람이 신선한 봄동을 넣은 소박한 비빔밥으로 눈을 돌렸다.",
+     "s": [
+      [
+       "In January, people stood in line for Dubai chewy cookies.",
+       "1월에는 사람들이 두바이 쫀득쿠키를 사려고 줄을 섰다."
+      ],
+      [
+       "The sweet snack took off after Jang Wonyoung of the girl group Ive said she loved it.",
+       "이 달콤한 간식은 걸그룹 아이브의 장원영이 아주 좋아한다고 말한 뒤 인기를 끌었다."
+      ],
+      [
+       "In February, many people turned to a simple bowl of rice with fresh spring cabbage.",
+       "2월에는 많은 사람이 신선한 봄동을 넣은 소박한 비빔밥으로 눈을 돌렸다."
+      ]
+     ]
+    },
+    {
+     "en": "Rice cakes also had a big year. Butter rice cakes were popular in March, and pumpkin rice cakes from Gwangju followed in April. Later, a steamed rice cake with pizza toppings brought visitors to local markets.",
+     "ko": "떡에도 대단한 한 해였다. 3월에는 버터떡이 인기였고, 4월에는 광주의 호박 떡이 그 뒤를 이었다. 나중에는 피자 토핑을 얹은 찐 떡이 지역 시장으로 손님들을 불러 모았다.",
+     "s": [
+      [
+       "Rice cakes also had a big year.",
+       "떡에도 대단한 한 해였다."
+      ],
+      [
+       "Butter rice cakes were popular in March, and pumpkin rice cakes from Gwangju followed in April.",
+       "3월에는 버터떡이 인기였고, 4월에는 광주의 호박 떡이 그 뒤를 이었다."
+      ],
+      [
+       "Later, a steamed rice cake with pizza toppings brought visitors to local markets.",
+       "나중에는 피자 토핑을 얹은 찐 떡이 지역 시장으로 손님들을 불러 모았다."
+      ]
+     ]
+    },
+    {
+     "en": "Some treats were not cheap. One shop's fruit rice cakes cost up to 6,500 won each, but people still lined up. This month, Seoul bakeries are ending the year with strawberry cream rolls.",
+     "ko": "어떤 간식은 값이 싸지 않았다. 한 가게의 과일 떡은 하나에 최대 6,500원이었지만, 사람들은 여전히 줄을 섰다. 이번 달 서울의 빵집들은 딸기 크림 롤로 한 해를 마무리하고 있다.",
+     "s": [
+      [
+       "Some treats were not cheap.",
+       "어떤 간식은 값이 싸지 않았다."
+      ],
+      [
+       "One shop's fruit rice cakes cost up to 6,500 won each, but people still lined up.",
+       "한 가게의 과일 떡은 하나에 최대 6,500원이었지만, 사람들은 여전히 줄을 섰다."
+      ],
+      [
+       "This month, Seoul bakeries are ending the year with strawberry cream rolls.",
+       "이번 달 서울의 빵집들은 딸기 크림 롤로 한 해를 마무리하고 있다."
+      ]
+     ]
+    }
+   ],
+   "summary": [
+    "2026년 한국의 음식 유행에서는 쫄깃하고 바삭한 식감이 중요했다.",
+    "두바이 쫀득쿠키, 봄동 비빔밥, 버터떡, 호박 떡, 피자 떡이 차례로 인기를 끌었다.",
+    "비싼 과일 떡에도 줄이 이어졌고, 연말에는 딸기 크림 롤이 나왔다."
+   ],
+   "expressions": [
+    {
+     "en": "look back at",
+     "find": "look back at",
+     "ko": "~을 돌아보다, 되돌아봄",
+     "ex": "I like to look back at old photos.",
+     "exko": "저는 옛날 사진을 돌아보는 걸 좋아해요."
+    },
+    {
+     "en": "stand in line",
+     "find": "stood in line",
+     "ko": "줄을 서다",
+     "ex": "We had to stand in line for an hour.",
+     "exko": "우리는 한 시간 동안 줄을 서야 했어요."
+    },
+    {
+     "en": "take off",
+     "find": "took off",
+     "ko": "갑자기 인기를 끌다",
+     "ex": "Her video channel took off last summer.",
+     "exko": "그녀의 영상 채널은 지난여름에 갑자기 인기를 끌었어요."
+    },
+    {
+     "en": "turn to",
+     "find": "turned to",
+     "ko": "~으로 눈을 돌리다, ~을 찾다",
+     "ex": "When it gets cold, I turn to hot soup.",
+     "exko": "날이 추워지면 저는 뜨거운 국물을 찾게 돼요."
+    },
+    {
+     "en": "up to",
+     "find": "up to",
+     "ko": "최대 ~까지",
+     "ex": "This car can carry up to seven people.",
+     "exko": "이 차에는 최대 일곱 명까지 탈 수 있어요."
+    }
+   ],
+   "source": {
+    "name": "The Korea Herald",
+    "url": "https://www.koreaherald.com/article/10980045"
+   }
+  },
+  {
    "id": "2026-12-26-1",
    "date": "2026-12-26",
    "n": 1,
