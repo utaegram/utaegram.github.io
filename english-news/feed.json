@@ -2,6 +2,386 @@
  "v": 1,
  "articles": [
   {
+   "id": "2026-12-29-1",
+   "date": "2026-12-29",
+   "n": 1,
+   "section": "Society",
+   "title": "Gangnam's Late-Night Self-Driving Taxis Join More Apps",
+   "deck": "Riders in southern Seoul can now call a robot taxi with three different apps.",
+   "body": [
+    {
+     "en": "It is now easier to call a self-driving taxi late at night in Seoul. From December 28, people can use three apps instead of one. Kakao T and Tmoney GO have joined Shucle, an app from Hyundai Motor.",
+     "ko": "이제 서울에서 늦은 밤에 자율주행 택시를 부르기가 더 쉬워졌다. 12월 28일부터 사람들은 앱을 하나가 아니라 세 개 쓸 수 있다. 카카오T와 티머니GO가 현대자동차의 앱인 셔클에 합류했다.",
+     "s": [
+      [
+       "It is now easier to call a self-driving taxi late at night in Seoul.",
+       "이제 서울에서 늦은 밤에 자율주행 택시를 부르기가 더 쉬워졌다."
+      ],
+      [
+       "From December 28, people can use three apps instead of one.",
+       "12월 28일부터 사람들은 앱을 하나가 아니라 세 개 쓸 수 있다."
+      ],
+      [
+       "Kakao T and Tmoney GO have joined Shucle, an app from Hyundai Motor.",
+       "카카오T와 티머니GO가 현대자동차의 앱인 셔클에 합류했다."
+      ]
+     ]
+    },
+    {
+     "en": "The taxis pick up passengers in parts of Gangnam and Seocho. They run on weekdays from 10 p.m. to 5 a.m. A ride costs between 4,800 and 6,700 won, depending on the time, and up to three people can share a car.",
+     "ko": "이 택시는 강남구와 서초구 일부 지역에서 승객을 태운다. 평일 밤 10시부터 다음 날 새벽 5시까지 운행한다. 요금은 시간대에 따라 4,800원에서 6,700원이며, 한 차에 세 명까지 함께 탈 수 있다.",
+     "s": [
+      [
+       "The taxis pick up passengers in parts of Gangnam and Seocho.",
+       "이 택시는 강남구와 서초구 일부 지역에서 승객을 태운다."
+      ],
+      [
+       "They run on weekdays from 10 p.m. to 5 a.m.",
+       "평일 밤 10시부터 다음 날 새벽 5시까지 운행한다."
+      ],
+      [
+       "A ride costs between 4,800 and 6,700 won, depending on the time, and up to three people can share a car.",
+       "요금은 시간대에 따라 4,800원에서 6,700원이며, 한 차에 세 명까지 함께 탈 수 있다."
+      ]
+     ]
+    },
+    {
+     "en": "Tmoney GO users can ride for free until the end of June 2027. There is no limit on the number of free rides.",
+     "ko": "티머니GO 이용자는 2027년 6월 말까지 무료로 탈 수 있다. 무료 탑승 횟수에는 제한이 없다.",
+     "s": [
+      [
+       "Tmoney GO users can ride for free until the end of June 2027.",
+       "티머니GO 이용자는 2027년 6월 말까지 무료로 탈 수 있다."
+      ],
+      [
+       "There is no limit on the number of free rides.",
+       "무료 탑승 횟수에는 제한이 없다."
+      ]
+     ]
+    },
+    {
+     "en": "The service started in September 2024, and it is catching on. People took 22,633 rides from January to November, over four times the total for all of last year. For now, a test driver still sits in the Gangnam cars, but the city hopes to do without drivers there by 2028.",
+     "ko": "이 서비스는 2024년 9월에 시작됐고, 점점 인기를 얻고 있다. 1월부터 11월까지 이용 건수는 22,633건으로, 지난해 전체의 네 배가 넘는다. 아직은 강남 차량에 시험 운전자가 함께 타지만, 서울시는 2028년까지 그곳에서 운전자 없이 운행하기를 바라고 있다.",
+     "s": [
+      [
+       "The service started in September 2024, and it is catching on.",
+       "이 서비스는 2024년 9월에 시작됐고, 점점 인기를 얻고 있다."
+      ],
+      [
+       "People took 22,633 rides from January to November, over four times the total for all of last year.",
+       "1월부터 11월까지 이용 건수는 22,633건으로, 지난해 전체의 네 배가 넘는다."
+      ],
+      [
+       "For now, a test driver still sits in the Gangnam cars, but the city hopes to do without drivers there by 2028.",
+       "아직은 강남 차량에 시험 운전자가 함께 타지만, 서울시는 2028년까지 그곳에서 운전자 없이 운행하기를 바라고 있다."
+      ]
+     ]
+    }
+   ],
+   "summary": [
+    "12월 28일부터 강남 심야 자율주행 택시를 카카오T, 티머니GO, 셔클 세 앱으로 부를 수 있다.",
+    "평일 밤 10시부터 새벽 5시까지 운행하며, 티머니GO 이용자는 2027년 6월 말까지 무료다.",
+    "올해 1~11월 이용은 22,633건으로 크게 늘었고, 서울시는 2028년 무인 운행을 목표로 한다."
+   ],
+   "expressions": [
+    {
+     "en": "pick up",
+     "find": "pick up",
+     "ko": "(차로) 태우다",
+     "ex": "Can you pick up my sister at the station?",
+     "exko": "역에서 내 여동생을 태워 올 수 있어?"
+    },
+    {
+     "en": "depending on",
+     "find": "depending on",
+     "ko": "~에 따라",
+     "ex": "The price changes depending on the size.",
+     "exko": "가격은 크기에 따라 달라요."
+    },
+    {
+     "en": "catch on",
+     "find": "catching on",
+     "ko": "인기를 얻다, 유행하다",
+     "ex": "This new game is catching on with kids.",
+     "exko": "이 새 게임은 아이들 사이에서 인기를 얻고 있어요."
+    },
+    {
+     "en": "for now",
+     "find": "For now",
+     "ko": "지금으로서는, 당분간은",
+     "ex": "Let's stay here for now.",
+     "exko": "일단은 여기 있자."
+    },
+    {
+     "en": "do without",
+     "find": "do without",
+     "ko": "~ 없이 해 나가다",
+     "ex": "I can't do without coffee in the morning.",
+     "exko": "나는 아침에 커피 없이는 못 살아요."
+    }
+   ],
+   "source": {
+    "name": "매일일보",
+    "url": "https://www.m-i.kr/news/articleView.html?idxno=2035525"
+   }
+  },
+  {
+   "id": "2026-12-29-2",
+   "date": "2026-12-29",
+   "n": 2,
+   "section": "Technology",
+   "title": "Nine KAIST Startups Get Ready for the CES Tech Show",
+   "deck": "Music software and robots that work in smoke are among the ideas going to Las Vegas.",
+   "body": [
+    {
+     "en": "Nine young companies from KAIST are getting ready for a big trip. They will show off their technology at CES 2027 in Las Vegas. The tech show runs from January 6 to 9.",
+     "ko": "카이스트에서 나온 젊은 기업 아홉 곳이 큰 출장을 준비하고 있다. 이들은 라스베이거스에서 열리는 CES 2027에서 자신들의 기술을 선보인다. 이 기술 전시회는 1월 6일부터 9일까지 열린다.",
+     "s": [
+      [
+       "Nine young companies from KAIST are getting ready for a big trip.",
+       "카이스트에서 나온 젊은 기업 아홉 곳이 큰 출장을 준비하고 있다."
+      ],
+      [
+       "They will show off their technology at CES 2027 in Las Vegas.",
+       "이들은 라스베이거스에서 열리는 CES 2027에서 자신들의 기술을 선보인다."
+      ],
+      [
+       "The tech show runs from January 6 to 9.",
+       "이 기술 전시회는 1월 6일부터 9일까지 열린다."
+      ]
+     ]
+    },
+    {
+     "en": "One of the companies, Mixroom, made an AI helper for people who create music. Users can ask it in simple words to turn up the singer's voice. It does not write a whole song, but it helps with the editing.",
+     "ko": "그중 한 곳인 믹스룸은 음악을 만드는 사람들을 위한 AI 도우미를 만들었다. 사용자는 쉬운 말로 가수의 목소리를 키워 달라고 부탁할 수 있다. 노래 전체를 만들어 주지는 않지만, 편집을 도와준다.",
+     "s": [
+      [
+       "One of the companies, Mixroom, made an AI helper for people who create music.",
+       "그중 한 곳인 믹스룸은 음악을 만드는 사람들을 위한 AI 도우미를 만들었다."
+      ],
+      [
+       "Users can ask it in simple words to turn up the singer's voice.",
+       "사용자는 쉬운 말로 가수의 목소리를 키워 달라고 부탁할 수 있다."
+      ],
+      [
+       "It does not write a whole song, but it helps with the editing.",
+       "노래 전체를 만들어 주지는 않지만, 편집을 도와준다."
+      ]
+     ]
+    },
+    {
+     "en": "Another company, Millitrack, helps robots find their way. Its system uses radio signals, so robots can keep moving in smoke, dust or rain. It won a Best of Innovation award from CES.",
+     "ko": "또 다른 기업인 밀리트랙은 로봇이 길을 찾도록 돕는다. 이 회사의 시스템은 전파 신호를 쓰기 때문에 로봇이 연기, 먼지, 비 속에서도 계속 움직일 수 있다. 이 제품은 CES에서 최고혁신상을 받았다.",
+     "s": [
+      [
+       "Another company, Millitrack, helps robots find their way.",
+       "또 다른 기업인 밀리트랙은 로봇이 길을 찾도록 돕는다."
+      ],
+      [
+       "Its system uses radio signals, so robots can keep moving in smoke, dust or rain.",
+       "이 회사의 시스템은 전파 신호를 쓰기 때문에 로봇이 연기, 먼지, 비 속에서도 계속 움직일 수 있다."
+      ],
+      [
+       "It won a Best of Innovation award from CES.",
+       "이 제품은 CES에서 최고혁신상을 받았다."
+      ]
+     ]
+    },
+    {
+     "en": "Other teams will bring AI chips, special cameras and a fashion app. KAIST wants to find out what companies in other countries need. It also hopes the startups will meet investors and team up with global firms.",
+     "ko": "다른 팀들은 AI 반도체와 특수 카메라, 패션 앱을 가져간다. 카이스트는 다른 나라 기업들이 무엇을 필요로 하는지 알아보려고 한다. 또한 이 스타트업들이 투자자를 만나고 세계적인 기업과 협력하기를 기대한다.",
+     "s": [
+      [
+       "Other teams will bring AI chips, special cameras and a fashion app.",
+       "다른 팀들은 AI 반도체와 특수 카메라, 패션 앱을 가져간다."
+      ],
+      [
+       "KAIST wants to find out what companies in other countries need.",
+       "카이스트는 다른 나라 기업들이 무엇을 필요로 하는지 알아보려고 한다."
+      ],
+      [
+       "It also hopes the startups will meet investors and team up with global firms.",
+       "또한 이 스타트업들이 투자자를 만나고 세계적인 기업과 협력하기를 기대한다."
+      ]
+     ]
+    }
+   ],
+   "summary": [
+    "카이스트 교원·학생·동문 등이 세운 기업 9곳이 1월 6~9일 CES 2027에 참가한다.",
+    "믹스룸은 말로 부탁하면 음악 편집을 돕는 AI를, 밀리트랙은 연기 속에서도 로봇이 길을 찾는 기술을 선보인다.",
+    "카이스트는 해외 수요를 확인하고 투자와 협력 기회를 찾을 계획이다."
+   ],
+   "expressions": [
+    {
+     "en": "get ready for",
+     "find": "getting ready for",
+     "ko": "~을 준비하다",
+     "ex": "I'm getting ready for my trip to Busan.",
+     "exko": "나는 부산 여행을 준비하고 있어요."
+    },
+    {
+     "en": "show off",
+     "find": "show off",
+     "ko": "뽐내다, 자랑스럽게 선보이다",
+     "ex": "He wants to show off his new bike.",
+     "exko": "그는 새 자전거를 자랑하고 싶어 해요."
+    },
+    {
+     "en": "turn up",
+     "find": "turn up",
+     "ko": "(소리를) 키우다",
+     "ex": "Could you turn up the TV?",
+     "exko": "텔레비전 소리 좀 키워 줄래요?"
+    },
+    {
+     "en": "find out",
+     "find": "find out",
+     "ko": "알아내다, 알아보다",
+     "ex": "Let's find out when the store opens.",
+     "exko": "가게가 언제 여는지 알아보자."
+    },
+    {
+     "en": "team up with",
+     "find": "team up with",
+     "ko": "~와 힘을 합치다, 협력하다",
+     "ex": "I teamed up with Mina for the project.",
+     "exko": "나는 그 과제를 위해 미나와 힘을 합쳤어요."
+    }
+   ],
+   "source": {
+    "name": "파이낸셜뉴스",
+    "url": "https://www.fnnews.com/news/202612281802399490"
+   }
+  },
+  {
+   "id": "2026-12-29-3",
+   "date": "2026-12-29",
+   "n": 3,
+   "section": "Culture",
+   "title": "Hollywood Takes Over Korean Theaters in December",
+   "deck": "Two big foreign movies sold about two out of three tickets this month.",
+   "body": [
+    {
+     "en": "Hollywood has taken over Korean movie theaters this December. \"Avengers: Doomsday\" and \"Dune: Part Three\" came out on the same day, December 16. Together, they made up about 67 percent of all moviegoers from December 1 to 27.",
+     "ko": "올해 12월 할리우드가 한국 영화관을 장악했다. \"어벤져스: 둠스데이\"와 \"듄: 파트 3\"는 12월 16일 같은 날 개봉했다. 두 영화를 합치면 12월 1일부터 27일까지 전체 관객의 약 67퍼센트를 차지했다.",
+     "s": [
+      [
+       "Hollywood has taken over Korean movie theaters this December.",
+       "올해 12월 할리우드가 한국 영화관을 장악했다."
+      ],
+      [
+       "\"Avengers: Doomsday\" and \"Dune: Part Three\" came out on the same day, December 16.",
+       "\"어벤져스: 둠스데이\"와 \"듄: 파트 3\"는 12월 16일 같은 날 개봉했다."
+      ],
+      [
+       "Together, they made up about 67 percent of all moviegoers from December 1 to 27.",
+       "두 영화를 합치면 12월 1일부터 27일까지 전체 관객의 약 67퍼센트를 차지했다."
+      ]
+     ]
+    },
+    {
+     "en": "The Avengers movie alone drew about 4.59 million people. The Dune movie came in second with about 1.18 million. On December 25 and 26, about 81 percent of all moviegoers chose one of these two films.",
+     "ko": "어벤져스 영화 한 편만으로 약 459만 명을 끌어모았다. 듄 영화는 약 118만 명으로 2위에 올랐다. 12월 25일과 26일에는 전체 관객의 약 81퍼센트가 이 두 영화 중 하나를 골랐다.",
+     "s": [
+      [
+       "The Avengers movie alone drew about 4.59 million people.",
+       "어벤져스 영화 한 편만으로 약 459만 명을 끌어모았다."
+      ],
+      [
+       "The Dune movie came in second with about 1.18 million.",
+       "듄 영화는 약 118만 명으로 2위에 올랐다."
+      ],
+      [
+       "On December 25 and 26, about 81 percent of all moviegoers chose one of these two films.",
+       "12월 25일과 26일에는 전체 관객의 약 81퍼센트가 이 두 영화 중 하나를 골랐다."
+      ]
+     ]
+    },
+    {
+     "en": "Korean films had a hard time. They drew only about 12 percent of the audience in the same period. Many film companies stayed away from December because they did not want to go up against the Hollywood giants.",
+     "ko": "한국 영화는 힘든 시간을 보냈다. 같은 기간 한국 영화의 관객 비율은 약 12퍼센트에 그쳤다. 많은 영화사가 할리우드 대작과 맞붙고 싶지 않아 12월을 피했다.",
+     "s": [
+      [
+       "Korean films had a hard time.",
+       "한국 영화는 힘든 시간을 보냈다."
+      ],
+      [
+       "They drew only about 12 percent of the audience in the same period.",
+       "같은 기간 한국 영화의 관객 비율은 약 12퍼센트에 그쳤다."
+      ],
+      [
+       "Many film companies stayed away from December because they did not want to go up against the Hollywood giants.",
+       "많은 영화사가 할리우드 대작과 맞붙고 싶지 않아 12월을 피했다."
+      ]
+     ]
+    },
+    {
+     "en": "Things may change soon. Two new Korean films will open on December 30. A movie about Pororo, the popular cartoon penguin, will follow on January 1.",
+     "ko": "상황은 곧 달라질 수도 있다. 새 한국 영화 두 편이 12월 30일에 개봉한다. 인기 만화 펭귄 뽀로로가 나오는 영화도 1월 1일에 뒤이어 개봉한다.",
+     "s": [
+      [
+       "Things may change soon.",
+       "상황은 곧 달라질 수도 있다."
+      ],
+      [
+       "Two new Korean films will open on December 30.",
+       "새 한국 영화 두 편이 12월 30일에 개봉한다."
+      ],
+      [
+       "A movie about Pororo, the popular cartoon penguin, will follow on January 1.",
+       "인기 만화 펭귄 뽀로로가 나오는 영화도 1월 1일에 뒤이어 개봉한다."
+      ]
+     ]
+    }
+   ],
+   "summary": [
+    "12월 1~27일 영화 관객의 약 67%가 \"어벤져스: 둠스데이\"와 \"듄: 파트 3\"를 봤다.",
+    "한국 영화는 할리우드 대작과의 경쟁을 피하면서 관객 비율이 약 12%에 그쳤다.",
+    "12월 30일 한국 영화 두 편, 1월 1일 뽀로로 극장판이 개봉한다."
+   ],
+   "expressions": [
+    {
+     "en": "take over",
+     "find": "taken over",
+     "ko": "장악하다, 차지하다",
+     "ex": "The kids took over the living room.",
+     "exko": "아이들이 거실을 차지했어요."
+    },
+    {
+     "en": "come out",
+     "find": "came out",
+     "ko": "(영화·책 등이) 나오다, 개봉하다",
+     "ex": "Her new song came out yesterday.",
+     "exko": "그녀의 새 노래가 어제 나왔어요."
+    },
+    {
+     "en": "have a hard time",
+     "find": "had a hard time",
+     "ko": "힘든 시간을 보내다, 고전하다",
+     "ex": "I had a hard time at my first job.",
+     "exko": "나는 첫 직장에서 힘든 시간을 보냈어요."
+    },
+    {
+     "en": "stay away from",
+     "find": "stayed away from",
+     "ko": "~을 피하다, 멀리하다",
+     "ex": "Stay away from the hot stove.",
+     "exko": "뜨거운 가스레인지에서 떨어져 있어."
+    },
+    {
+     "en": "go up against",
+     "find": "go up against",
+     "ko": "~와 맞붙다, 겨루다",
+     "ex": "We go up against a strong team tomorrow.",
+     "exko": "우리는 내일 강한 팀과 맞붙어요."
+    }
+   ],
+   "source": {
+    "name": "아주경제",
+    "url": "https://www.ajunews.com/view/20261228094340954"
+   }
+  },
+  {
    "id": "2026-12-28-1",
    "date": "2026-12-28",
    "n": 1,
