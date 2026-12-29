@@ -2,6 +2,390 @@
  "v": 1,
  "articles": [
   {
+   "id": "2026-12-30-1",
+   "date": "2026-12-30",
+   "n": 1,
+   "section": "Weather",
+   "title": "Cold and Wind Call Off New Year Sunrise Events",
+   "deck": "Several famous sunrise spots in Korea will have no official festival this New Year's Day.",
+   "body": [
+    {
+     "en": "Many Koreans like to watch the first sunrise of the year. This winter, however, several towns have called off their sunrise events. The reason is very cold weather and strong wind.",
+     "ko": "많은 한국인은 새해 첫 해돋이 보는 것을 좋아한다. 하지만 올겨울에는 여러 지역이 해맞이 행사를 취소했다. 이유는 매우 추운 날씨와 강한 바람이다.",
+     "s": [
+      [
+       "Many Koreans like to watch the first sunrise of the year.",
+       "많은 한국인은 새해 첫 해돋이 보는 것을 좋아한다."
+      ],
+      [
+       "This winter, however, several towns have called off their sunrise events.",
+       "하지만 올겨울에는 여러 지역이 해맞이 행사를 취소했다."
+      ],
+      [
+       "The reason is very cold weather and strong wind.",
+       "이유는 매우 추운 날씨와 강한 바람이다."
+      ]
+     ]
+    },
+    {
+     "en": "Ulju County in Ulsan canceled its event at Ganjeolgot, a well-known cape. Forecasters expect rain or snow there from the afternoon of December 31. Wind gusts could reach 15 meters per second.",
+     "ko": "울산 울주군은 이름난 곶인 간절곶에서 열려던 행사를 취소했다. 예보에 따르면 그곳에는 12월 31일 오후부터 비나 눈이 올 전망이다. 순간적으로 부는 바람은 초속 15미터에 이를 수 있다.",
+     "s": [
+      [
+       "Ulju County in Ulsan canceled its event at Ganjeolgot, a well-known cape.",
+       "울산 울주군은 이름난 곶인 간절곶에서 열려던 행사를 취소했다."
+      ],
+      [
+       "Forecasters expect rain or snow there from the afternoon of December 31.",
+       "예보에 따르면 그곳에는 12월 31일 오후부터 비나 눈이 올 전망이다."
+      ],
+      [
+       "Wind gusts could reach 15 meters per second.",
+       "순간적으로 부는 바람은 초속 15미터에 이를 수 있다."
+      ]
+     ]
+    },
+    {
+     "en": "Pohang also gave up its festival at Homigot because of high waves and bitter cold. Imsil County in North Jeolla did the same for its mountain event. It may feel like minus 14 degrees there in the morning.",
+     "ko": "포항도 높은 파도와 매서운 추위 때문에 호미곶 축제를 포기했다. 전북 임실군도 산에서 열려던 행사를 똑같이 취소했다. 그곳의 아침 체감온도는 영하 14도쯤 될 수 있다.",
+     "s": [
+      [
+       "Pohang also gave up its festival at Homigot because of high waves and bitter cold.",
+       "포항도 높은 파도와 매서운 추위 때문에 호미곶 축제를 포기했다."
+      ],
+      [
+       "Imsil County in North Jeolla did the same for its mountain event.",
+       "전북 임실군도 산에서 열려던 행사를 똑같이 취소했다."
+      ],
+      [
+       "It may feel like minus 14 degrees there in the morning.",
+       "그곳의 아침 체감온도는 영하 14도쯤 될 수 있다."
+      ]
+     ]
+    },
+    {
+     "en": "Some people will probably show up anyway. Ulju will keep its parking lots open and run shuttle buses, and safety workers will be on site. If you plan to go, check the forecast and bundle up.",
+     "ko": "그래도 아마 찾아오는 사람들이 있을 것이다. 울주군은 주차장을 계속 열고 셔틀버스를 운행하며, 안전 요원도 현장에 나온다. 갈 계획이라면 일기예보를 확인하고 옷을 따뜻하게 껴입자.",
+     "s": [
+      [
+       "Some people will probably show up anyway.",
+       "그래도 아마 찾아오는 사람들이 있을 것이다."
+      ],
+      [
+       "Ulju will keep its parking lots open and run shuttle buses, and safety workers will be on site.",
+       "울주군은 주차장을 계속 열고 셔틀버스를 운행하며, 안전 요원도 현장에 나온다."
+      ],
+      [
+       "If you plan to go, check the forecast and bundle up.",
+       "갈 계획이라면 일기예보를 확인하고 옷을 따뜻하게 껴입자."
+      ]
+     ]
+    }
+   ],
+   "summary": [
+    "한파와 강풍 예보로 전국 여러 곳의 새해 해맞이 행사가 취소됐다.",
+    "울산 간절곶, 포항 호미곶, 전북 임실 국사봉 행사가 열리지 않는다.",
+    "간절곶은 개별 방문객을 위해 주차장과 셔틀버스, 안전 요원을 운영한다."
+   ],
+   "expressions": [
+    {
+     "en": "call off",
+     "find": "called off",
+     "ko": "(행사 등을) 취소하다",
+     "ex": "They called off the game because of the rain.",
+     "exko": "그들은 비 때문에 경기를 취소했다."
+    },
+    {
+     "en": "give up",
+     "find": "gave up",
+     "ko": "포기하다, 그만두다",
+     "ex": "I gave up coffee last month.",
+     "exko": "나는 지난달에 커피를 끊었다."
+    },
+    {
+     "en": "show up",
+     "find": "show up",
+     "ko": "(사람이) 나타나다, 오다",
+     "ex": "Only five people showed up for the meeting.",
+     "exko": "회의에 다섯 명만 나왔다."
+    },
+    {
+     "en": "on site",
+     "find": "on site",
+     "ko": "현장에",
+     "ex": "A doctor is always on site.",
+     "exko": "의사가 항상 현장에 있다."
+    },
+    {
+     "en": "bundle up",
+     "find": "bundle up",
+     "ko": "옷을 따뜻하게 껴입다",
+     "ex": "Bundle up before you go outside.",
+     "exko": "밖에 나가기 전에 옷을 따뜻하게 껴입어."
+    }
+   ],
+   "source": {
+    "name": "톱스타뉴스",
+    "url": "https://www.topstarnews.net/news/articleView.html?idxno=16313179"
+   }
+  },
+  {
+   "id": "2026-12-30-2",
+   "date": "2026-12-30",
+   "n": 2,
+   "section": "Economy",
+   "title": "Korean Stocks Bounce Back as Chip Shares Rise",
+   "deck": "The KOSPI climbed almost 2 percent on Tuesday, even after bad news from overseas.",
+   "body": [
+    {
+     "en": "Korea's main stock index, the KOSPI, went up on Tuesday, December 29. It gained 1.93 percent and closed at 5,238.44. The smaller KOSDAQ market did even better, with a jump of 3.27 percent.",
+     "ko": "한국의 대표 주가지수인 코스피가 12월 29일 화요일에 올랐다. 지수는 1.93퍼센트 올라 5,238.44로 마감했다. 규모가 더 작은 코스닥 시장은 3.27퍼센트 뛰어 더 좋은 성적을 냈다.",
+     "s": [
+      [
+       "Korea's main stock index, the KOSPI, went up on Tuesday, December 29.",
+       "한국의 대표 주가지수인 코스피가 12월 29일 화요일에 올랐다."
+      ],
+      [
+       "It gained 1.93 percent and closed at 5,238.44.",
+       "지수는 1.93퍼센트 올라 5,238.44로 마감했다."
+      ],
+      [
+       "The smaller KOSDAQ market did even better, with a jump of 3.27 percent.",
+       "규모가 더 작은 코스닥 시장은 3.27퍼센트 뛰어 더 좋은 성적을 냈다."
+      ]
+     ]
+    },
+    {
+     "en": "The day did not look easy at first. U.S. stocks had fallen overnight after American strikes on military sites in Cuba. New U.S. limits on chip exports to China also weighed on investors.",
+     "ko": "처음에는 쉽지 않은 하루로 보였다. 미국이 쿠바의 군사 시설을 공습한 뒤 밤사이 미국 주식이 떨어졌기 때문이다. 중국에 대한 미국의 반도체 수출 제한도 투자자들에게 부담이 됐다.",
+     "s": [
+      [
+       "The day did not look easy at first.",
+       "처음에는 쉽지 않은 하루로 보였다."
+      ],
+      [
+       "U.S. stocks had fallen overnight after American strikes on military sites in Cuba.",
+       "미국이 쿠바의 군사 시설을 공습한 뒤 밤사이 미국 주식이 떨어졌기 때문이다."
+      ],
+      [
+       "New U.S. limits on chip exports to China also weighed on investors.",
+       "중국에 대한 미국의 반도체 수출 제한도 투자자들에게 부담이 됐다."
+      ]
+     ]
+    },
+    {
+     "en": "It was also the ex-dividend day in Korea. People who buy shares from that day miss out on the year-end dividend, so prices often drop. This time, buyers stepped in and pushed prices up.",
+     "ko": "이날은 한국의 배당락일이기도 했다. 이날부터 주식을 사는 사람은 연말 배당을 받지 못해서 주가가 자주 떨어진다. 이번에는 매수자들이 나서서 주가를 끌어올렸다.",
+     "s": [
+      [
+       "It was also the ex-dividend day in Korea.",
+       "이날은 한국의 배당락일이기도 했다."
+      ],
+      [
+       "People who buy shares from that day miss out on the year-end dividend, so prices often drop.",
+       "이날부터 주식을 사는 사람은 연말 배당을 받지 못해서 주가가 자주 떨어진다."
+      ],
+      [
+       "This time, buyers stepped in and pushed prices up.",
+       "이번에는 매수자들이 나서서 주가를 끌어올렸다."
+      ]
+     ]
+    },
+    {
+     "en": "Big chip makers led the way. Samsung Electronics rose 1.18 percent, and SK hynix added 2.38 percent. Individual investors bought more than they sold, while foreign investors and institutions sold more KOSPI shares than they bought.",
+     "ko": "대형 반도체 기업들이 상승을 이끌었다. 삼성전자는 1.18퍼센트, SK하이닉스는 2.38퍼센트 올랐다. 개인 투자자는 판 것보다 더 많이 샀고, 외국인과 기관은 코스피 주식을 산 것보다 더 많이 팔았다.",
+     "s": [
+      [
+       "Big chip makers led the way.",
+       "대형 반도체 기업들이 상승을 이끌었다."
+      ],
+      [
+       "Samsung Electronics rose 1.18 percent, and SK hynix added 2.38 percent.",
+       "삼성전자는 1.18퍼센트, SK하이닉스는 2.38퍼센트 올랐다."
+      ],
+      [
+       "Individual investors bought more than they sold, while foreign investors and institutions sold more KOSPI shares than they bought.",
+       "개인 투자자는 판 것보다 더 많이 샀고, 외국인과 기관은 코스피 주식을 산 것보다 더 많이 팔았다."
+      ]
+     ]
+    }
+   ],
+   "summary": [
+    "12월 29일 코스피가 1.93퍼센트 올라 5,238.44로 마감했다.",
+    "미국 증시 하락과 배당락일 부담이 있었지만 반도체주가 상승을 이끌었다.",
+    "코스피에서 개인은 순매수, 외국인과 기관은 순매도했다."
+   ],
+   "expressions": [
+    {
+     "en": "at first",
+     "find": "at first",
+     "ko": "처음에는",
+     "ex": "I didn't like him at first.",
+     "exko": "처음에는 그를 좋아하지 않았다."
+    },
+    {
+     "en": "weigh on",
+     "find": "weighed on",
+     "ko": "~에게 부담을 주다, 짓누르다",
+     "ex": "Money problems weighed on her mind.",
+     "exko": "돈 문제가 그녀의 마음을 짓눌렀다."
+    },
+    {
+     "en": "miss out on",
+     "find": "miss out on",
+     "ko": "(좋은 것을) 놓치다, 받지 못하다",
+     "ex": "Don't miss out on the free dessert.",
+     "exko": "무료 디저트를 놓치지 마세요."
+    },
+    {
+     "en": "step in",
+     "find": "stepped in",
+     "ko": "나서다, 개입하다",
+     "ex": "My sister stepped in to help me.",
+     "exko": "언니가 나서서 나를 도와주었다."
+    },
+    {
+     "en": "lead the way",
+     "find": "led the way",
+     "ko": "앞장서다, 이끌다",
+     "ex": "He knew the road, so he led the way.",
+     "exko": "그가 길을 알아서 앞장섰다."
+    }
+   ],
+   "source": {
+    "name": "뉴데일리",
+    "url": "https://biz.newdaily.co.kr/site/data/html/2026/12/29/2026122950279.html"
+   }
+  },
+  {
+   "id": "2026-12-30-3",
+   "date": "2026-12-30",
+   "n": 3,
+   "section": "Culture",
+   "title": "Korea's Famous Gat Hats Set to Become National Heritage",
+   "deck": "The government plans to protect 28 old hats and hat cases from the Joseon period.",
+   "body": [
+    {
+     "en": "The gat, a traditional Korean hat, has caught on with fans around the world. It shows up in Korean dramas and in the hit film KPop Demon Hunters. Now some very old gats are about to get special protection at home.",
+     "ko": "한국의 전통 모자인 갓이 전 세계 팬들에게 인기를 얻었다. 갓은 한국 드라마와 인기 영화 케이팝 데몬 헌터스에 나온다. 이제 아주 오래된 갓 몇 점이 고국에서 특별한 보호를 받게 될 예정이다.",
+     "s": [
+      [
+       "The gat, a traditional Korean hat, has caught on with fans around the world.",
+       "한국의 전통 모자인 갓이 전 세계 팬들에게 인기를 얻었다."
+      ],
+      [
+       "It shows up in Korean dramas and in the hit film KPop Demon Hunters.",
+       "갓은 한국 드라마와 인기 영화 케이팝 데몬 헌터스에 나온다."
+      ],
+      [
+       "Now some very old gats are about to get special protection at home.",
+       "이제 아주 오래된 갓 몇 점이 고국에서 특별한 보호를 받게 될 예정이다."
+      ]
+     ]
+    },
+    {
+     "en": "On December 29, the Korea Heritage Service announced a plan to name 12 items as national folk heritage. They are made up of 28 hats and hat cases. All of them date back to the 17th to 19th centuries.",
+     "ko": "12월 29일 국가유산청은 12건을 국가민속문화유산으로 지정하겠다는 계획을 발표했다. 이는 갓과 갓 보관함 28점으로 이루어져 있다. 모두 17~19세기에 만들어진 것이다.",
+     "s": [
+      [
+       "On December 29, the Korea Heritage Service announced a plan to name 12 items as national folk heritage.",
+       "12월 29일 국가유산청은 12건을 국가민속문화유산으로 지정하겠다는 계획을 발표했다."
+      ],
+      [
+       "They are made up of 28 hats and hat cases.",
+       "이는 갓과 갓 보관함 28점으로 이루어져 있다."
+      ],
+      [
+       "All of them date back to the 17th to 19th centuries.",
+       "모두 17~19세기에 만들어진 것이다."
+      ]
+     ]
+    },
+    {
+     "en": "One hat belonged to a man named Hwang Chang-sul. It was probably made around 1670 with very thin strips of bamboo. Until now, experts knew about this type only from an old law book.",
+     "ko": "그중 한 갓은 황창술이라는 사람의 것이었다. 이 갓은 1670년 무렵 아주 가는 대나무 가닥으로 만들어진 것으로 보인다. 지금까지 전문가들은 이런 종류를 옛 법전의 기록으로만 알고 있었다.",
+     "s": [
+      [
+       "One hat belonged to a man named Hwang Chang-sul.",
+       "그중 한 갓은 황창술이라는 사람의 것이었다."
+      ],
+      [
+       "It was probably made around 1670 with very thin strips of bamboo.",
+       "이 갓은 1670년 무렵 아주 가는 대나무 가닥으로 만들어진 것으로 보인다."
+      ],
+      [
+       "Until now, experts knew about this type only from an old law book.",
+       "지금까지 전문가들은 이런 종류를 옛 법전의 기록으로만 알고 있었다."
+      ]
+     ]
+    },
+    {
+     "en": "So far, only one gat has this status, and it is said to be King Gojong's. The public can weigh in on the plan for 30 days. After that, a heritage committee will make the final decision.",
+     "ko": "지금까지 이 지위를 가진 갓은 단 한 점이며, 고종의 것으로 전해진다. 국민은 30일 동안 이 계획에 의견을 낼 수 있다. 그 뒤 국가유산위원회가 최종 결정을 내린다.",
+     "s": [
+      [
+       "So far, only one gat has this status, and it is said to be King Gojong's.",
+       "지금까지 이 지위를 가진 갓은 단 한 점이며, 고종의 것으로 전해진다."
+      ],
+      [
+       "The public can weigh in on the plan for 30 days.",
+       "국민은 30일 동안 이 계획에 의견을 낼 수 있다."
+      ],
+      [
+       "After that, a heritage committee will make the final decision.",
+       "그 뒤 국가유산위원회가 최종 결정을 내린다."
+      ]
+     ]
+    }
+   ],
+   "summary": [
+    "국가유산청이 갓과 갓 보관함 12건 28점을 국가민속문화유산으로 지정 예고했다.",
+    "1670년 무렵 만들어진 것으로 보이는 황창술 갓은 기록으로만 알려졌던 종류다.",
+    "30일 동안 의견을 들은 뒤 국가유산위원회가 최종 결정한다."
+   ],
+   "expressions": [
+    {
+     "en": "catch on",
+     "find": "caught on",
+     "ko": "인기를 얻다, 유행하다",
+     "ex": "This new game caught on quickly.",
+     "exko": "이 새 게임은 빠르게 인기를 얻었다."
+    },
+    {
+     "en": "be about to",
+     "find": "are about to",
+     "ko": "막 ~하려고 하다, 곧 ~할 참이다",
+     "ex": "We are about to have dinner.",
+     "exko": "우리는 막 저녁을 먹으려는 참이다."
+    },
+    {
+     "en": "be made up of",
+     "find": "are made up of",
+     "ko": "~로 이루어져 있다",
+     "ex": "Our team is made up of six people.",
+     "exko": "우리 팀은 여섯 명으로 이루어져 있다."
+    },
+    {
+     "en": "date back to",
+     "find": "date back to",
+     "ko": "(시기가) ~까지 거슬러 올라가다",
+     "ex": "This house dates back to 1920.",
+     "exko": "이 집은 1920년에 지어진 것이다."
+    },
+    {
+     "en": "weigh in on",
+     "find": "weigh in on",
+     "ko": "~에 의견을 내다",
+     "ex": "Everyone weighed in on the travel plan.",
+     "exko": "모두가 여행 계획에 의견을 냈다."
+    }
+   ],
+   "source": {
+    "name": "서울경제",
+    "url": "https://m.sedaily.com/article/20132247"
+   }
+  },
+  {
    "id": "2026-12-29-1",
    "date": "2026-12-29",
    "n": 1,
