@@ -2,6 +2,382 @@
  "v": 1,
  "articles": [
   {
+   "id": "2026-12-31-1",
+   "date": "2026-12-31",
+   "n": 1,
+   "section": "Economy",
+   "title": "Higher Pay, Bigger Pension Bills: What Changes in 2027",
+   "deck": "Korea's minimum wage and pension payments both go up on January 1.",
+   "body": [
+    {
+     "en": "The new year will bring changes to many Korean wallets. On January 1, the minimum wage will go up to 10,700 won an hour. That is 380 won more than in 2026, a rise of 3.7 percent.",
+     "ko": "새해에는 많은 한국인의 지갑 사정에 변화가 생긴다. 1월 1일부터 최저임금이 시간당 1만 700원으로 오른다. 2026년보다 380원 많은 금액으로, 3.7퍼센트 오른 것이다.",
+     "s": [
+      [
+       "The new year will bring changes to many Korean wallets.",
+       "새해에는 많은 한국인의 지갑 사정에 변화가 생긴다."
+      ],
+      [
+       "On January 1, the minimum wage will go up to 10,700 won an hour.",
+       "1월 1일부터 최저임금이 시간당 1만 700원으로 오른다."
+      ],
+      [
+       "That is 380 won more than in 2026, a rise of 3.7 percent.",
+       "2026년보다 380원 많은 금액으로, 3.7퍼센트 오른 것이다."
+      ]
+     ]
+    },
+    {
+     "en": "A person who works 40 hours a week will earn at least 2,236,300 won a month. This figure includes paid weekly holidays.",
+     "ko": "주 40시간 일하는 사람은 한 달에 최소 223만 6,300원을 받게 된다. 이 금액에는 유급 주휴수당이 포함되어 있다.",
+     "s": [
+      [
+       "A person who works 40 hours a week will earn at least 2,236,300 won a month.",
+       "주 40시간 일하는 사람은 한 달에 최소 223만 6,300원을 받게 된다."
+      ],
+      [
+       "This figure includes paid weekly holidays.",
+       "이 금액에는 유급 주휴수당이 포함되어 있다."
+      ]
+     ]
+    },
+    {
+     "en": "However, workers will also have to pay more into the national pension. The rate will rise from 9.5 percent to 10 percent of income, and companies pay half of it. For example, someone who makes 3 million won a month will pay 7,500 won more.",
+     "ko": "하지만 근로자는 국민연금 보험료도 더 내야 한다. 보험료율은 소득의 9.5퍼센트에서 10퍼센트로 오르며, 회사가 절반을 부담한다. 예를 들어 한 달에 300만 원을 버는 사람은 7,500원을 더 내게 된다.",
+     "s": [
+      [
+       "However, workers will also have to pay more into the national pension.",
+       "하지만 근로자는 국민연금 보험료도 더 내야 한다."
+      ],
+      [
+       "The rate will rise from 9.5 percent to 10 percent of income, and companies pay half of it.",
+       "보험료율은 소득의 9.5퍼센트에서 10퍼센트로 오르며, 회사가 절반을 부담한다."
+      ],
+      [
+       "For example, someone who makes 3 million won a month will pay 7,500 won more.",
+       "예를 들어 한 달에 300만 원을 버는 사람은 7,500원을 더 내게 된다."
+      ]
+     ]
+    },
+    {
+     "en": "Bank customers should also watch out for a change in April. Most branches are expected to open at 9:30 a.m., half an hour later than now. Closing time will stay the same at 4 p.m., but hours may vary from bank to bank.",
+     "ko": "은행 고객은 4월에 있을 변화도 주의해야 한다. 대부분의 지점이 지금보다 30분 늦은 오전 9시 30분에 문을 열 것으로 예상된다. 문 닫는 시간은 오후 4시로 그대로지만, 영업시간은 은행마다 다를 수 있다.",
+     "s": [
+      [
+       "Bank customers should also watch out for a change in April.",
+       "은행 고객은 4월에 있을 변화도 주의해야 한다."
+      ],
+      [
+       "Most branches are expected to open at 9:30 a.m., half an hour later than now.",
+       "대부분의 지점이 지금보다 30분 늦은 오전 9시 30분에 문을 열 것으로 예상된다."
+      ],
+      [
+       "Closing time will stay the same at 4 p.m., but hours may vary from bank to bank.",
+       "문 닫는 시간은 오후 4시로 그대로지만, 영업시간은 은행마다 다를 수 있다."
+      ]
+     ]
+    }
+   ],
+   "summary": [
+    "1월 1일부터 최저임금이 시간당 1만 700원으로 3.7% 오른다.",
+    "국민연금 보험료율도 9.5%에서 10%로 올라 근로자 부담이 조금 늘어난다.",
+    "4월부터 은행 지점은 원칙적으로 30분 늦은 오전 9시 30분에 문을 연다."
+   ],
+   "expressions": [
+    {
+     "en": "go up to",
+     "find": "go up to",
+     "ko": "(금액·수치가) ~까지 오르다",
+     "ex": "The temperature will go up to 30 degrees today.",
+     "exko": "오늘 기온이 30도까지 오를 거예요."
+    },
+    {
+     "en": "at least",
+     "find": "at least",
+     "ko": "최소한, 적어도",
+     "ex": "I drink at least five glasses of water a day.",
+     "exko": "저는 하루에 물을 최소 다섯 잔 마셔요."
+    },
+    {
+     "en": "pay into",
+     "find": "pay more into",
+     "ko": "(연금·기금 등)에 돈을 내다",
+     "ex": "I pay into a savings plan every month.",
+     "exko": "저는 매달 적금에 돈을 넣어요."
+    },
+    {
+     "en": "watch out for",
+     "find": "watch out for",
+     "ko": "~을 주의하다, 조심하다",
+     "ex": "Watch out for cars when you cross the street.",
+     "exko": "길을 건널 때 차를 조심하세요."
+    },
+    {
+     "en": "stay the same",
+     "find": "stay the same",
+     "ko": "그대로 유지되다",
+     "ex": "The price will stay the same next year.",
+     "exko": "가격은 내년에도 그대로일 거예요."
+    }
+   ],
+   "source": {
+    "name": "뉴시안",
+    "url": "https://www.newsian.co.kr/news/articleView.html?idxno=104153"
+   }
+  },
+  {
+   "id": "2026-12-31-2",
+   "date": "2026-12-31",
+   "n": 2,
+   "section": "Science",
+   "title": "New Light Device Picks Up Text and Voice at the Same Time",
+   "deck": "Two Korean universities built a small sensor that reads two kinds of light at once.",
+   "body": [
+    {
+     "en": "What if a light could send you a message and play a song together? Korean researchers have come up with a device that can receive both at once. The team is from Chungnam National University and Ajou University.",
+     "ko": "빛 하나가 메시지를 보내면서 동시에 노래도 들려준다면 어떨까? 한국 연구진이 이 둘을 한꺼번에 받을 수 있는 소자를 생각해 냈다. 연구팀은 충남대학교와 아주대학교 소속이다.",
+     "s": [
+      [
+       "What if a light could send you a message and play a song together?",
+       "빛 하나가 메시지를 보내면서 동시에 노래도 들려준다면 어떨까?"
+      ],
+      [
+       "Korean researchers have come up with a device that can receive both at once.",
+       "한국 연구진이 이 둘을 한꺼번에 받을 수 있는 소자를 생각해 냈다."
+      ],
+      [
+       "The team is from Chungnam National University and Ajou University.",
+       "연구팀은 충남대학교와 아주대학교 소속이다."
+      ]
+     ]
+    },
+    {
+     "en": "The device is made up of two thin layers. One layer takes in light that people can see. The other takes in near-infrared light, which our eyes cannot see.",
+     "ko": "이 소자는 얇은 두 개의 층으로 이루어져 있다. 한 층은 사람이 볼 수 있는 빛을 흡수한다. 다른 층은 우리 눈에 보이지 않는 근적외선을 흡수한다.",
+     "s": [
+      [
+       "The device is made up of two thin layers.",
+       "이 소자는 얇은 두 개의 층으로 이루어져 있다."
+      ],
+      [
+       "One layer takes in light that people can see.",
+       "한 층은 사람이 볼 수 있는 빛을 흡수한다."
+      ],
+      [
+       "The other takes in near-infrared light, which our eyes cannot see.",
+       "다른 층은 우리 눈에 보이지 않는 근적외선을 흡수한다."
+      ]
+     ]
+    },
+    {
+     "en": "The team also found something interesting. When visible light hits the device, the near-infrared signal gets stronger too. In a test, the device received text and sound in real time.",
+     "ko": "연구팀은 흥미로운 점도 발견했다. 가시광선이 소자에 닿으면 근적외선 신호도 더 강해진다. 시험에서 이 소자는 글자와 소리를 실시간으로 받았다.",
+     "s": [
+      [
+       "The team also found something interesting.",
+       "연구팀은 흥미로운 점도 발견했다."
+      ],
+      [
+       "When visible light hits the device, the near-infrared signal gets stronger too.",
+       "가시광선이 소자에 닿으면 근적외선 신호도 더 강해진다."
+      ],
+      [
+       "In a test, the device received text and sound in real time.",
+       "시험에서 이 소자는 글자와 소리를 실시간으로 받았다."
+      ]
+     ]
+    },
+    {
+     "en": "The researchers hope it will be used for Li-Fi, a way to send data through light. It could also help smart devices and sensors deal with many signals. The study was published in the science journal Small.",
+     "ko": "연구진은 이 소자가 빛으로 데이터를 보내는 방식인 라이파이에 쓰이기를 기대한다. 스마트 기기와 센서가 여러 신호를 처리하는 데도 도움이 될 수 있다. 이 연구는 과학 학술지 스몰에 실렸다.",
+     "s": [
+      [
+       "The researchers hope it will be used for Li-Fi, a way to send data through light.",
+       "연구진은 이 소자가 빛으로 데이터를 보내는 방식인 라이파이에 쓰이기를 기대한다."
+      ],
+      [
+       "It could also help smart devices and sensors deal with many signals.",
+       "스마트 기기와 센서가 여러 신호를 처리하는 데도 도움이 될 수 있다."
+      ],
+      [
+       "The study was published in the science journal Small.",
+       "이 연구는 과학 학술지 스몰에 실렸다."
+      ]
+     ]
+    }
+   ],
+   "summary": [
+    "충남대·아주대 공동 연구팀이 글자와 음성을 동시에 받는 광통신 소자를 개발했다.",
+    "가시광선과 근적외선을 각각 흡수하는 두 층을 쌓아 만들었다.",
+    "라이파이와 사물인터넷, 센서 등에 쓰일 것으로 기대된다."
+   ],
+   "expressions": [
+    {
+     "en": "in real time",
+     "find": "in real time",
+     "ko": "실시간으로",
+     "ex": "You can check the bus location in real time.",
+     "exko": "버스 위치를 실시간으로 확인할 수 있어요."
+    },
+    {
+     "en": "come up with",
+     "find": "come up with",
+     "ko": "~을 생각해 내다, 고안하다",
+     "ex": "She came up with a great idea for dinner.",
+     "exko": "그녀가 저녁 메뉴로 좋은 아이디어를 생각해 냈어요."
+    },
+    {
+     "en": "be made up of",
+     "find": "is made up of",
+     "ko": "~로 이루어져 있다",
+     "ex": "Our team is made up of six people.",
+     "exko": "우리 팀은 여섯 명으로 이루어져 있어요."
+    },
+    {
+     "en": "take in",
+     "find": "takes in",
+     "ko": "~을 흡수하다, 받아들이다",
+     "ex": "Plants take in water through their roots.",
+     "exko": "식물은 뿌리로 물을 흡수해요."
+    },
+    {
+     "en": "deal with",
+     "find": "deal with",
+     "ko": "~을 처리하다, 다루다",
+     "ex": "I have to deal with a lot of emails today.",
+     "exko": "오늘 이메일을 많이 처리해야 해요."
+    }
+   ],
+   "source": {
+    "name": "데일리한국",
+    "url": "https://daily.hankooki.com/news/articleView.html?idxno=1439882"
+   }
+  },
+  {
+   "id": "2026-12-31-3",
+   "date": "2026-12-31",
+   "n": 3,
+   "section": "Culture",
+   "title": "National Museum of Korea Tops 7 Million Visitors in 2026",
+   "deck": "Museums and old palaces had a record year as more foreign visitors showed up.",
+   "body": [
+    {
+     "en": "Museums turned into one of Korea's hottest places to visit in 2026. On December 16, the National Museum of Korea passed 7 million visitors for the year. It was the first time in the museum's 81-year history.",
+     "ko": "2026년 박물관은 한국에서 가장 인기 있는 방문지 중 하나가 되었다. 12월 16일 국립중앙박물관의 올해 관람객이 700만 명을 넘었다. 박물관 81년 역사상 처음 있는 일이었다.",
+     "s": [
+      [
+       "Museums turned into one of Korea's hottest places to visit in 2026.",
+       "2026년 박물관은 한국에서 가장 인기 있는 방문지 중 하나가 되었다."
+      ],
+      [
+       "On December 16, the National Museum of Korea passed 7 million visitors for the year.",
+       "12월 16일 국립중앙박물관의 올해 관람객이 700만 명을 넘었다."
+      ],
+      [
+       "It was the first time in the museum's 81-year history.",
+       "박물관 81년 역사상 처음 있는 일이었다."
+      ]
+     ]
+    },
+    {
+     "en": "The old record was about 6.5 million, set just last year. The new number is even higher than the 6.9 million people who visited the Vatican Museums in 2025.",
+     "ko": "이전 기록은 바로 작년에 세운 약 650만 명이었다. 새 기록은 2025년 바티칸 박물관을 찾은 690만 명보다도 많다.",
+     "s": [
+      [
+       "The old record was about 6.5 million, set just last year.",
+       "이전 기록은 바로 작년에 세운 약 650만 명이었다."
+      ],
+      [
+       "The new number is even higher than the 6.9 million people who visited the Vatican Museums in 2025.",
+       "새 기록은 2025년 바티칸 박물관을 찾은 690만 명보다도 많다."
+      ]
+     ]
+    },
+    {
+     "en": "More people from other countries are showing up, too. By mid-December, about 430,000 foreign visitors had come to the museum. That is almost twice as many as a year earlier.",
+     "ko": "다른 나라에서 오는 사람들도 늘고 있다. 12월 중순까지 약 43만 명의 외국인이 박물관을 찾았다. 1년 전의 거의 두 배에 이르는 수다.",
+     "s": [
+      [
+       "More people from other countries are showing up, too.",
+       "다른 나라에서 오는 사람들도 늘고 있다."
+      ],
+      [
+       "By mid-December, about 430,000 foreign visitors had come to the museum.",
+       "12월 중순까지 약 43만 명의 외국인이 박물관을 찾았다."
+      ],
+      [
+       "That is almost twice as many as a year earlier.",
+       "1년 전의 거의 두 배에 이르는 수다."
+      ]
+     ]
+    },
+    {
+     "en": "Seoul's royal palaces, Jongmyo Shrine and the Joseon royal tombs had a great year as well. Together, they welcomed more than 20 million visitors for the first time. More than one in four of them came from abroad.",
+     "ko": "서울의 고궁과 종묘, 조선왕릉도 아주 좋은 한 해를 보냈다. 이곳들은 모두 합쳐 처음으로 2천만 명이 넘는 방문객을 맞았다. 그중 네 명에 한 명 이상은 해외에서 온 사람이었다.",
+     "s": [
+      [
+       "Seoul's royal palaces, Jongmyo Shrine and the Joseon royal tombs had a great year as well.",
+       "서울의 고궁과 종묘, 조선왕릉도 아주 좋은 한 해를 보냈다."
+      ],
+      [
+       "Together, they welcomed more than 20 million visitors for the first time.",
+       "이곳들은 모두 합쳐 처음으로 2천만 명이 넘는 방문객을 맞았다."
+      ],
+      [
+       "More than one in four of them came from abroad.",
+       "그중 네 명에 한 명 이상은 해외에서 온 사람이었다."
+      ]
+     ]
+    }
+   ],
+   "summary": [
+    "국립중앙박물관의 연간 관람객이 81년 역사상 처음으로 700만 명을 넘었다.",
+    "외국인 관람객은 약 43만 명으로 1년 전의 거의 두 배로 늘었다.",
+    "고궁·종묘·조선왕릉 방문객도 처음으로 2천만 명을 넘었다."
+   ],
+   "expressions": [
+    {
+     "en": "turn into",
+     "find": "turned into",
+     "ko": "~으로 변하다, ~이 되다",
+     "ex": "The rain turned into snow at night.",
+     "exko": "밤에 비가 눈으로 변했어요."
+    },
+    {
+     "en": "for the first time",
+     "find": "for the first time",
+     "ko": "처음으로",
+     "ex": "I tried surfing for the first time last summer.",
+     "exko": "지난여름에 처음으로 서핑을 해 봤어요."
+    },
+    {
+     "en": "show up",
+     "find": "showing up",
+     "ko": "(장소에) 나타나다, 찾아오다",
+     "ex": "Only three people showed up at the meeting.",
+     "exko": "회의에 세 명만 나타났어요."
+    },
+    {
+     "en": "twice as many as",
+     "find": "twice as many as",
+     "ko": "~의 두 배만큼 많은",
+     "ex": "He has twice as many books as I do.",
+     "exko": "그는 저보다 책이 두 배 많아요."
+    },
+    {
+     "en": "come from abroad",
+     "find": "came from abroad",
+     "ko": "해외에서 오다",
+     "ex": "Many students here come from abroad.",
+     "exko": "여기 학생들 중 많은 수가 해외에서 왔어요."
+    }
+   ],
+   "source": {
+    "name": "경향신문",
+    "url": "https://www.khan.co.kr/article/202612301325001/"
+   }
+  },
+  {
    "id": "2026-12-30-1",
    "date": "2026-12-30",
    "n": 1,
