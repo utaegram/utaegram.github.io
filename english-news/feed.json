@@ -2,6 +2,390 @@
  "v": 1,
  "articles": [
   {
+   "id": "2027-01-02-1",
+   "date": "2027-01-02",
+   "n": 1,
+   "section": "Economy",
+   "title": "Korea's Exports Top 1 Trillion Dollars for the First Time",
+   "deck": "Strong demand for computer chips pushed 2026 exports to a new record.",
+   "body": [
+    {
+     "en": "South Korea sold more to the world in 2026 than ever before. Exports reached about 1.19 trillion dollars, the trade ministry said on January 1. That was up 68.2 percent from the year before.",
+     "ko": "한국은 2026년에 그 어느 해보다 많은 상품을 세계에 팔았다. 산업통상부는 1월 1일 수출이 약 1조 1,900억 달러에 달했다고 밝혔다. 이는 전년보다 68.2퍼센트 늘어난 것이다.",
+     "s": [
+      [
+       "South Korea sold more to the world in 2026 than ever before.",
+       "한국은 2026년에 그 어느 해보다 많은 상품을 세계에 팔았다."
+      ],
+      [
+       "Exports reached about 1.19 trillion dollars, the trade ministry said on January 1.",
+       "산업통상부는 1월 1일 수출이 약 1조 1,900억 달러에 달했다고 밝혔다."
+      ],
+      [
+       "That was up 68.2 percent from the year before.",
+       "이는 전년보다 68.2퍼센트 늘어난 것이다."
+      ]
+     ]
+    },
+    {
+     "en": "Computer chips were behind much of the growth. Companies are building more AI systems, and they need a lot of chips. In December, chips made up more than half of all exports.",
+     "ko": "성장의 상당 부분은 반도체 덕분이었다. 기업들이 AI 시스템을 더 많이 짓고 있는데, 여기에는 많은 반도체가 필요하다. 12월에는 반도체가 전체 수출의 절반 이상을 차지했다.",
+     "s": [
+      [
+       "Computer chips were behind much of the growth.",
+       "성장의 상당 부분은 반도체 덕분이었다."
+      ],
+      [
+       "Companies are building more AI systems, and they need a lot of chips.",
+       "기업들이 AI 시스템을 더 많이 짓고 있는데, 여기에는 많은 반도체가 필요하다."
+      ],
+      [
+       "In December, chips made up more than half of all exports.",
+       "12월에는 반도체가 전체 수출의 절반 이상을 차지했다."
+      ]
+     ]
+    },
+    {
+     "en": "Other products did well, too. Computer exports went over 10 billion dollars in a month for the first time in December. However, sales of displays and wireless devices went down that month.",
+     "ko": "다른 제품들도 좋은 성적을 냈다. 컴퓨터 수출은 12월에 처음으로 월 100억 달러를 넘어섰다. 하지만 그달 디스플레이와 무선통신기기 수출은 줄었다.",
+     "s": [
+      [
+       "Other products did well, too.",
+       "다른 제품들도 좋은 성적을 냈다."
+      ],
+      [
+       "Computer exports went over 10 billion dollars in a month for the first time in December.",
+       "컴퓨터 수출은 12월에 처음으로 월 100억 달러를 넘어섰다."
+      ],
+      [
+       "However, sales of displays and wireless devices went down that month.",
+       "하지만 그달 디스플레이와 무선통신기기 수출은 줄었다."
+      ]
+     ]
+    },
+    {
+     "en": "Korea also bought less than it sold. As a result, it ended the year with a trade surplus of about 405 billion dollars. The ministry expects Korea to come in fourth in world exports, after China, the United States and Germany.",
+     "ko": "한국은 판 것보다 적게 사들이기도 했다. 그 결과 약 4,050억 달러의 무역흑자로 한 해를 마쳤다. 산업통상부는 한국이 중국, 미국, 독일에 이어 세계 수출 4위에 오를 것으로 예상한다.",
+     "s": [
+      [
+       "Korea also bought less than it sold.",
+       "한국은 판 것보다 적게 사들이기도 했다."
+      ],
+      [
+       "As a result, it ended the year with a trade surplus of about 405 billion dollars.",
+       "그 결과 약 4,050억 달러의 무역흑자로 한 해를 마쳤다."
+      ],
+      [
+       "The ministry expects Korea to come in fourth in world exports, after China, the United States and Germany.",
+       "산업통상부는 한국이 중국, 미국, 독일에 이어 세계 수출 4위에 오를 것으로 예상한다."
+      ]
+     ]
+    }
+   ],
+   "summary": [
+    "2026년 한국 수출이 약 1조 1,900억 달러로 사상 최대를 기록했다.",
+    "AI 수요로 반도체가 크게 늘어 12월 수출의 절반 이상을 차지했다.",
+    "무역흑자는 약 4,050억 달러였고, 세계 수출 4위가 예상된다."
+   ],
+   "expressions": [
+    {
+     "en": "be behind",
+     "find": "were behind",
+     "ko": "~의 원인이다, ~을 이끌다",
+     "ex": "What is behind your good mood today?",
+     "exko": "오늘 기분이 좋은 이유가 뭐야?"
+    },
+    {
+     "en": "make up",
+     "find": "made up",
+     "ko": "(비율을) 차지하다",
+     "ex": "Women make up half of our team.",
+     "exko": "여성이 우리 팀의 절반을 차지해요."
+    },
+    {
+     "en": "go down",
+     "find": "went down",
+     "ko": "줄어들다, 내려가다",
+     "ex": "The price of eggs went down this week.",
+     "exko": "이번 주에 달걀값이 내려갔어요."
+    },
+    {
+     "en": "as a result",
+     "find": "As a result",
+     "ko": "그 결과",
+     "ex": "I missed the bus. As a result, I was late.",
+     "exko": "버스를 놓쳤어요. 그 결과 지각했어요."
+    },
+    {
+     "en": "come in fourth",
+     "find": "come in fourth",
+     "ko": "4위를 하다",
+     "ex": "My son came in fourth in the race.",
+     "exko": "우리 아들이 달리기에서 4등을 했어요."
+    }
+   ],
+   "source": {
+    "name": "FAM타임스",
+    "url": "https://www.famtimes.co.kr/news/articleView.html?idxno=708149"
+   }
+  },
+  {
+   "id": "2027-01-02-2",
+   "date": "2027-01-02",
+   "n": 2,
+   "section": "Society",
+   "title": "Three Baby Girls Arrive as the New Year Begins",
+   "deck": "A hospital near Seoul welcomed three healthy babies early on January 1.",
+   "body": [
+    {
+     "en": "The new year got off to a happy start at a hospital in Goyang, near Seoul. Three babies were born there one after another from midnight on January 1. All three are girls.",
+     "ko": "서울 근처 고양시의 한 병원에서 새해가 행복하게 시작됐다. 1월 1일 자정부터 그곳에서 아기 세 명이 잇따라 태어났다. 세 명 모두 여자아이다.",
+     "s": [
+      [
+       "The new year got off to a happy start at a hospital in Goyang, near Seoul.",
+       "서울 근처 고양시의 한 병원에서 새해가 행복하게 시작됐다."
+      ],
+      [
+       "Three babies were born there one after another from midnight on January 1.",
+       "1월 1일 자정부터 그곳에서 아기 세 명이 잇따라 태어났다."
+      ],
+      [
+       "All three are girls.",
+       "세 명 모두 여자아이다."
+      ]
+     ]
+    },
+    {
+     "en": "The babies weighed between 2.8 and 3 kilograms. The mothers and their babies are all doing well, according to a news report.",
+     "ko": "아기들의 몸무게는 2.8~3킬로그램이었다. 보도에 따르면 산모와 아기는 모두 건강하다.",
+     "s": [
+      [
+       "The babies weighed between 2.8 and 3 kilograms.",
+       "아기들의 몸무게는 2.8~3킬로그램이었다."
+      ],
+      [
+       "The mothers and their babies are all doing well, according to a news report.",
+       "보도에 따르면 산모와 아기는 모두 건강하다."
+      ]
+     ]
+    },
+    {
+     "en": "For one couple, the date came as a surprise. Their baby was due on January 3, so they did not expect a New Year's Day birth. Another family now has three children to look after.",
+     "ko": "한 부부에게는 그 날짜가 뜻밖이었다. 아기의 예정일이 1월 3일이어서 새해 첫날 출산은 예상하지 못했다. 또 다른 가족은 이제 돌볼 아이가 셋이 되었다.",
+     "s": [
+      [
+       "For one couple, the date came as a surprise.",
+       "한 부부에게는 그 날짜가 뜻밖이었다."
+      ],
+      [
+       "Their baby was due on January 3, so they did not expect a New Year's Day birth.",
+       "아기의 예정일이 1월 3일이어서 새해 첫날 출산은 예상하지 못했다."
+      ],
+      [
+       "Another family now has three children to look after.",
+       "또 다른 가족은 이제 돌볼 아이가 셋이 되었다."
+      ]
+     ]
+    },
+    {
+     "en": "A doctor at the hospital has noticed a change these days. In the past, most births there were first babies, but now more families are having a second or third child. Still, he pointed out that hospitals are short of doctors who deliver babies. His hospital keeps these doctors on hand 24 hours a day, all year round.",
+     "ko": "이 병원의 한 의사는 요즘 변화를 느끼고 있다. 예전에는 그곳 출산의 대부분이 첫아이였지만, 이제는 둘째나 셋째를 낳는 가정이 늘고 있다. 그래도 그는 병원에 분만을 맡을 의사가 부족하다고 지적했다. 그의 병원은 1년 내내 하루 24시간 분만 의사를 대기시킨다.",
+     "s": [
+      [
+       "A doctor at the hospital has noticed a change these days.",
+       "이 병원의 한 의사는 요즘 변화를 느끼고 있다."
+      ],
+      [
+       "In the past, most births there were first babies, but now more families are having a second or third child.",
+       "예전에는 그곳 출산의 대부분이 첫아이였지만, 이제는 둘째나 셋째를 낳는 가정이 늘고 있다."
+      ],
+      [
+       "Still, he pointed out that hospitals are short of doctors who deliver babies.",
+       "그래도 그는 병원에 분만을 맡을 의사가 부족하다고 지적했다."
+      ],
+      [
+       "His hospital keeps these doctors on hand 24 hours a day, all year round.",
+       "그의 병원은 1년 내내 하루 24시간 분만 의사를 대기시킨다."
+      ]
+     ]
+    }
+   ],
+   "summary": [
+    "1월 1일 0시부터 고양시의 한 병원에서 여자아기 세 명이 태어났다.",
+    "산모와 아기는 모두 건강하며, 한 아기는 예정일보다 이틀 일찍 나왔다.",
+    "의사는 둘째·셋째 출산이 늘었지만 분만 의사는 부족하다고 말했다."
+   ],
+   "expressions": [
+    {
+     "en": "get off to a happy start",
+     "find": "got off to a happy start",
+     "ko": "행복하게 시작하다",
+     "ex": "Our trip got off to a happy start.",
+     "exko": "우리 여행은 행복하게 시작됐어요."
+    },
+    {
+     "en": "one after another",
+     "find": "one after another",
+     "ko": "잇따라, 차례로",
+     "ex": "The guests arrived one after another.",
+     "exko": "손님들이 잇따라 도착했어요."
+    },
+    {
+     "en": "come as a surprise",
+     "find": "came as a surprise",
+     "ko": "뜻밖의 일이다",
+     "ex": "Her call came as a surprise.",
+     "exko": "그녀의 전화는 뜻밖이었어요."
+    },
+    {
+     "en": "look after",
+     "find": "look after",
+     "ko": "돌보다",
+     "ex": "Can you look after my dog this weekend?",
+     "exko": "이번 주말에 우리 개 좀 돌봐 줄래요?"
+    },
+    {
+     "en": "be short of",
+     "find": "are short of",
+     "ko": "~이 부족하다",
+     "ex": "We are short of milk, so let's buy some.",
+     "exko": "우유가 부족하니 좀 사자."
+    }
+   ],
+   "source": {
+    "name": "인사이트",
+    "url": "https://www.insight.co.kr/news/588191"
+   }
+  },
+  {
+   "id": "2027-01-02-3",
+   "date": "2027-01-02",
+   "n": 3,
+   "section": "National",
+   "title": "Busan Starts 2027 With Cashless Buses and Job Help",
+   "deck": "New city programs change how people in Busan ride, shop and find work.",
+   "body": [
+    {
+     "en": "Daily life in Busan is changing in many ways this year. The city has put together a list of 50 changes for 2027. Some of them kicked in on January 1.",
+     "ko": "올해 부산의 일상이 여러모로 바뀌고 있다. 부산시는 2027년에 달라지는 50가지를 목록으로 정리했다. 그중 일부는 1월 1일부터 시작됐다.",
+     "s": [
+      [
+       "Daily life in Busan is changing in many ways this year.",
+       "올해 부산의 일상이 여러모로 바뀌고 있다."
+      ],
+      [
+       "The city has put together a list of 50 changes for 2027.",
+       "부산시는 2027년에 달라지는 50가지를 목록으로 정리했다."
+      ],
+      [
+       "Some of them kicked in on January 1.",
+       "그중 일부는 1월 1일부터 시작됐다."
+      ]
+     ]
+    },
+    {
+     "en": "One big change is on city buses, which no longer take cash. People without a transit card can still get on. They can pay later, for example by bank transfer.",
+     "ko": "큰 변화 하나는 더 이상 현금을 받지 않는 시내버스다. 교통카드가 없는 사람도 여전히 탈 수 있다. 예를 들어 계좌이체로 나중에 요금을 낼 수 있다.",
+     "s": [
+      [
+       "One big change is on city buses, which no longer take cash.",
+       "큰 변화 하나는 더 이상 현금을 받지 않는 시내버스다."
+      ],
+      [
+       "People without a transit card can still get on.",
+       "교통카드가 없는 사람도 여전히 탈 수 있다."
+      ],
+      [
+       "They can pay later, for example by bank transfer.",
+       "예를 들어 계좌이체로 나중에 요금을 낼 수 있다."
+      ]
+     ]
+    },
+    {
+     "en": "Another program helps young people who are out of work. It is for Busan residents aged 18 to 39 with less than 12 months of job insurance history. They can work for a year at a public office or a local company and build up experience.",
+     "ko": "또 다른 사업은 일자리가 없는 청년을 돕는다. 고용보험 가입 기간이 12개월 미만인 18~39세 부산 주민이 대상이다. 이들은 공공기관이나 지역 기업에서 1년간 일하며 경험을 쌓을 수 있다.",
+     "s": [
+      [
+       "Another program helps young people who are out of work.",
+       "또 다른 사업은 일자리가 없는 청년을 돕는다."
+      ],
+      [
+       "It is for Busan residents aged 18 to 39 with less than 12 months of job insurance history.",
+       "고용보험 가입 기간이 12개월 미만인 18~39세 부산 주민이 대상이다."
+      ],
+      [
+       "They can work for a year at a public office or a local company and build up experience.",
+       "이들은 공공기관이나 지역 기업에서 1년간 일하며 경험을 쌓을 수 있다."
+      ]
+     ]
+    },
+    {
+     "en": "The city will announce later how to sign up for the job program. Shoppers can also get more money back with Dongbaekjeon, the city's local currency. The top cashback rate is now 11 percent, with a monthly limit of 500,000 won.",
+     "ko": "부산시는 일자리 사업 신청 방법을 나중에 발표할 예정이다. 소비자는 부산 지역화폐인 동백전으로 더 많은 돈을 돌려받을 수도 있다. 최대 캐시백 비율은 이제 11퍼센트이며, 월 한도는 50만 원이다.",
+     "s": [
+      [
+       "The city will announce later how to sign up for the job program.",
+       "부산시는 일자리 사업 신청 방법을 나중에 발표할 예정이다."
+      ],
+      [
+       "Shoppers can also get more money back with Dongbaekjeon, the city's local currency.",
+       "소비자는 부산 지역화폐인 동백전으로 더 많은 돈을 돌려받을 수도 있다."
+      ],
+      [
+       "The top cashback rate is now 11 percent, with a monthly limit of 500,000 won.",
+       "최대 캐시백 비율은 이제 11퍼센트이며, 월 한도는 50만 원이다."
+      ]
+     ]
+    }
+   ],
+   "summary": [
+    "부산에서 1월 1일부터 시내버스가 현금을 받지 않는다.",
+    "미취업 청년이 1년간 일 경험을 쌓는 사업도 시작됐고, 신청 방법은 추후 공고된다.",
+    "지역화폐 동백전 캐시백은 최대 11퍼센트로 올랐다."
+   ],
+   "expressions": [
+    {
+     "en": "put together",
+     "find": "put together",
+     "ko": "(목록 등을) 만들다, 정리하다",
+     "ex": "Let's put together a shopping list.",
+     "exko": "장 볼 목록을 만들어 보자."
+    },
+    {
+     "en": "kick in",
+     "find": "kicked in",
+     "ko": "시작되다, 효력이 생기다",
+     "ex": "The coffee is starting to kick in.",
+     "exko": "커피 효과가 나기 시작해요."
+    },
+    {
+     "en": "get on",
+     "find": "get on",
+     "ko": "(버스 등에) 타다",
+     "ex": "We should get on the next train.",
+     "exko": "우리는 다음 기차를 타야 해요."
+    },
+    {
+     "en": "out of work",
+     "find": "out of work",
+     "ko": "일자리가 없는, 실직 중인",
+     "ex": "My cousin was out of work last year.",
+     "exko": "내 사촌은 작년에 일자리가 없었어요."
+    },
+    {
+     "en": "sign up for",
+     "find": "sign up for",
+     "ko": "~을 신청하다",
+     "ex": "I want to sign up for a cooking class.",
+     "exko": "요리 수업을 신청하고 싶어요."
+    }
+   ],
+   "source": {
+    "name": "브릿지경제",
+    "url": "https://www.viva100.com/article/20270101500053"
+   }
+  },
+  {
    "id": "2027-01-01-1",
    "date": "2027-01-01",
    "n": 1,
